@@ -3,7 +3,7 @@
 > **Project:** CGPA Tracker for Ahsanullah University of Science and Technology  
 > **Tier:** 1 - Architecture & Code Quality  
 > **Date:** 2026-05-05  
-> **Status:** Phase 4 Complete
+> **Status:** Phase 5 Complete
 
 ---
 
@@ -340,31 +340,13 @@ class CgpaProvider extends ChangeNotifier {
 
 ---
 
-## 8. Phase 5: Screens Update
+## 8. Phase 5: Screens Update ✅ DONE
 
-### Task 5.1: Update HomeScreen
+### Task 5.1: Update HomeScreen ✅
 
-**File:** `lib/presentation/screens/home/home_screen.dart`
+### Task 5.2: Update SemesterDetailScreen ✅
 
-**Changes:**
-- Replace `Navigator.push()` with `context.go()` / `context.push()`
-- Keep all existing UI (dark glass theme unchanged)
-- Use `GoRouter` for navigation to semester detail and chart
-
-### Task 5.2: Update SemesterDetailScreen
-
-**File:** `lib/presentation/screens/semester_detail/semester_detail_screen.dart`
-
-**Changes:**
-- Extract `semesterId` from GoRouter path parameters
-- Replace `Navigator.push()` with GoRouter calls
-
-### Task 5.3: Update CgpaChartScreen
-
-**File:** `lib/presentation/screens/cgpa_chart/cgpa_chart_screen.dart`
-
-**Changes:**
-- Minimal - just update import paths
+### Task 5.3: Update CgpaChartScreen ✅
 
 ---
 
