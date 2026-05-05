@@ -4,24 +4,17 @@ import '../theme/app_theme.dart';
 
 class SemesterCard extends StatelessWidget {
   final Semester semester;
+  final int index;
   final VoidCallback? onTap;
   final VoidCallback? onDelete;
 
   const SemesterCard({
     super.key,
     required this.semester,
+    required this.index,
     this.onTap,
     this.onDelete,
   });
-
-  Color _getGpaColor(double gpa) {
-    if (semester.isEmpty) return Colors.grey;
-    if (gpa >= 3.75) return AppTheme.primaryGreen;
-    if (gpa >= 3.25) return AppTheme.lightGreen;
-    if (gpa >= 2.75) return AppTheme.gold;
-    if (gpa >= 2.00) return AppTheme.darkGold;
-    return AppTheme.errorRed;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +25,19 @@ class SemesterCard extends StatelessWidget {
         return await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Delete Semester'),
-            content: Text('Are you sure you want to delete "${semester.name}"? This will remove all courses in this semester.'),
+            backgroundColor: AppColors.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: const BorderSide(color: AppColors.glassBorder, width: 0.5),
+            ),
+            title: const Text(
+              'Delete Semester',
+              style: TextStyle(color: Colors.white),
+            ),
+            content: Text(
+              'Delete "${semester.name}" and all its courses?',
+              style: const TextStyle(color: AppColors.textSecondary),
+            ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
@@ -41,7 +45,8 @@ class SemesterCard extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                style: TextButton.styleFrom(foregroundColor: AppTheme.errorRed),
+                style: TextButton.styleFrom(
+                    foregroundColor: AppColors.destructive),
                 child: const Text('Delete'),
               ),
             ],
@@ -52,71 +57,107 @@ class SemesterCard extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24),
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         decoration: BoxDecoration(
-          color: AppTheme.errorRed,
+          color: AppColors.destructive.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: AppColors.destructive.withValues(alpha: 0.3),
+            width: 0.5,
+          ),
         ),
-        child: const Icon(Icons.delete_outline, color: Colors.white, size: 28),
+        child: const Icon(Icons.delete_outline,
+            color: AppColors.destructive, size: 24),
       ),
-      child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: _getGpaColor(semester.gpa).withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Center(
-                    child: Text(
-                      semester.isEmpty ? '-' : semester.gpa.toStringAsFixed(2),
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: _getGpaColor(semester.gpa),
-                      ),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.glassMedium,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: AppColors.glassBorder,
+              width: 0.5,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceHigh,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Center(
+                  child: Text(
+                    'S${index + 1}',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white70,
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        semester.name,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      semester.name,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        semester.isEmpty
-                            ? 'No courses added'
-                            : '${semester.courses.length} course${semester.courses.length != 1 ? 's' : ''} • ${semester.totalCredits.toStringAsFixed(1)} credits',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey.shade600,
-                        ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      semester.isEmpty
+                          ? 'No courses added'
+                          : '${semester.courses.length} course${semester.courses.length != 1 ? 's' : ''}  •  ${semester.totalCredits.toStringAsFixed(1)} cr',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
                       ),
-                    ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    semester.isEmpty ? '-' : semester.gpa.toStringAsFixed(2),
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: semester.isEmpty
+                          ? AppColors.textTertiary
+                          : AppColors.gradeColor(semester.gpa),
+                    ),
                   ),
-                ),
-                Icon(
-                  Icons.chevron_right,
-                  color: Colors.grey.shade400,
-                ),
-              ],
-            ),
+                  const Text(
+                    'GPA',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textTertiary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 4),
+              const Icon(Icons.chevron_right,
+                  color: AppColors.textTertiary, size: 20),
+            ],
           ),
         ),
       ),

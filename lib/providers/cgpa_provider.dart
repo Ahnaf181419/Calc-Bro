@@ -1,14 +1,17 @@
 import 'package:flutter/foundation.dart';
 import '../models/semester.dart';
 import '../models/course.dart';
+import '../models/grade.dart';
 import '../services/storage_service.dart';
 
 class CgpaProvider extends ChangeNotifier {
   List<Semester> _semesters = [];
   bool _isLoading = true;
+  bool _isFirstRun = false;
 
   List<Semester> get semesters => _semesters;
   bool get isLoading => _isLoading;
+  bool get isFirstRun => _isFirstRun;
 
   int get totalSemesters => _semesters.length;
 
@@ -38,8 +41,90 @@ class CgpaProvider extends ChangeNotifier {
     notifyListeners();
 
     _semesters = await StorageService.loadSemesters();
+
+    if (_semesters.isEmpty) {
+      _isFirstRun = true;
+      _semesters = _getSampleData();
+      await _saveData();
+    }
+
     _isLoading = false;
     notifyListeners();
+  }
+
+  static List<Semester> _getSampleData() {
+    return [
+      Semester(
+        name: 'Year 1 Semester 1',
+        courses: [
+          Course(
+            title: 'Computer Fundamentals',
+            code: 'CSE 1101',
+            credits: 3.0,
+            grade: Grade.a,
+          ),
+          Course(
+            title: 'Computer Fundamentals Lab',
+            code: 'CSE 1102',
+            credits: 1.5,
+            grade: Grade.aMinus,
+          ),
+          Course(
+            title: 'Mathematics I',
+            code: 'MATH 1101',
+            credits: 3.0,
+            grade: Grade.bPlus,
+          ),
+          Course(
+            title: 'Physics',
+            code: 'PHYS 1101',
+            credits: 3.0,
+            grade: Grade.b,
+          ),
+          Course(
+            title: 'English',
+            code: 'ENG 1101',
+            credits: 2.0,
+            grade: Grade.a,
+          ),
+        ],
+      ),
+      Semester(
+        name: 'Year 1 Semester 2',
+        courses: [
+          Course(
+            title: 'C Programming',
+            code: 'CSE 1201',
+            credits: 3.0,
+            grade: Grade.a,
+          ),
+          Course(
+            title: 'C Programming Lab',
+            code: 'CSE 1202',
+            credits: 1.5,
+            grade: Grade.bPlus,
+          ),
+          Course(
+            title: 'Mathematics II',
+            code: 'MATH 1201',
+            credits: 3.0,
+            grade: Grade.b,
+          ),
+          Course(
+            title: 'Electrical Circuits',
+            code: 'EEE 1201',
+            credits: 3.0,
+            grade: Grade.bMinus,
+          ),
+          Course(
+            title: 'Discrete Mathematics',
+            code: 'CSE 1203',
+            credits: 3.0,
+            grade: Grade.aMinus,
+          ),
+        ],
+      ),
+    ];
   }
 
   Future<void> _saveData() async {
@@ -79,9 +164,10 @@ class CgpaProvider extends ChangeNotifier {
   Future<void> addCourse(String semesterId, Course course) async {
     final index = _semesters.indexWhere((s) => s.id == semesterId);
     if (index != -1) {
-      final updatedCourses = List<Course>.from(_semesters[index].courses)
-        ..add(course);
-      _semesters[index] = _semesters[index].copyWith(courses: updatedCourses);
+      final updatedCourses =
+          List<Course>.from(_semesters[index].courses)..add(course);
+      _semesters[index] =
+          _semesters[index].copyWith(courses: updatedCourses);
       notifyListeners();
       await _saveData();
     }
@@ -94,7 +180,8 @@ class CgpaProvider extends ChangeNotifier {
           .courses
           .indexWhere((c) => c.id == updatedCourse.id);
       if (courseIndex != -1) {
-        final updatedCourses = List<Course>.from(_semesters[semIndex].courses);
+        final updatedCourses =
+            List<Course>.from(_semesters[semIndex].courses);
         updatedCourses[courseIndex] = updatedCourse;
         _semesters[semIndex] =
             _semesters[semIndex].copyWith(courses: updatedCourses);
@@ -107,10 +194,8 @@ class CgpaProvider extends ChangeNotifier {
   Future<void> removeCourse(String semesterId, String courseId) async {
     final semIndex = _semesters.indexWhere((s) => s.id == semesterId);
     if (semIndex != -1) {
-      final updatedCourses = _semesters[semIndex]
-          .courses
-          .where((c) => c.id != courseId)
-          .toList();
+      final updatedCourses =
+          _semesters[semIndex].courses.where((c) => c.id != courseId).toList();
       _semesters[semIndex] =
           _semesters[semIndex].copyWith(courses: updatedCourses);
       notifyListeners();
@@ -126,8 +211,10 @@ class CgpaProvider extends ChangeNotifier {
           .indexWhere((c) => c.id == courseId);
       if (courseIndex != -1) {
         final course = _semesters[semIndex].courses[courseIndex];
-        final updatedCourse = course.copyWith(clearanceMode: !course.clearanceMode);
-        final updatedCourses = List<Course>.from(_semesters[semIndex].courses);
+        final updatedCourse =
+            course.copyWith(clearanceMode: !course.clearanceMode);
+        final updatedCourses =
+            List<Course>.from(_semesters[semIndex].courses);
         updatedCourses[courseIndex] = updatedCourse;
         _semesters[semIndex] =
             _semesters[semIndex].copyWith(courses: updatedCourses);

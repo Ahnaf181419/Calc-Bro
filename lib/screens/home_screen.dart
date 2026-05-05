@@ -14,79 +14,57 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(Icons.school, size: 20),
-            ),
-            const SizedBox(width: 10),
-            const Text('CGPA Tracker'),
-          ],
-        ),
-        actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert),
-            onSelected: (value) async {
-              if (value == 'clear') {
-                final confirmed = await showDialog<bool>(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: const Text('Clear All Data'),
-                    content: const Text(
-                        'This will permanently delete all semesters and courses.'),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.of(context).pop(false),
-                        child: const Text('Cancel'),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.of(context).pop(true),
-                        style:
-                            TextButton.styleFrom(foregroundColor: AppTheme.errorRed),
-                        child: const Text('Clear All'),
-                      ),
-                    ],
-                  ),
-                );
-                if (confirmed == true && context.mounted) {
-                  await context.read<CgpaProvider>().clearAllData();
-                }
-              }
-            },
-            itemBuilder: (context) => [
-              const PopupMenuItem(
-                value: 'clear',
-                child: Row(
-                  children: [
-                    Icon(Icons.delete_forever_outlined,
-                        size: 20, color: AppTheme.errorRed),
-                    SizedBox(width: 12),
-                    Text('Clear All Data',
-                        style: TextStyle(color: AppTheme.errorRed)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
       body: Consumer<CgpaProvider>(
         builder: (context, provider, child) {
           if (provider.isLoading) {
             return const Center(
-              child: CircularProgressIndicator(color: AppTheme.primaryGreen),
+              child: CircularProgressIndicator(
+                color: Colors.white24,
+                strokeWidth: 2,
+              ),
             );
           }
 
           return CustomScrollView(
             slivers: [
+              SliverToBoxAdapter(
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'CGPA Tracker',
+                                style: TextStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                  letterSpacing: -0.5,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                'Ahsanullah University of Science & Technology',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textTertiary,
+                                  letterSpacing: 0.2,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        _buildMenuButton(context, provider),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               SliverToBoxAdapter(
                 child: CgpaCard(
                   cgpa: provider.cgpa,
@@ -122,7 +100,7 @@ class HomeScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -131,14 +109,41 @@ class HomeScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
+                          color: Colors.white,
                         ),
                       ),
-                      if (provider.semesters.isNotEmpty)
-                        TextButton.icon(
-                          onPressed: () => _showAddSemesterDialog(context),
-                          icon: const Icon(Icons.add, size: 18),
-                          label: const Text('Add'),
+                      GestureDetector(
+                        onTap: () => _showAddSemesterDialog(context),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.glassMedium,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: AppColors.glassBorder,
+                              width: 0.5,
+                            ),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.add, size: 16, color: Colors.white54),
+                              SizedBox(width: 4),
+                              Text(
+                                'Add',
+                                style: TextStyle(
+                                  color: Colors.white54,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                      ),
                     ],
                   ),
                 ),
@@ -155,6 +160,7 @@ class HomeScreen extends StatelessWidget {
                       final semester = provider.semesters[index];
                       return SemesterCard(
                         semester: semester,
+                        index: index,
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
@@ -171,6 +177,7 @@ class HomeScreen extends StatelessWidget {
                               content: Text('${semester.name} deleted'),
                               action: SnackBarAction(
                                 label: 'Undo',
+                                textColor: Colors.white,
                                 onPressed: () {
                                   provider.addSemester(semester.name);
                                 },
@@ -183,23 +190,91 @@ class HomeScreen extends StatelessWidget {
                     childCount: provider.semesters.length,
                   ),
                 ),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: 100),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 100)),
             ],
           );
         },
       ),
       floatingActionButton: Consumer<CgpaProvider>(
-        builder: (context, provider, child) {
-          return FloatingActionButton.extended(
+        builder: (context, provider, _) {
+          return FloatingActionButton(
             onPressed: () => _showAddSemesterDialog(context),
-            icon: const Icon(Icons.add),
-            label: const Text('Add Semester'),
+            elevation: 8,
+            shape: const CircleBorder(),
+            child: const Icon(Icons.add, size: 28),
           );
         },
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+    );
+  }
+
+  Widget _buildMenuButton(BuildContext context, CgpaProvider provider) {
+    return PopupMenuButton<String>(
+      icon: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.glassMedium,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.glassBorder, width: 0.5),
+        ),
+        child: const Icon(Icons.more_horiz, color: Colors.white54, size: 20),
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: AppColors.glassBorder, width: 0.5),
+      ),
+      color: AppColors.surfaceElevated,
+      onSelected: (value) async {
+        if (value == 'clear') {
+          final confirmed = await showDialog<bool>(
+            context: context,
+            builder: (context) => AlertDialog(
+              backgroundColor: AppColors.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(
+                    color: AppColors.glassBorder, width: 0.5),
+              ),
+              title: const Text('Clear All Data',
+                  style: TextStyle(color: Colors.white)),
+              content: const Text(
+                'This will permanently delete all semesters and courses.',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: const Text('Cancel'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  style: TextButton.styleFrom(
+                      foregroundColor: AppColors.destructive),
+                  child: const Text('Clear All'),
+                ),
+              ],
+            ),
+          );
+          if (confirmed == true && context.mounted) {
+            await provider.clearAllData();
+          }
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: 'clear',
+          child: Row(
+            children: [
+              const Icon(Icons.delete_forever_outlined,
+                  size: 18, color: AppColors.destructive),
+              const SizedBox(width: 12),
+              Text('Clear All Data',
+                  style: TextStyle(
+                      color: AppColors.destructive.withValues(alpha: 0.8))),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -211,41 +286,40 @@ class HomeScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(24),
+              width: 80,
+              height: 80,
               decoration: BoxDecoration(
-                color: AppTheme.primaryGreen.withOpacity(0.1),
+                color: AppColors.glassMedium,
                 shape: BoxShape.circle,
+                border: Border.all(
+                  color: AppColors.glassBorder,
+                  width: 0.5,
+                ),
               ),
               child: const Icon(
                 Icons.school_outlined,
-                size: 64,
-                color: AppTheme.primaryGreen,
+                size: 36,
+                color: AppColors.textTertiary,
               ),
             ),
             const SizedBox(height: 24),
             const Text(
               'No Semesters Yet',
               style: TextStyle(
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: AppTheme.darkGreen,
+                color: Colors.white,
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              'Start by adding your first semester to track your academic progress.',
+            const Text(
+              'Add your first semester to start tracking your CGPA.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                color: Colors.grey.shade600,
+                color: AppColors.textTertiary,
                 height: 1.5,
               ),
-            ),
-            const SizedBox(height: 32),
-            ElevatedButton.icon(
-              onPressed: () => _showAddSemesterDialog(context),
-              icon: const Icon(Icons.add),
-              label: const Text('Add First Semester'),
             ),
           ],
         ),
@@ -260,7 +334,13 @@ class HomeScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Add Semester'),
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: AppColors.glassBorder, width: 0.5),
+        ),
+        title: const Text('Add Semester',
+            style: TextStyle(color: Colors.white)),
         content: Form(
           key: formKey,
           child: Column(
@@ -268,6 +348,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               TextFormField(
                 controller: controller,
+                style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
                   labelText: 'Semester Name',
                   hintText: 'e.g., Year 1 Semester 1',
@@ -292,7 +373,9 @@ class HomeScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
               if (formKey.currentState!.validate()) {
-                context.read<CgpaProvider>().addSemester(controller.text.trim());
+                context
+                    .read<CgpaProvider>()
+                    .addSemester(controller.text.trim());
                 Navigator.of(context).pop();
               }
             },

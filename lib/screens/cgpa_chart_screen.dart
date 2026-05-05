@@ -23,33 +23,38 @@ class CgpaChartScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(24),
+                    width: 80,
+                    height: 80,
                     decoration: BoxDecoration(
-                      color: AppTheme.primaryGreen.withOpacity(0.1),
+                      color: AppColors.glassMedium,
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.glassBorder,
+                        width: 0.5,
+                      ),
                     ),
                     child: const Icon(
                       Icons.show_chart,
-                      size: 56,
-                      color: AppTheme.primaryGreen,
+                      size: 36,
+                      color: AppColors.textTertiary,
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
                   const Text(
                     'No Data Yet',
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.darkGreen,
+                      color: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
+                  const Text(
                     'Add semesters and courses to see your CGPA trend.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.grey.shade600,
+                      color: AppColors.textTertiary,
                     ),
                   ),
                 ],
@@ -58,59 +63,55 @@ class CgpaChartScreen extends StatelessWidget {
           }
 
           final gpaData = _buildGpaData(semesters);
-          final maxY = 4.0;
-          final minY = 0.0;
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+                    color: AppColors.glassMedium,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.glassBorder,
+                      width: 0.5,
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'CGPA Over Semesters',
+                        'GPA Over Semesters',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
+                          color: Colors.white,
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      Text(
+                      const SizedBox(height: 4),
+                      const Text(
                         'Your academic performance trend',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Colors.grey.shade600,
+                          color: AppColors.textTertiary,
                         ),
                       ),
                       const SizedBox(height: 24),
                       SizedBox(
-                        height: 280,
+                        height: 260,
                         child: LineChart(
                           LineChartData(
-                            minY: minY,
-                            maxY: maxY,
+                            minY: 0,
+                            maxY: 4,
                             gridData: FlGridData(
                               show: true,
                               drawVerticalLine: false,
                               horizontalInterval: 1,
                               getDrawingHorizontalLine: (value) {
                                 return FlLine(
-                                  color: Colors.grey.shade200,
+                                  color: Colors.white.withValues(alpha: 0.05),
                                   strokeWidth: 1,
                                 );
                               },
@@ -119,14 +120,17 @@ class CgpaChartScreen extends StatelessWidget {
                               leftTitles: AxisTitles(
                                 sideTitles: SideTitles(
                                   showTitles: true,
-                                  reservedSize: 40,
+                                  reservedSize: 36,
                                   interval: 1,
                                   getTitlesWidget: (value, meta) {
-                                    return Text(
-                                      value.toStringAsFixed(0),
-                                      style: TextStyle(
-                                        color: Colors.grey.shade600,
-                                        fontSize: 12,
+                                    return Padding(
+                                      padding: const EdgeInsets.only(right: 8),
+                                      child: Text(
+                                        value.toStringAsFixed(0),
+                                        style: TextStyle(
+                                          color: AppColors.textTertiary,
+                                          fontSize: 11,
+                                        ),
                                       ),
                                     );
                                   },
@@ -135,16 +139,18 @@ class CgpaChartScreen extends StatelessWidget {
                               bottomTitles: AxisTitles(
                                 sideTitles: SideTitles(
                                   showTitles: true,
-                                  reservedSize: 40,
+                                  reservedSize: 32,
                                   getTitlesWidget: (value, meta) {
                                     final index = value.toInt();
-                                    if (index >= 0 && index < semesters.length) {
+                                    if (index >= 0 &&
+                                        index < semesters.length) {
                                       return Padding(
-                                        padding: const EdgeInsets.only(top: 8),
+                                        padding:
+                                            const EdgeInsets.only(top: 8),
                                         child: Text(
                                           'S${index + 1}',
                                           style: TextStyle(
-                                            color: Colors.grey.shade600,
+                                            color: AppColors.textTertiary,
                                             fontSize: 11,
                                             fontWeight: FontWeight.w500,
                                           ),
@@ -168,17 +174,18 @@ class CgpaChartScreen extends StatelessWidget {
                                 spots: gpaData,
                                 isCurved: true,
                                 curveSmoothness: 0.3,
-                                color: AppTheme.primaryGreen,
-                                barWidth: 3,
+                                color: const Color(0xFF5AC8FA),
+                                barWidth: 2.5,
                                 isStrokeCapRound: true,
                                 dotData: FlDotData(
                                   show: true,
-                                  getDotPainter: (spot, percent, bar, index) {
+                                  getDotPainter:
+                                      (spot, percent, bar, index) {
                                     return FlDotCirclePainter(
-                                      radius: 5,
-                                      color: Colors.white,
+                                      radius: 4,
+                                      color: const Color(0xFF0A0A0A),
                                       strokeWidth: 2,
-                                      strokeColor: AppTheme.primaryGreen,
+                                      strokeColor: const Color(0xFF5AC8FA),
                                     );
                                   },
                                 ),
@@ -188,8 +195,10 @@ class CgpaChartScreen extends StatelessWidget {
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: [
-                                      AppTheme.primaryGreen.withOpacity(0.3),
-                                      AppTheme.primaryGreen.withOpacity(0.0),
+                                      const Color(0xFF5AC8FA)
+                                          .withValues(alpha: 0.15),
+                                      const Color(0xFF5AC8FA)
+                                          .withValues(alpha: 0.0),
                                     ],
                                   ),
                                 ),
@@ -199,9 +208,10 @@ class CgpaChartScreen extends StatelessWidget {
                                     .map((e) => FlSpot(e.x, 3.50))
                                     .toList(),
                                 isCurved: false,
-                                color: AppTheme.gold.withOpacity(0.5),
+                                color: const Color(0xFFFFD60A)
+                                    .withValues(alpha: 0.3),
                                 barWidth: 1,
-                                dashArray: [5, 5],
+                                dashArray: [6, 4],
                                 dotData: const FlDotData(show: false),
                               ),
                             ],
@@ -209,8 +219,8 @@ class CgpaChartScreen extends StatelessWidget {
                               enabled: true,
                               touchTooltipData: LineTouchTooltipData(
                                 getTooltipColor: (touchedSpot) =>
-                                    AppTheme.darkGreen,
-                                tooltipRoundedRadius: 8,
+                                    AppColors.surfaceElevated,
+                                tooltipRoundedRadius: 10,
                                 getTooltipItems: (touchedSpots) {
                                   return touchedSpots.map((spot) {
                                     final index = spot.x.toInt();
@@ -218,9 +228,9 @@ class CgpaChartScreen extends StatelessWidget {
                                         index < semesters.length) {
                                       return LineTooltipItem(
                                         '${semesters[index].name}\n',
-                                        const TextStyle(
-                                          color: Colors.white70,
-                                          fontSize: 12,
+                                        TextStyle(
+                                          color: AppColors.textTertiary,
+                                          fontSize: 11,
                                         ),
                                         children: [
                                           TextSpan(
@@ -246,27 +256,29 @@ class CgpaChartScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
                 Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppTheme.gold.withOpacity(0.1),
+                    color: const Color(0xFFFFD60A).withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: AppTheme.gold.withOpacity(0.3),
+                      color:
+                          const Color(0xFFFFD60A).withValues(alpha: 0.12),
+                      width: 0.5,
                     ),
                   ),
                   child: Row(
                     children: [
                       const Icon(Icons.info_outline,
-                          color: AppTheme.darkGold, size: 20),
-                      const SizedBox(width: 12),
+                          color: Color(0xFFFFD60A), size: 16),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'The gold dashed line indicates the Dean\'s List threshold (3.50)',
+                          'Gold dashed line = Dean\'s List threshold (3.50)',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey.shade700,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ),
@@ -279,6 +291,7 @@ class CgpaChartScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
+                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -292,9 +305,12 @@ class CgpaChartScreen extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 8),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.grey.shade200),
+                        color: AppColors.glassMedium,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: AppColors.glassBorder,
+                          width: 0.5,
+                        ),
                       ),
                       child: Row(
                         children: [
@@ -302,7 +318,7 @@ class CgpaChartScreen extends StatelessWidget {
                             width: 40,
                             height: 40,
                             decoration: BoxDecoration(
-                              color: AppTheme.primaryGreen.withOpacity(0.1),
+                              color: AppColors.surfaceHigh,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Center(
@@ -310,7 +326,8 @@ class CgpaChartScreen extends StatelessWidget {
                                 'S${index + 1}',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w700,
-                                  color: AppTheme.primaryGreen,
+                                  color: Colors.white60,
+                                  fontSize: 13,
                                 ),
                               ),
                             ),
@@ -324,13 +341,15 @@ class CgpaChartScreen extends StatelessWidget {
                                   semester.name,
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    fontSize: 14,
                                   ),
                                 ),
                                 Text(
-                                  '${semester.courses.length} courses • ${semester.totalCredits.toStringAsFixed(1)} credits',
-                                  style: TextStyle(
+                                  '${semester.courses.length} courses  •  ${semester.totalCredits.toStringAsFixed(1)} cr',
+                                  style: const TextStyle(
                                     fontSize: 12,
-                                    color: Colors.grey.shade600,
+                                    color: AppColors.textTertiary,
                                   ),
                                 ),
                               ],
@@ -343,17 +362,20 @@ class CgpaChartScreen extends StatelessWidget {
                                 semester.isEmpty
                                     ? '-'
                                     : semester.gpa.toStringAsFixed(2),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
-                                  color: AppTheme.primaryGreen,
+                                  color: semester.isEmpty
+                                      ? AppColors.textTertiary
+                                      : AppColors.gradeColor(semester.gpa),
                                 ),
                               ),
-                              Text(
+                              const Text(
                                 'GPA',
                                 style: TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.grey.shade600,
+                                  fontSize: 10,
+                                  color: AppColors.textTertiary,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ],

@@ -24,17 +24,29 @@ class SemesterDetailScreen extends StatelessWidget {
         if (semester == null) {
           return Scaffold(
             appBar: AppBar(title: const Text('Semester')),
-            body: const Center(child: Text('Semester not found')),
+            body: const Center(
+              child: Text('Semester not found',
+                  style: TextStyle(color: AppColors.textSecondary)),
+            ),
           );
         }
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(semester.name),
+            title: Text(
+              semester.name,
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.edit_outlined),
-                onPressed: () => _showEditSemesterDialog(context, semester),
+                icon: const Icon(Icons.edit_outlined,
+                    color: AppColors.textSecondary, size: 20),
+                onPressed: () =>
+                    _showEditSemesterDialog(context, semester),
               ),
             ],
           ),
@@ -45,8 +57,10 @@ class SemesterDetailScreen extends StatelessWidget {
               ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -55,14 +69,43 @@ class SemesterDetailScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
+                          color: Colors.white,
                         ),
                       ),
                       if (semester.courses.isNotEmpty)
-                        TextButton.icon(
-                          onPressed: () =>
+                        GestureDetector(
+                          onTap: () =>
                               _showCourseDialog(context, semesterId),
-                          icon: const Icon(Icons.add, size: 18),
-                          label: const Text('Add'),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.glassMedium,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: AppColors.glassBorder,
+                                width: 0.5,
+                              ),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.add,
+                                    size: 16, color: Colors.white54),
+                                SizedBox(width: 4),
+                                Text(
+                                  'Add',
+                                  style: TextStyle(
+                                    color: Colors.white54,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                     ],
                   ),
@@ -84,23 +127,25 @@ class SemesterDetailScreen extends StatelessWidget {
                             _showCourseDialog(context, semesterId, course),
                         onDelete: () => _deleteCourse(context, course),
                         onToggleClearance: () {
-                          provider.toggleClearanceMode(semesterId, course.id);
+                          provider.toggleClearanceMode(
+                              semesterId, course.id);
                         },
                       );
                     },
                     childCount: semester.courses.length,
                   ),
                 ),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: 100),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 100)),
             ],
           ),
           floatingActionButton: semester.courses.isEmpty
               ? null
               : FloatingActionButton(
-                  onPressed: () => _showCourseDialog(context, semesterId),
-                  child: const Icon(Icons.add),
+                  onPressed: () =>
+                      _showCourseDialog(context, semesterId),
+                  elevation: 8,
+                  shape: const CircleBorder(),
+                  child: const Icon(Icons.add, size: 28),
                 ),
         );
       },
@@ -112,22 +157,20 @@ class SemesterDetailScreen extends StatelessWidget {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
+        gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppTheme.primaryGreen.withOpacity(0.9),
-            AppTheme.darkGreen.withOpacity(0.95),
+            Color(0xFF1A1A2E),
+            Color(0xFF16213E),
+            Color(0xFF0F3460),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppTheme.primaryGreen.withOpacity(0.3),
-            blurRadius: 15,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        border: Border.all(
+          color: AppColors.glassBorder,
+          width: 0.5,
+        ),
       ),
       child: Column(
         children: [
@@ -150,27 +193,31 @@ class SemesterDetailScreen extends StatelessWidget {
                       '${semester.courses.length} course${semester.courses.length != 1 ? 's' : ''}',
                       style: TextStyle(
                         fontSize: 14,
-                        color: Colors.white.withOpacity(0.8),
+                        color: Colors.white.withValues(alpha: 0.5),
                       ),
                     ),
                   ],
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.white.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.12),
+                    width: 0.5,
+                  ),
                 ),
                 child: Column(
                   children: [
                     Text(
-                      semester.isEmpty ? '-' : semester.gpa.toStringAsFixed(2),
+                      semester.isEmpty
+                          ? '-'
+                          : semester.gpa.toStringAsFixed(2),
                       style: const TextStyle(
-                        fontSize: 28,
+                        fontSize: 24,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
@@ -178,8 +225,9 @@ class SemesterDetailScreen extends StatelessWidget {
                     const Text(
                       'GPA',
                       style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white70,
+                        fontSize: 10,
+                        color: AppColors.textTertiary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -189,39 +237,40 @@ class SemesterDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.08),
+                width: 0.5,
+              ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _buildStatItem(
-                  Icons.credit_card_outlined,
-                  '${semester.totalCredits.toStringAsFixed(1)}',
+                  semester.totalCredits.toStringAsFixed(1),
                   'Credits',
                 ),
                 Container(
                   width: 1,
-                  height: 30,
-                  color: Colors.white.withOpacity(0.2),
+                  height: 28,
+                  color: Colors.white.withValues(alpha: 0.08),
                 ),
                 _buildStatItem(
-                  Icons.grade_outlined,
                   semester.isEmpty
                       ? '-'
-                      : semester.totalQualityPoints.toStringAsFixed(2),
+                      : semester.totalQualityPoints.toStringAsFixed(1),
                   'Quality Pts',
                 ),
                 Container(
                   width: 1,
-                  height: 30,
-                  color: Colors.white.withOpacity(0.2),
+                  height: 28,
+                  color: Colors.white.withValues(alpha: 0.08),
                 ),
                 _buildStatItem(
-                  Icons.percent,
-                  _getCompletionRate(semester),
+                  _getPassRate(semester),
                   'Pass Rate',
                 ),
               ],
@@ -232,11 +281,9 @@ class SemesterDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatItem(IconData icon, String value, String label) {
+  Widget _buildStatItem(String value, String label) {
     return Column(
       children: [
-        Icon(icon, color: Colors.white70, size: 18),
-        const SizedBox(height: 4),
         Text(
           value,
           style: const TextStyle(
@@ -245,23 +292,24 @@ class SemesterDetailScreen extends StatelessWidget {
             color: Colors.white,
           ),
         ),
+        const SizedBox(height: 2),
         Text(
           label,
           style: TextStyle(
-            fontSize: 11,
-            color: Colors.white.withOpacity(0.7),
+            fontSize: 10,
+            color: Colors.white.withValues(alpha: 0.4),
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],
     );
   }
 
-  String _getCompletionRate(Semester semester) {
+  String _getPassRate(Semester semester) {
     if (semester.courses.isEmpty) return '-';
-    final passedCourses =
+    final passed =
         semester.courses.where((c) => c.grade.points >= 2.0).length;
-    final rate = (passedCourses / semester.courses.length) * 100;
-    return '${rate.toStringAsFixed(0)}%';
+    return '${((passed / semester.courses.length) * 100).toStringAsFixed(0)}%';
   }
 
   Widget _buildEmptyState(BuildContext context, String semesterId) {
@@ -272,44 +320,45 @@ class SemesterDetailScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(24),
+              width: 72,
+              height: 72,
               decoration: BoxDecoration(
-                color: AppTheme.gold.withOpacity(0.1),
+                color: AppColors.glassMedium,
                 shape: BoxShape.circle,
+                border: Border.all(
+                  color: AppColors.glassBorder,
+                  width: 0.5,
+                ),
               ),
               child: const Icon(
                 Icons.book_outlined,
-                size: 56,
-                color: AppTheme.darkGold,
+                size: 32,
+                color: AppColors.textTertiary,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             const Text(
               'No Courses Added',
               style: TextStyle(
-                fontSize: 20,
+                fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: AppTheme.darkGreen,
+                color: Colors.white,
               ),
             ),
             const SizedBox(height: 8),
-            Text(
+            const Text(
               'Add courses to calculate your semester GPA.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                color: Colors.grey.shade600,
+                color: AppColors.textTertiary,
                 height: 1.5,
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 28),
             ElevatedButton.icon(
               onPressed: () => _showCourseDialog(context, semesterId),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.gold,
-                foregroundColor: AppTheme.darkGreen,
-              ),
-              icon: const Icon(Icons.add),
+              icon: const Icon(Icons.add, size: 18),
               label: const Text('Add First Course'),
             ),
           ],
@@ -339,12 +388,12 @@ class SemesterDetailScreen extends StatelessWidget {
   void _deleteCourse(BuildContext context, Course course) {
     final provider = context.read<CgpaProvider>();
     provider.removeCourse(semesterId, course.id);
-
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('${course.title} deleted'),
         action: SnackBarAction(
           label: 'Undo',
+          textColor: Colors.white,
           onPressed: () {
             provider.addCourse(semesterId, course);
           },
@@ -360,7 +409,13 @@ class SemesterDetailScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Edit Semester'),
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: AppColors.glassBorder, width: 0.5),
+        ),
+        title: const Text('Edit Semester',
+            style: TextStyle(color: Colors.white)),
         content: Form(
           key: formKey,
           child: Column(
@@ -368,6 +423,7 @@ class SemesterDetailScreen extends StatelessWidget {
             children: [
               TextFormField(
                 controller: controller,
+                style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
                   labelText: 'Semester Name',
                 ),

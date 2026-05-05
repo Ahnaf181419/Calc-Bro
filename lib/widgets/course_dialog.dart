@@ -49,204 +49,210 @@ class _CourseDialogState extends State<CourseDialog> {
     final isEditing = widget.course != null;
 
     return Dialog(
+      backgroundColor: AppColors.surface,
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 400),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: AppColors.glassBorder, width: 0.5),
+      ),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      isEditing ? 'Edit Course' : 'Add Course',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).pop(),
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: AppTheme.primaryGreen.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(12),
+                          color: AppColors.surfaceHigh,
+                          borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(
-                          Icons.school_outlined,
-                          color: AppTheme.primaryGreen,
-                        ),
+                        child: const Icon(Icons.close,
+                            size: 18, color: AppColors.textSecondary),
                       ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              isEditing ? 'Edit Course' : 'Add Course',
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            Text(
-                              isEditing ? 'Update course details'
-                                  : 'Enter course information',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: Colors.grey.shade600,
-                              ),
-                            ),
-                          ],
-                        ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  isEditing ? 'Update course details' : 'Enter course information',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                TextFormField(
+                  controller: _titleController,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                    labelText: 'Course Title',
+                    hintText: 'e.g., Data Structures',
+                    prefixIcon: Icon(Icons.book_outlined, color: AppColors.textTertiary),
+                  ),
+                  textCapitalization: TextCapitalization.words,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Please enter course title';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 14),
+                TextFormField(
+                  controller: _codeController,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                    labelText: 'Course Code',
+                    hintText: 'e.g., CSE 2101',
+                    prefixIcon: Icon(Icons.tag, color: AppColors.textTertiary),
+                  ),
+                  textCapitalization: TextCapitalization.characters,
+                ),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<double>(
+                  value: _credits,
+                  style: const TextStyle(color: Colors.white),
+                  dropdownColor: AppColors.surfaceElevated,
+                  decoration: const InputDecoration(
+                    labelText: 'Credit Hours',
+                    prefixIcon: Icon(Icons.credit_card_outlined,
+                        color: AppColors.textTertiary),
+                  ),
+                  items: _creditOptions.map((credit) {
+                    return DropdownMenuItem(
+                      value: credit,
+                      child: Text(
+                        '$credit credits',
+                        style: const TextStyle(color: Colors.white),
                       ),
-                      IconButton(
+                    );
+                  }).toList(),
+                  onChanged: (value) {
+                    if (value != null) setState(() => _credits = value);
+                  },
+                ),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<Grade>(
+                  value: _grade,
+                  style: const TextStyle(color: Colors.white),
+                  dropdownColor: AppColors.surfaceElevated,
+                  decoration: InputDecoration(
+                    labelText: 'Grade',
+                    prefixIcon: Icon(Icons.grade_outlined,
+                        color: AppColors.textTertiary),
+                  ),
+                  items: Grade.allGrades.map((grade) {
+                    return DropdownMenuItem(
+                      value: grade,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: AppColors.gradeColor(grade.points),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            grade.label,
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                          const Spacer(),
+                          Text(
+                            grade.points.toStringAsFixed(2),
+                            style: TextStyle(
+                              color: AppColors.textTertiary,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (value) {
+                    if (value != null) setState(() => _grade = value);
+                  },
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.orange.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: AppColors.orange.withValues(alpha: 0.15),
+                      width: 0.5,
+                    ),
+                  ),
+                  child: CheckboxListTile(
+                    value: _clearanceMode,
+                    onChanged: (value) {
+                      setState(() => _clearanceMode = value ?? false);
+                    },
+                    title: const Text(
+                      'Clearance Mode',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.orange,
+                        fontSize: 14,
+                      ),
+                    ),
+                    subtitle: const Text(
+                      'Max grade capped at B (3.00)',
+                      style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
+                    ),
+                    secondary: Icon(
+                      Icons.shield_outlined,
+                      color: AppColors.orange.withValues(alpha: 0.6),
+                      size: 20,
+                    ),
+                    activeColor: AppColors.orange,
+                    checkboxShape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  TextFormField(
-                    controller: _titleController,
-                    decoration: const InputDecoration(
-                      labelText: 'Course Title',
-                      hintText: 'e.g., Data Structures',
-                      prefixIcon: Icon(Icons.book_outlined),
-                    ),
-                    textCapitalization: TextCapitalization.words,
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Please enter course title';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _codeController,
-                    decoration: const InputDecoration(
-                      labelText: 'Course Code (Optional)',
-                      hintText: 'e.g., CSE 2101',
-                      prefixIcon: Icon(Icons.tag),
-                    ),
-                    textCapitalization: TextCapitalization.characters,
-                  ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField<double>(
-                    value: _credits,
-                    decoration: const InputDecoration(
-                      labelText: 'Credit Hours',
-                      prefixIcon: Icon(Icons.credit_card_outlined),
-                    ),
-                    items: _creditOptions.map((credit) {
-                      return DropdownMenuItem(
-                        value: credit,
-                        child: Text('$credit credits'),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() => _credits = value);
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField<Grade>(
-                    value: _grade,
-                    decoration: const InputDecoration(
-                      labelText: 'Grade',
-                      prefixIcon: Icon(Icons.grade_outlined),
-                    ),
-                    items: Grade.allGrades.map((grade) {
-                      return DropdownMenuItem(
-                        value: grade,
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 8,
-                              height: 8,
-                              decoration: BoxDecoration(
-                                color: _getGradeColor(grade),
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Text(grade.label),
-                            const Spacer(),
-                            Text(
-                              grade.points.toStringAsFixed(2),
-                              style: TextStyle(
-                                color: Colors.grey.shade600,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() => _grade = value);
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppTheme.darkGold.withOpacity(0.08),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: AppTheme.darkGold.withOpacity(0.3),
+                        child: const Text('Cancel'),
                       ),
                     ),
-                    child: CheckboxListTile(
-                      value: _clearanceMode,
-                      onChanged: (value) {
-                        setState(() => _clearanceMode = value ?? false);
-                      },
-                      title: const Text(
-                        'Clearance Mode',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: AppTheme.darkGold,
-                        ),
-                      ),
-                      subtitle: const Text(
-                        'Maximum attainable grade is B (3.00)',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      secondary: Icon(
-                        Icons.shield_outlined,
-                        color: AppTheme.darkGold.withOpacity(0.7),
-                      ),
-                      activeColor: AppTheme.darkGold,
-                      checkboxShape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 4,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: _saveCourse,
+                        child: Text(isEditing ? 'Update' : 'Add Course'),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 28),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          child: const Text('Cancel'),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: _saveCourse,
-                          child: Text(isEditing ? 'Update' : 'Add'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
@@ -266,26 +272,6 @@ class _CourseDialogState extends State<CourseDialog> {
       );
       widget.onSave(course);
       Navigator.of(context).pop();
-    }
-  }
-
-  Color _getGradeColor(Grade grade) {
-    switch (grade) {
-      case Grade.aPlus:
-      case Grade.a:
-      case Grade.aMinus:
-        return AppTheme.primaryGreen;
-      case Grade.bPlus:
-      case Grade.b:
-      case Grade.bMinus:
-        return AppTheme.lightGreen;
-      case Grade.cPlus:
-      case Grade.c:
-        return AppTheme.gold;
-      case Grade.d:
-        return AppTheme.darkGold;
-      case Grade.f:
-        return AppTheme.errorRed;
     }
   }
 }
