@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import 'package:calc_bro/theme/app_theme.dart';
 
 class TargetCalculatorDialog extends StatefulWidget {
   final double currentCgpa;

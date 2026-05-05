@@ -1,5 +1,5 @@
 import 'package:uuid/uuid.dart';
-import 'course.dart';
+import 'package:calc_bro/data/models/course.dart';
 
 class Semester {
   final String id;

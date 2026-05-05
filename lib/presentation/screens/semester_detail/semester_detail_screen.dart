@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/cgpa_provider.dart';
-import '../models/semester.dart';
-import '../models/course.dart';
-import '../widgets/course_tile.dart';
-import '../widgets/course_dialog.dart';
-import '../theme/app_theme.dart';
+import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
+import 'package:calc_bro/data/models/semester.dart';
+import 'package:calc_bro/data/models/course.dart';
+import 'package:calc_bro/presentation/widgets/course_tile.dart';
+import 'package:calc_bro/presentation/widgets/dialogs/course_dialog.dart';
+import 'package:calc_bro/theme/app_theme.dart';
 
 class SemesterDetailScreen extends StatelessWidget {
   final String semesterId;

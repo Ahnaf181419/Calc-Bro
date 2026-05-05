@@ -2,10 +2,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'providers/cgpa_provider.dart';
-import 'services/storage_service.dart';
-import 'screens/home_screen.dart';
-import 'theme/app_theme.dart';
+import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
+import 'package:calc_bro/data/services/storage_service.dart';
+import 'package:calc_bro/presentation/screens/home/home_screen.dart';
+import 'package:calc_bro/theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

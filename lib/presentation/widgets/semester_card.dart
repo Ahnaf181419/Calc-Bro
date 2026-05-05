@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/semester.dart';
-import '../theme/app_theme.dart';
+import 'package:calc_bro/data/models/semester.dart';
+import 'package:calc_bro/theme/app_theme.dart';
 
 class SemesterCard extends StatelessWidget {
   final Semester semester;

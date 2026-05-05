@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
-import '../providers/cgpa_provider.dart';
-import '../theme/app_theme.dart';
+import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
+import 'package:calc_bro/theme/app_theme.dart';
 
 class CgpaChartScreen extends StatelessWidget {
   const CgpaChartScreen({super.key});

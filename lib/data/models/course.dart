@@ -1,5 +1,5 @@
 import 'package:uuid/uuid.dart';
-import 'grade.dart';
+import 'package:calc_bro/data/models/grade.dart';
 
 class Course {
   final String id;

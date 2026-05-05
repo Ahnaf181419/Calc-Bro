@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../models/course.dart';
-import '../models/grade.dart';
-import '../theme/app_theme.dart';
+import 'package:calc_bro/data/models/course.dart';
+import 'package:calc_bro/data/models/grade.dart';
+import 'package:calc_bro/theme/app_theme.dart';
 
 class CourseDialog extends StatefulWidget {
   final Course? course;

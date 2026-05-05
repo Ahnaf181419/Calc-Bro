@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/semester.dart';
+import 'package:calc_bro/data/models/semester.dart';
 
 class StorageService {
   static const String _semestersKey = 'cgpa_tracker_semesters';

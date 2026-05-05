@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import '../models/semester.dart';
-import '../models/course.dart';
-import '../models/grade.dart';
-import '../services/storage_service.dart';
+import 'package:calc_bro/data/models/semester.dart';
+import 'package:calc_bro/data/models/course.dart';
+import 'package:calc_bro/data/models/grade.dart';
+import 'package:calc_bro/data/services/storage_service.dart';
 
 class CgpaProvider extends ChangeNotifier {
   List<Semester> _semesters = [];

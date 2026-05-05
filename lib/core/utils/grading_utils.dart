@@ -1,4 +1,4 @@
-import '../models/grade.dart';
+import 'package:calc_bro/data/models/grade.dart';
 
 class GradingSystem {
   static const Map<Grade, Map<String, dynamic>> scale = {
