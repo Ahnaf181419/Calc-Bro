@@ -39,6 +39,26 @@ class Semester {
     );
   }
 
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is Semester &&
+        other.id == id &&
+        other.name == name &&
+        _listEquals(other.courses, courses);
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, Object.hashAll(courses));
+
+  static bool _listEquals(List<Course> a, List<Course> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,

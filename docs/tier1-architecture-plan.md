@@ -3,7 +3,7 @@
 > **Project:** CGPA Tracker for Ahsanullah University of Science and Technology  
 > **Tier:** 1 - Architecture & Code Quality  
 > **Date:** 2026-05-05  
-> **Status:** Phase 1 Complete
+> **Status:** Phase 2 Complete
 
 ---
 
@@ -216,9 +216,9 @@ After moving files, update every `import` statement across the entire codebase t
 
 ---
 
-## 5. Phase 2: Data Layer
+## 5. Phase 2: Data Layer ✅ DONE
 
-### Task 2.1: Create `CgpaRepository`
+### Task 2.1: Create `CgpaRepository` ✅
 
 **File:** `lib/data/repositories/cgpa_repository.dart`
 
@@ -261,7 +261,7 @@ class CgpaRepository {
 - Auto-saves after every mutation via `StorageService`
 - Returns immutable data (unmodifiable lists)
 
-### Task 2.2: Refactor `StorageService`
+### Task 2.2: Refactor `StorageService` ✅
 
 **File:** `lib/data/services/storage_service.dart`
 
@@ -271,7 +271,7 @@ class CgpaRepository {
 - Keep only raw data I/O operations
 - Add error handling with try/catch and return `Result` types
 
-### Task 2.3: Update Models
+### Task 2.3: Update Models ✅
 
 **Files:** `lib/data/models/`
 

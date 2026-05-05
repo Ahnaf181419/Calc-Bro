@@ -2,14 +2,18 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
+import 'package:calc_bro/data/repositories/cgpa_repository.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
+import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
 import 'package:calc_bro/presentation/screens/home/home_screen.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await StorageService.init();
+
+  final storageService = StorageService();
+  await storageService.init();
+  final repository = CgpaRepository(storageService: storageService);
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -21,16 +25,18 @@ void main() async {
 
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
-  runApp(const CgpaTrackerApp());
+  runApp(CgpaTrackerApp(repository: repository));
 }
 
 class CgpaTrackerApp extends StatelessWidget {
-  const CgpaTrackerApp({super.key});
+  final CgpaRepository repository;
+
+  const CgpaTrackerApp({super.key, required this.repository});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => CgpaProvider(),
+      create: (context) => CgpaProvider(repository: repository),
       child: MaterialApp(
         title: 'CGPA Tracker',
         debugShowCheckedModeBanner: false,

@@ -44,6 +44,21 @@ class Course {
     );
   }
 
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is Course &&
+        other.id == id &&
+        other.title == title &&
+        other.code == code &&
+        other.credits == credits &&
+        other.grade == grade &&
+        other.clearanceMode == clearanceMode;
+  }
+
+  @override
+  int get hashCode => Object.hash(id, title, code, credits, grade, clearanceMode);
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
