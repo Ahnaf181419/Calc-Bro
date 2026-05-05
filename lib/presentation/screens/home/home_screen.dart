@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
 import 'package:calc_bro/presentation/widgets/cgpa_card.dart';
 import 'package:calc_bro/presentation/widgets/semester_card.dart';
 import 'package:calc_bro/presentation/widgets/dialogs/target_calculator_dialog.dart';
 import 'package:calc_bro/theme/app_theme.dart';
-import 'package:calc_bro/presentation/screens/semester_detail/semester_detail_screen.dart';
-import 'package:calc_bro/presentation/screens/cgpa_chart/cgpa_chart_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -71,11 +70,7 @@ class HomeScreen extends StatelessWidget {
                   totalCredits: provider.totalCredits,
                   semesterCount: provider.totalSemesters,
                   onChartPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => const CgpaChartScreen(),
-                      ),
-                    );
+                    context.push('/chart');
                   },
                   onTargetPressed: () {
                     showDialog(
@@ -162,13 +157,7 @@ class HomeScreen extends StatelessWidget {
                         semester: semester,
                         index: index,
                         onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) => SemesterDetailScreen(
-                                semesterId: semester.id,
-                              ),
-                            ),
-                          );
+                          context.push('/semester/${semester.id}');
                         },
                         onDelete: () {
                           provider.removeSemester(semester.id);
