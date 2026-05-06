@@ -3,7 +3,7 @@
 > **Project:** CGPA Tracker for Ahsanullah University of Science and Technology  
 > **Tier:** 1 - Architecture & Code Quality  
 > **Date:** 2026-05-05  
-> **Status:** Phase 5 Complete
+> **Status:** Phase 6 Complete
 
 ---
 
@@ -350,22 +350,9 @@ class CgpaProvider extends ChangeNotifier {
 
 ---
 
-## 9. Phase 6: Widgets Update
+## 9. Phase 6: Widgets Update ✅ DONE
 
-### Task 6.1: Update All Widgets
-
-**Changes across all widgets:**
-- Update import paths to new locations
-- No UI changes (keep dark glass design)
-- Ensure all widgets use `context.read<T>()` for actions and `Consumer<T>` for state
-
-| Widget | File | Changes |
-|--------|------|---------|
-| CgpaCard | `presentation/widgets/cgpa_card.dart` | Import paths only |
-| SemesterCard | `presentation/widgets/semester_card.dart` | Import paths only |
-| CourseTile | `presentation/widgets/course_tile.dart` | Import paths only |
-| CourseDialog | `presentation/widgets/dialogs/course_dialog.dart` | Import paths only |
-| TargetCalculatorDialog | `presentation/widgets/dialogs/target_calculator_dialog.dart` | Import paths only |
+### Task 6.1: Update All Widgets ✅
 
 ---
 
