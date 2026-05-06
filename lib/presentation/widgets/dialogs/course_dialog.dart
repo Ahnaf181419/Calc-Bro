@@ -127,7 +127,7 @@ class _CourseDialogState extends State<CourseDialog> {
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<double>(
-                  value: _credits,
+                  initialValue: _credits,
                   style: const TextStyle(color: Colors.white),
                   dropdownColor: AppColors.surfaceElevated,
                   decoration: const InputDecoration(
@@ -150,7 +150,7 @@ class _CourseDialogState extends State<CourseDialog> {
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<Grade>(
-                  value: _grade,
+                  initialValue: _grade,
                   style: const TextStyle(color: Colors.white),
                   dropdownColor: AppColors.surfaceElevated,
                   decoration: InputDecoration(

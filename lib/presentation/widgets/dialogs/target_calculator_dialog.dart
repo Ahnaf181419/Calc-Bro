@@ -197,7 +197,7 @@ class _TargetCalculatorDialogState extends State<TargetCalculatorDialog> {
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<double>(
-                  value: _nextCredits,
+                  initialValue: _nextCredits,
                   style: const TextStyle(color: Colors.white),
                   dropdownColor: AppColors.surfaceElevated,
                   decoration: const InputDecoration(
