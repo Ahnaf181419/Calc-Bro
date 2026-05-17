@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:calc_bro/presentation/screens/home/home_screen.dart';
@@ -42,7 +43,7 @@ final _chartNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'chart');
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/',
-  debugLogDiagnostics: true,
+  debugLogDiagnostics: kDebugMode,
   routes: [
     GoRoute(
       path: '/',

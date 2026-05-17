@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
+import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 class CgpaChartScreen extends StatelessWidget {
@@ -393,7 +394,7 @@ class CgpaChartScreen extends StatelessWidget {
     );
   }
 
-  List<FlSpot> _buildGpaData(List semesters) {
+  List<FlSpot> _buildGpaData(List<Semester> semesters) {
     return semesters.asMap().entries.map((entry) {
       return FlSpot(entry.key.toDouble(), entry.value.gpa);
     }).toList();

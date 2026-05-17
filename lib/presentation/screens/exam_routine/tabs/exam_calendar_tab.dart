@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:calc_bro/presentation/providers/exam_provider.dart';
 import 'package:calc_bro/presentation/widgets/exam/exam_card.dart';
+import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 class ExamCalendarTab extends StatefulWidget {
@@ -269,7 +270,7 @@ class _ExamCalendarTabState extends State<ExamCalendarTab> {
     );
   }
 
-  Color _getExamDotColor(ExamProvider provider, List exams) {
+  Color _getExamDotColor(ExamProvider provider, List<Exam> exams) {
     if (exams.isEmpty) return Colors.transparent;
     final exam = exams.first;
     final type = provider.getExamTypeById(exam.examTypeId);

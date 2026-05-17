@@ -137,28 +137,28 @@ void main() {
       final totalCreditsAfter = 30.0 + 15.0;
       final targetTotalQp = 3.50 * totalCreditsAfter;
       final currentQp = 3.00 * 30.0;
-      final expected = ((targetTotalQp - currentQp) / 15.0).clamp(0.0, 4.0);
+      final expected = (targetTotalQp - currentQp) / 15.0;
       expect(result, closeTo(expected, 0.001));
     });
 
-    test('clamps result to max 4.0', () {
+    test('returns unclamped value when required GPA exceeds 4.0', () {
       final result = GradingSystem.calculateRequiredGpa(
         currentCgpa: 2.00,
         currentTotalCredits: 60.0,
         targetCgpa: 4.00,
         nextSemesterCredits: 3.0,
       );
-      expect(result, 4.0);
+      expect(result, greaterThan(4.0));
     });
 
-    test('clamps result to min 0.0', () {
+    test('returns negative value when target is below current CGPA', () {
       final result = GradingSystem.calculateRequiredGpa(
         currentCgpa: 4.00,
         currentTotalCredits: 30.0,
         targetCgpa: 2.00,
         nextSemesterCredits: 15.0,
       );
-      expect(result, 0.0);
+      expect(result, lessThan(0.0));
     });
   });
 

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
 import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/course.dart';
+import 'package:calc_bro/core/utils/grading_utils.dart';
 import 'package:calc_bro/presentation/widgets/course_tile.dart';
 import 'package:calc_bro/presentation/widgets/dialogs/course_dialog.dart';
 import 'package:calc_bro/theme/app_theme.dart';
@@ -308,7 +309,7 @@ class SemesterDetailScreen extends StatelessWidget {
   String _getPassRate(Semester semester) {
     if (semester.courses.isEmpty) return '-';
     final passed =
-        semester.courses.where((c) => c.grade.points >= 2.0).length;
+        semester.courses.where((c) => c.grade.points >= GradingSystem.passingGradePoints).length;
     return '${((passed / semester.courses.length) * 100).toStringAsFixed(0)}%';
   }
 

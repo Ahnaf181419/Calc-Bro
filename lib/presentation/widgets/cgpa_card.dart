@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
+import 'package:calc_bro/core/utils/grading_utils.dart';
 
 class CgpaCard extends StatelessWidget {
   final double cgpa;
@@ -112,7 +113,7 @@ class CgpaCard extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          _getGradeLabel(),
+                          GradingSystem.getGradeLabel(cgpa),
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -264,16 +265,4 @@ class CgpaCard extends StatelessWidget {
     );
   }
 
-  String _getGradeLabel() {
-    if (cgpa >= 4.00) return 'A+';
-    if (cgpa >= 3.75) return 'A';
-    if (cgpa >= 3.50) return 'A-';
-    if (cgpa >= 3.25) return 'B+';
-    if (cgpa >= 3.00) return 'B';
-    if (cgpa >= 2.75) return 'B-';
-    if (cgpa >= 2.50) return 'C+';
-    if (cgpa >= 2.25) return 'C';
-    if (cgpa >= 2.00) return 'D';
-    return 'F';
-  }
 }

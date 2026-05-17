@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:calc_bro/presentation/providers/exam_provider.dart';
 import 'package:calc_bro/presentation/widgets/exam/exam_card.dart';
+import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/presentation/widgets/exam/empty_exam_state.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
@@ -111,7 +112,7 @@ class _ExamWeekTabState extends State<ExamWeekTab> {
 
   Widget _buildDayRow(
     DateTime date,
-    List dayExams,
+    List<Exam> dayExams,
     ExamProvider provider,
     bool isToday,
   ) {

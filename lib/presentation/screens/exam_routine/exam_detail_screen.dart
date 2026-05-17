@@ -6,6 +6,9 @@ import 'package:calc_bro/presentation/widgets/exam/exam_countdown_widget.dart';
 import 'package:calc_bro/presentation/widgets/exam/exam_dialog.dart';
 import 'package:calc_bro/presentation/widgets/exam/study_progress_bar.dart';
 import 'package:calc_bro/presentation/widgets/exam/syllabus_editor.dart';
+import 'package:calc_bro/core/utils/date_formatters.dart';
+import 'package:calc_bro/data/models/exam.dart';
+import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 class ExamDetailScreen extends StatelessWidget {
@@ -181,7 +184,7 @@ class ExamDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoCard(dynamic exam, dynamic examType) {
+  Widget _buildInfoCard(Exam exam, ExamType? examType) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -220,10 +223,10 @@ class ExamDetailScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 16),
-          _buildInfoRow(Icons.calendar_today_outlined, _formatDate(exam.dateTime)),
+          _buildInfoRow(Icons.calendar_today_outlined, DateFormatters.formatFullDate(exam.dateTime)),
           const SizedBox(height: 10),
           _buildInfoRow(Icons.access_time,
-              '${_formatTime(exam.dateTime)} (${(exam.durationMinutes / 60).toStringAsFixed(exam.durationMinutes % 60 == 0 ? 0 : 1)}h)'),
+              '${DateFormatters.formatTime12h(exam.dateTime)} (${DateFormatters.formatDuration(exam.durationMinutes)})'),
           if (exam.venue.isNotEmpty) ...[
             const SizedBox(height: 10),
             _buildInfoRow(Icons.location_on_outlined, exam.venue),
@@ -249,18 +252,4 @@ class ExamDetailScreen extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime dt) {
-    const months = [
-      '', 'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-    return '${days[dt.weekday - 1]}, ${months[dt.month]} ${dt.day}, ${dt.year}';
-  }
-
-  String _formatTime(DateTime dt) {
-    final hour = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
-    final ampm = dt.hour >= 12 ? 'PM' : 'AM';
-    return '$hour:${dt.minute.toString().padLeft(2, '0')} $ampm';
-  }
 }

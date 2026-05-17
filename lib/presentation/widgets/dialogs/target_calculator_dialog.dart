@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
+import 'package:calc_bro/core/utils/grading_utils.dart';
 
 class TargetCalculatorDialog extends StatefulWidget {
   final double currentCgpa;
@@ -289,7 +290,7 @@ class _TargetCalculatorDialogState extends State<TargetCalculatorDialog> {
                           child: Text(
                             _requiredGpa! > 4.0
                                 ? 'Beyond A+'
-                                : _getGradeLabel(_requiredGpa!),
+                                : GradingSystem.getGradeLabel(_requiredGpa!),
                             style: const TextStyle(
                               color: Colors.white70,
                               fontWeight: FontWeight.w600,
@@ -340,16 +341,4 @@ class _TargetCalculatorDialogState extends State<TargetCalculatorDialog> {
     );
   }
 
-  String _getGradeLabel(double gpa) {
-    if (gpa >= 4.00) return 'A+';
-    if (gpa >= 3.75) return 'A';
-    if (gpa >= 3.50) return 'A-';
-    if (gpa >= 3.25) return 'B+';
-    if (gpa >= 3.00) return 'B';
-    if (gpa >= 2.75) return 'B-';
-    if (gpa >= 2.50) return 'C+';
-    if (gpa >= 2.25) return 'C';
-    if (gpa >= 2.00) return 'D';
-    return 'F';
-  }
 }

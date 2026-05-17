@@ -1,6 +1,8 @@
 import 'package:calc_bro/data/models/grade.dart';
 
 class GradingSystem {
+  static const double passingGradePoints = 2.0;
+
   static const Map<Grade, Map<String, dynamic>> scale = {
     Grade.aPlus: {'points': 4.00, 'minPercentage': 80, 'label': 'A+'},
     Grade.a: {'points': 3.75, 'minPercentage': 75, 'label': 'A'},
@@ -62,7 +64,20 @@ class GradingSystem {
     final requiredQp = targetTotalQp - currentQp;
     final requiredGpa = requiredQp / nextSemesterCredits;
 
-    return requiredGpa.clamp(0.0, 4.0);
+    return requiredGpa;
+  }
+
+  static String getGradeLabel(double gpa) {
+    if (gpa >= 4.00) return 'A+';
+    if (gpa >= 3.75) return 'A';
+    if (gpa >= 3.50) return 'A-';
+    if (gpa >= 3.25) return 'B+';
+    if (gpa >= 3.00) return 'B';
+    if (gpa >= 2.75) return 'B-';
+    if (gpa >= 2.50) return 'C+';
+    if (gpa >= 2.25) return 'C';
+    if (gpa >= 2.00) return 'D';
+    return 'F';
   }
 
   static String getGradeDescription(Grade grade) {
