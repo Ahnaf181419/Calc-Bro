@@ -178,7 +178,6 @@ void main() {
         nextSemesterCredits: 15.0,
       );
       expect(result, greaterThanOrEqualTo(0.0));
-      expect(result, lessThanOrEqualTo(4.0));
     });
 
     test('returns 0 when nextSemesterCredits is 0', () async {

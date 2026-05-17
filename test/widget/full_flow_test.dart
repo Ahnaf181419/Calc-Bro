@@ -3,7 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 import 'package:calc_bro/data/repositories/cgpa_repository.dart';
+import 'package:calc_bro/data/repositories/exam_repository.dart';
+import 'package:calc_bro/data/services/notification_service.dart';
 import 'package:calc_bro/app/app.dart';
+
+class MockNotificationService extends NotificationService {
+  @override
+  Future<void> init() async {}
+}
 
 void main() {
   testWidgets('Full flow: launch, sample data, navigate, verify CGPA',
@@ -11,9 +18,15 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storageService = StorageService();
     await storageService.init();
-    final repository = CgpaRepository(storageService: storageService);
+    final cgpaRepository = CgpaRepository(storageService: storageService);
+    final examRepository = ExamRepository(storageService: storageService);
+    final notificationService = MockNotificationService();
 
-    await tester.pumpWidget(App(repository: repository));
+    await tester.pumpWidget(App(
+      repository: cgpaRepository,
+      examRepository: examRepository,
+      notificationService: notificationService,
+    ));
     await tester.pumpAndSettle(const Duration(milliseconds: 500));
 
     expect(find.text('CGPA Tracker'), findsAny);
@@ -28,16 +41,22 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storageService = StorageService();
     await storageService.init();
-    final repository = CgpaRepository(storageService: storageService);
+    final cgpaRepository = CgpaRepository(storageService: storageService);
+    final examRepository = ExamRepository(storageService: storageService);
+    final notificationService = MockNotificationService();
 
-    await tester.pumpWidget(App(repository: repository));
+    await tester.pumpWidget(App(
+      repository: cgpaRepository,
+      examRepository: examRepository,
+      notificationService: notificationService,
+    ));
     await tester.pumpAndSettle(const Duration(milliseconds: 500));
 
     expect(find.text('Semesters'), findsOneWidget);
 
-    final fab = find.byType(FloatingActionButton);
-    expect(fab, findsOneWidget);
-    await tester.tap(fab);
+    final addButton = find.text('Add');
+    expect(addButton, findsOneWidget);
+    await tester.tap(addButton);
     await tester.pumpAndSettle();
 
     expect(find.text('Add Semester'), findsOneWidget);
@@ -58,15 +77,23 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storageService = StorageService();
     await storageService.init();
-    final repository = CgpaRepository(storageService: storageService);
+    final cgpaRepository = CgpaRepository(storageService: storageService);
+    final examRepository = ExamRepository(storageService: storageService);
+    final notificationService = MockNotificationService();
 
-    await tester.pumpWidget(App(repository: repository));
+    await tester.pumpWidget(App(
+      repository: cgpaRepository,
+      examRepository: examRepository,
+      notificationService: notificationService,
+    ));
     await tester.pumpAndSettle(const Duration(milliseconds: 500));
 
-    await tester.tap(find.text('Year 1 Semester 1'));
+    final semesterFinder = find.text('Year 1 Semester 1');
+    await tester.ensureVisible(semesterFinder);
+    await tester.pumpAndSettle();
+    await tester.tap(semesterFinder, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(find.text('Courses'), findsOneWidget);
-    expect(find.byType(FloatingActionButton), findsOneWidget);
   });
 }

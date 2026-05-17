@@ -2,9 +2,13 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/models/semester.dart';
+import 'package:calc_bro/data/models/exam.dart';
+import 'package:calc_bro/data/models/exam_type.dart';
 
 class StorageService {
   static const String _semestersKey = 'cgpa_tracker_semesters';
+  static const String _examsKey = 'cgpa_tracker_exams';
+  static const String _examTypesKey = 'cgpa_tracker_exam_types';
 
   SharedPreferences? _prefs;
 
@@ -42,9 +46,78 @@ class StorageService {
     }
   }
 
+  Future<List<Exam>> loadExams() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(_examsKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => Exam.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load exams - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveExams(List<Exam> exams) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = exams.map((e) => e.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(_examsKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save exams - $e');
+      return false;
+    }
+  }
+
+  Future<List<ExamType>> loadExamTypes() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(_examTypesKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => ExamType.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load exam types - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveExamTypes(List<ExamType> examTypes) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = examTypes.map((e) => e.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(_examTypesKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save exam types - $e');
+      return false;
+    }
+  }
+
   Future<bool> clearAllData() async {
     _ensureInitialized();
-    return await _prefs!.remove(_semestersKey);
+    await _prefs!.remove(_semestersKey);
+    await _prefs!.remove(_examsKey);
+    await _prefs!.remove(_examTypesKey);
+    return true;
+  }
+
+  Future<bool> clearCgpaData() async {
+    _ensureInitialized();
+    await _prefs!.remove(_semestersKey);
+    return true;
   }
 
   void _ensureInitialized() {

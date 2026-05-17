@@ -112,11 +112,17 @@ class CgpaProvider extends ChangeNotifier {
     final requiredQp = targetTotalQp - totalQualityPoints;
     final requiredGpa = requiredQp / nextSemesterCredits;
 
-    return requiredGpa.clamp(0.0, 4.0);
+    return requiredGpa;
   }
 
   Future<void> clearAllData() async {
     await _repository.clearAllData();
+    _semesters = _repository.semesters.toList();
+    notifyListeners();
+  }
+
+  Future<void> clearCgpaData() async {
+    await _repository.clearCgpaData();
     _semesters = _repository.semesters.toList();
     notifyListeners();
   }

@@ -269,11 +269,11 @@ class _TargetCalculatorDialogState extends State<TargetCalculatorDialog> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          _requiredGpa!.toStringAsFixed(2),
+                          _requiredGpa!.clamp(0.0, 4.0).toStringAsFixed(2),
                           style: TextStyle(
                             fontSize: 48,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.gradeColor(_requiredGpa!),
+                            color: AppColors.gradeColor(_requiredGpa!.clamp(0.0, 4.0)),
                           ),
                         ),
                         Container(
@@ -287,7 +287,9 @@ class _TargetCalculatorDialogState extends State<TargetCalculatorDialog> {
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
-                            _getGradeLabel(_requiredGpa!),
+                            _requiredGpa! > 4.0
+                                ? 'Beyond A+'
+                                : _getGradeLabel(_requiredGpa!),
                             style: const TextStyle(
                               color: Colors.white70,
                               fontWeight: FontWeight.w600,

@@ -106,6 +106,11 @@ class CgpaRepository {
     await _storageService.clearAllData();
   }
 
+  Future<void> clearCgpaData() async {
+    _semesters.clear();
+    await _storageService.clearCgpaData();
+  }
+
   Future<void> loadSampleData() async {
     _semesters = _buildSampleData();
     await _saveData();

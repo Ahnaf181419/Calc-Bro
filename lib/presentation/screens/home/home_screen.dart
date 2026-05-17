@@ -157,7 +157,7 @@ class HomeScreen extends StatelessWidget {
                         semester: semester,
                         index: index,
                         onTap: () {
-                          context.push('/semester/${semester.id}');
+                          context.push('/home/semester/${semester.id}');
                         },
                         onDelete: () {
                           provider.removeSemester(semester.id);
@@ -227,7 +227,7 @@ class HomeScreen extends StatelessWidget {
               title: const Text('Clear All Data',
                   style: TextStyle(color: Colors.white)),
               content: const Text(
-                'This will permanently delete all semesters and courses.',
+                'This will permanently delete all semesters and courses. Exam data will be preserved.',
                 style: TextStyle(color: AppColors.textSecondary),
               ),
               actions: [
@@ -245,7 +245,7 @@ class HomeScreen extends StatelessWidget {
             ),
           );
           if (confirmed == true && context.mounted) {
-            await provider.clearAllData();
+            await provider.clearCgpaData();
           }
         }
       },
