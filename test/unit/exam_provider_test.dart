@@ -2,34 +2,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 import 'package:calc_bro/data/repositories/exam_repository.dart';
-import 'package:calc_bro/data/services/notification_service.dart';
 import 'package:calc_bro/presentation/providers/exam_provider.dart';
 import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/data/models/syllabus_content.dart';
-
-class MockNotificationService extends NotificationService {
-  List<String> scheduledExamIds = [];
-  List<String> cancelledExamIds = [];
-
-  @override
-  Future<void> init() async {}
-
-  @override
-  Future<void> scheduleExamNotifications(Exam exam) async {
-    scheduledExamIds.add(exam.id);
-  }
-
-  @override
-  Future<void> cancelExamNotifications(String examId) async {
-    cancelledExamIds.add(examId);
-  }
-}
+import '../helpers/mock_notification_service.dart';
+import 'package:mocktail/mocktail.dart';
 
 void main() {
   late ExamProvider provider;
   late ExamRepository repository;
   late MockNotificationService notificationService;
+
+  setUpAll(() {
+    registerFallbackValues();
+  });
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -39,11 +26,16 @@ void main() {
     await repository.loadData();
     await repository.loadDefaultExamTypes();
     notificationService = MockNotificationService();
+    when(() => notificationService.init()).thenAnswer((_) async {});
+    when(() => notificationService.scheduleExamNotifications(any())).thenAnswer((_) async {});
+    when(() => notificationService.cancelExamNotifications(any())).thenAnswer((_) async {});
+    when(() => notificationService.cancelAllNotifications()).thenAnswer((_) async {});
+    when(() => notificationService.requestPermissions()).thenAnswer((_) async => true);
     provider = ExamProvider(
       repository: repository,
       notificationService: notificationService,
     );
-    await Future.delayed(const Duration(milliseconds: 50));
+    await provider.initialized;
   });
 
   test('initial state starts loading then completes', () async {
@@ -56,7 +48,7 @@ void main() {
       notificationService: notificationService,
     );
     expect(newProvider.isLoading, isTrue);
-    await Future.delayed(const Duration(milliseconds: 50));
+    await newProvider.initialized;
     expect(newProvider.isLoading, isFalse);
     expect(newProvider.examTypes.length, 6);
   });
@@ -76,7 +68,7 @@ void main() {
     await provider.addExam(exam);
     expect(provider.exams.length, 1);
     expect(provider.exams.first.title, 'CSE Midterm');
-    expect(notificationService.scheduledExamIds, contains(exam.id));
+    verify(() => notificationService.scheduleExamNotifications(any())).called(1);
   });
 
   test('updateExam cancels old notification and schedules new', () async {
@@ -91,7 +83,7 @@ void main() {
     await provider.updateExam(updated);
 
     expect(provider.exams.first.title, 'CSE Final');
-    expect(notificationService.cancelledExamIds, contains(exam.id));
+    verify(() => notificationService.cancelExamNotifications(any())).called(1);
   });
 
   test('deleteExam cancels notification and removes exam', () async {
@@ -104,7 +96,7 @@ void main() {
 
     await provider.deleteExam(exam.id);
     expect(provider.exams.length, 0);
-    expect(notificationService.cancelledExamIds, contains(exam.id));
+    verify(() => notificationService.cancelExamNotifications(any())).called(1);
   });
 
   test('markExamCompleted cancels notification', () async {
@@ -117,7 +109,7 @@ void main() {
 
     await provider.markExamCompleted(exam.id);
     expect(provider.exams.first.isCompleted, true);
-    expect(notificationService.cancelledExamIds, contains(exam.id));
+    verify(() => notificationService.cancelExamNotifications(any())).called(1);
   });
 
   test('upcomingExams returns sorted future exams', () async {

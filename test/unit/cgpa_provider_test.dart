@@ -25,7 +25,7 @@ void main() {
     test('starts with isLoading true, then loads sample data', () async {
       final provider = createProvider();
       expect(provider.isLoading, true);
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
       expect(provider.isLoading, false);
       expect(provider.totalSemesters, 2);
       expect(provider.isFirstRun, true);
@@ -34,7 +34,7 @@ void main() {
     test('does not load sample data when data exists', () async {
       await repository.addSemester('Existing Sem');
       final provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
       expect(provider.totalSemesters, 1);
       expect(provider.isFirstRun, false);
     });
@@ -45,7 +45,7 @@ void main() {
 
     setUp(() async {
       provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
     });
 
     test('cgpa returns correct value with sample data', () {
@@ -68,7 +68,7 @@ void main() {
   group('CgpaProvider.addSemester', () {
     test('adds semester and notifies listeners', () async {
       final provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
       int notifyCount = 0;
       provider.addListener(() => notifyCount++);
 
@@ -81,7 +81,7 @@ void main() {
   group('CgpaProvider.removeSemester', () {
     test('removes semester and notifies listeners', () async {
       final provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
       final semId = provider.semesters.first.id;
       int notifyCount = 0;
       provider.addListener(() => notifyCount++);
@@ -95,7 +95,7 @@ void main() {
   group('CgpaProvider.updateSemesterName', () {
     test('updates semester name', () async {
       final provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
       final semId = provider.semesters.first.id;
 
       await provider.updateSemesterName(semId, 'Updated Name');
@@ -109,7 +109,7 @@ void main() {
 
     setUp(() async {
       provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
       await provider.addSemester('Test Sem');
       semId = provider.semesters.last.id;
     });
@@ -171,7 +171,7 @@ void main() {
   group('CgpaProvider.calculateRequiredGpa', () {
     test('calculates required GPA correctly', () async {
       final provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
 
       final result = provider.calculateRequiredGpa(
         targetCgpa: 3.75,
@@ -182,7 +182,7 @@ void main() {
 
     test('returns 0 when nextSemesterCredits is 0', () async {
       final provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
 
       final result = provider.calculateRequiredGpa(
         targetCgpa: 4.0,
@@ -195,7 +195,7 @@ void main() {
   group('CgpaProvider.clearAllData', () {
     test('clears all semesters', () async {
       final provider = createProvider();
-      await Future.delayed(const Duration(milliseconds: 100));
+      await provider.initialized;
 
       await provider.clearAllData();
       expect(provider.totalSemesters, 0);

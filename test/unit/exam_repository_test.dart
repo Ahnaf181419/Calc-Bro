@@ -181,6 +181,26 @@ void main() {
       expect(exams.length, 1);
       expect(exams.first.title, 'CSE Midterm');
     });
+
+    test('getTimeUntilNextExam returns duration to next exam', () {
+      final duration = repository.getTimeUntilNextExam();
+      expect(duration, isNotNull);
+      expect(duration!.inDays, greaterThanOrEqualTo(2));
+      expect(duration.inDays, lessThanOrEqualTo(4));
+    });
+
+    test('getExamsForWeek returns exams within week range', () {
+      final weekStart = DateTime.now().add(const Duration(days: 2));
+      final weekExams = repository.getExamsForWeek(weekStart);
+      expect(weekExams.length, 2);
+    });
+
+    test('getExamsForWeek excludes exams outside week', () {
+      final weekStart = DateTime.now().add(const Duration(days: 5));
+      final weekExams = repository.getExamsForWeek(weekStart);
+      expect(weekExams.length, 1);
+      expect(weekExams.first.title, 'MATH Quiz');
+    });
   });
 
   group('ExamRepository syllabus management', () {

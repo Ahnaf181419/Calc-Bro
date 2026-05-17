@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/course.dart';
@@ -10,11 +11,13 @@ class CgpaProvider extends ChangeNotifier {
   bool _isLoading = true;
   bool _isFirstRun = false;
   String? _error;
+  final Completer<void> _initCompleter = Completer<void>();
 
   List<Semester> get semesters => _semesters;
   bool get isLoading => _isLoading;
   bool get isFirstRun => _isFirstRun;
   String? get error => _error;
+  Future<void> get initialized => _initCompleter.future;
 
   int get totalSemesters => _semesters.length;
 
@@ -58,6 +61,7 @@ class CgpaProvider extends ChangeNotifier {
       _error = 'Failed to load data. Please restart the app.';
     } finally {
       _isLoading = false;
+      _initCompleter.complete();
       notifyListeners();
     }
   }

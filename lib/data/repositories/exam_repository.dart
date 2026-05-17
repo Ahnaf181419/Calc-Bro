@@ -87,12 +87,12 @@ class ExamRepository {
   }
 
   List<Exam> getExamsForWeek(DateTime weekStart) {
-    final weekEnd = weekStart.add(const Duration(days: 7));
+    final start = DateTime(weekStart.year, weekStart.month, weekStart.day);
+    final weekEnd = start.add(const Duration(days: 7));
     return _exams.where((e) {
       final examDate = DateTime(
         e.dateTime.year, e.dateTime.month, e.dateTime.day,
       );
-      final start = DateTime(weekStart.year, weekStart.month, weekStart.day);
       return !examDate.isBefore(start) && examDate.isBefore(weekEnd);
     }).toList();
   }

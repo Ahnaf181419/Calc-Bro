@@ -2,36 +2,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 import 'package:calc_bro/data/repositories/exam_repository.dart';
-import 'package:calc_bro/data/services/notification_service.dart';
 import 'package:calc_bro/presentation/providers/exam_provider.dart';
 import 'package:calc_bro/data/models/exam.dart';
-
-class MockNotificationService extends NotificationService {
-  @override
-  Future<void> init() async {}
-
-  @override
-  Future<void> scheduleExamNotifications(Exam exam) async {}
-
-  @override
-  Future<void> cancelExamNotifications(String examId) async {}
-}
+import '../helpers/mock_notification_service.dart';
+import 'package:mocktail/mocktail.dart';
 
 void main() {
+  setUpAll(() {
+    registerFallbackValues();
+  });
+
   test('add exam via provider updates exam list', () async {
     SharedPreferences.setMockInitialValues({});
     final storageService = StorageService();
     await storageService.init();
     final examRepository = ExamRepository(storageService: storageService);
-    await examRepository.loadData();
-    await examRepository.loadDefaultExamTypes();
     final notificationService = MockNotificationService();
+    when(() => notificationService.init()).thenAnswer((_) async {});
+    when(() => notificationService.scheduleExamNotifications(any())).thenAnswer((_) async {});
+    when(() => notificationService.cancelExamNotifications(any())).thenAnswer((_) async {});
 
     final provider = ExamProvider(
       repository: examRepository,
       notificationService: notificationService,
     );
-    await Future.delayed(const Duration(milliseconds: 50));
+    await provider.initialized;
 
     await provider.addExam(Exam(
       title: 'CSE 3101 Midterm',
@@ -51,15 +46,16 @@ void main() {
     final storageService = StorageService();
     await storageService.init();
     final examRepository = ExamRepository(storageService: storageService);
-    await examRepository.loadData();
-    await examRepository.loadDefaultExamTypes();
     final notificationService = MockNotificationService();
+    when(() => notificationService.init()).thenAnswer((_) async {});
+    when(() => notificationService.scheduleExamNotifications(any())).thenAnswer((_) async {});
+    when(() => notificationService.cancelExamNotifications(any())).thenAnswer((_) async {});
 
     final provider = ExamProvider(
       repository: examRepository,
       notificationService: notificationService,
     );
-    await Future.delayed(const Duration(milliseconds: 50));
+    await provider.initialized;
 
     expect(provider.examTypes.length, 6);
 

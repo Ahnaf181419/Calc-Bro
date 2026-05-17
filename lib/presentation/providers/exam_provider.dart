@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
@@ -13,11 +14,13 @@ class ExamProvider extends ChangeNotifier {
   List<ExamType> _examTypes = [];
   bool _isLoading = true;
   String? _error;
+  final Completer<void> _initCompleter = Completer<void>();
 
   List<Exam> get exams => _exams;
   List<ExamType> get examTypes => _examTypes;
   bool get isLoading => _isLoading;
   String? get error => _error;
+  Future<void> get initialized => _initCompleter.future;
 
   List<Exam> get upcomingExams => _repository.getUpcomingExams();
   List<Exam> get pastExams => _repository.getPastExams();
@@ -61,6 +64,7 @@ class ExamProvider extends ChangeNotifier {
       _error = 'Failed to load exam data.';
     } finally {
       _isLoading = false;
+      _initCompleter.complete();
       notifyListeners();
     }
   }
