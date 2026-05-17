@@ -6,9 +6,13 @@ import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
 
 class StorageService {
-  static const String _semestersKey = 'cgpa_tracker_semesters';
-  static const String _examsKey = 'cgpa_tracker_exams';
-  static const String _examTypesKey = 'cgpa_tracker_exam_types';
+  static const String semestersKey = 'cgpa_tracker_semesters';
+  static const String examsKey = 'cgpa_tracker_exams';
+  static const String examTypesKey = 'cgpa_tracker_exam_types';
+
+  static const String _semestersKey = semestersKey;
+  static const String _examsKey = examsKey;
+  static const String _examTypesKey = examTypesKey;
 
   SharedPreferences? _prefs;
 
@@ -118,6 +122,11 @@ class StorageService {
     _ensureInitialized();
     await _prefs!.remove(_semestersKey);
     return true;
+  }
+
+  Future<bool> hasKey(String key) async {
+    _ensureInitialized();
+    return _prefs!.containsKey(key);
   }
 
   void _ensureInitialized() {

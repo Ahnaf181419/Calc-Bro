@@ -7,6 +7,8 @@ import 'package:calc_bro/data/models/exam.dart';
 
 class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final Map<String, int> _examIdToNotificationId = {};
+  int _nextNotificationId = 1;
   bool _initialized = false;
 
   Future<void> init() async {
@@ -40,6 +42,9 @@ class NotificationService {
   }
 
   Future<bool> requestPermissions() async {
+    if (kIsWeb) return false;
+    if (!Platform.isAndroid && !Platform.isIOS) return false;
+
     if (Platform.isAndroid) {
       final androidPlugin = _plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
@@ -53,13 +58,22 @@ class NotificationService {
     return false;
   }
 
+  int _getBaseId(String examId) {
+    return _examIdToNotificationId.putIfAbsent(examId, () {
+      final id = _nextNotificationId;
+      _nextNotificationId += 3;
+      return id;
+    });
+  }
+
   Future<void> scheduleExamNotifications(Exam exam) async {
     if (!_initialized) await init();
 
     final examTz = tz.TZDateTime.from(exam.dateTime, tz.local);
+    final baseId = _getBaseId(exam.id);
 
     await _scheduleNotification(
-      id: exam.id.hashCode & 0x7FFFFFFF,
+      id: baseId,
       title: '${exam.title} tomorrow',
       body: 'At ${_formatTime(exam.dateTime)} - ${exam.venue}',
       scheduledDate: tz.TZDateTime.from(
@@ -70,7 +84,7 @@ class NotificationService {
     );
 
     await _scheduleNotification(
-      id: (exam.id.hashCode & 0x7FFFFFFF) + 1,
+      id: baseId + 1,
       title: '${exam.title} TODAY',
       body: 'At ${_formatTime(exam.dateTime)} - ${exam.venue}',
       scheduledDate: tz.TZDateTime.from(
@@ -83,7 +97,7 @@ class NotificationService {
     final twoHoursBefore = examTz.subtract(const Duration(hours: 2));
     if (twoHoursBefore.isAfter(tz.TZDateTime.now(tz.local))) {
       await _scheduleNotification(
-        id: (exam.id.hashCode & 0x7FFFFFFF) + 2,
+        id: baseId + 2,
         title: '${exam.title} in 2 hours',
         body: 'At ${_formatTime(exam.dateTime)} - ${exam.venue}',
         scheduledDate: tz.TZDateTime.from(twoHoursBefore, tz.local),
@@ -93,7 +107,8 @@ class NotificationService {
   }
 
   Future<void> cancelExamNotifications(String examId) async {
-    final baseId = examId.hashCode & 0x7FFFFFFF;
+    final baseId = _examIdToNotificationId[examId];
+    if (baseId == null) return;
     await _plugin.cancel(baseId);
     await _plugin.cancel(baseId + 1);
     await _plugin.cancel(baseId + 2);

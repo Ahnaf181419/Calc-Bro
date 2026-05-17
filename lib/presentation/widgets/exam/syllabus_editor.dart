@@ -68,6 +68,7 @@ class _SyllabusEditorState extends State<SyllabusEditor> {
             (topic) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: SyllabusTopicTile(
+                topicId: topic.id,
                 title: topic.title,
                 isStudied: topic.isStudied,
                 isPriority: topic.isPriority,

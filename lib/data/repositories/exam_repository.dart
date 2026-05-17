@@ -89,18 +89,37 @@ class ExamRepository {
   List<Exam> getExamsForWeek(DateTime weekStart) {
     final weekEnd = weekStart.add(const Duration(days: 7));
     return _exams.where((e) {
-      return e.dateTime.isAfter(weekStart.subtract(const Duration(days: 1))) &&
-          e.dateTime.isBefore(weekEnd);
+      final examDate = DateTime(
+        e.dateTime.year, e.dateTime.month, e.dateTime.day,
+      );
+      final start = DateTime(weekStart.year, weekStart.month, weekStart.day);
+      return !examDate.isBefore(start) && examDate.isBefore(weekEnd);
     }).toList();
   }
 
   Future<void> loadData() async {
-    _exams = await _storageService.loadExams();
-    _examTypes = await _storageService.loadExamTypes();
+    final examsResult = await _storageService.loadExams();
+    final typesResult = await _storageService.loadExamTypes();
+
+    final hadStoredExams = await _storageService.hasKey(
+      StorageService.examsKey,
+    );
+    final hadStoredTypes = await _storageService.hasKey(
+      StorageService.examTypesKey,
+    );
+
+    _exams = examsResult;
+    _examTypes = typesResult;
+
+    _dataLoadFailed = (hadStoredExams && examsResult.isEmpty) ||
+        (hadStoredTypes && typesResult.isEmpty);
   }
 
+  bool _dataLoadFailed = false;
+  bool get dataLoadFailed => _dataLoadFailed;
+
   Future<void> loadDefaultExamTypes() async {
-    if (_examTypes.isEmpty) {
+    if (_examTypes.isEmpty && !_dataLoadFailed) {
       _examTypes = ExamType.defaults;
       await _saveExamTypes();
     }
@@ -137,9 +156,15 @@ class ExamRepository {
     await _saveExamTypes();
   }
 
-  Future<void> deleteExamType(String id) async {
+  bool isExamTypeInUse(String typeId) {
+    return _exams.any((e) => e.examTypeId == typeId);
+  }
+
+  Future<bool> deleteExamType(String id) async {
+    if (isExamTypeInUse(id)) return false;
     _examTypes.removeWhere((t) => t.id == id);
     await _saveExamTypes();
+    return true;
   }
 
   Future<void> updateSyllabusTopic({

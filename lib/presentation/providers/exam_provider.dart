@@ -12,10 +12,12 @@ class ExamProvider extends ChangeNotifier {
   List<Exam> _exams = [];
   List<ExamType> _examTypes = [];
   bool _isLoading = true;
+  String? _error;
 
   List<Exam> get exams => _exams;
   List<ExamType> get examTypes => _examTypes;
   bool get isLoading => _isLoading;
+  String? get error => _error;
 
   List<Exam> get upcomingExams => _repository.getUpcomingExams();
   List<Exam> get pastExams => _repository.getPastExams();
@@ -47,15 +49,20 @@ class ExamProvider extends ChangeNotifier {
 
   Future<void> _loadData() async {
     _isLoading = true;
+    _error = null;
     notifyListeners();
 
-    await _repository.loadData();
-    await _repository.loadDefaultExamTypes();
-    _exams = _repository.exams.toList();
-    _examTypes = _repository.examTypes.toList();
-
-    _isLoading = false;
-    notifyListeners();
+    try {
+      await _repository.loadData();
+      await _repository.loadDefaultExamTypes();
+      _exams = _repository.exams.toList();
+      _examTypes = _repository.examTypes.toList();
+    } catch (e) {
+      _error = 'Failed to load exam data.';
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   Exam? getExamById(String id) => _repository.getExamById(id);
@@ -67,78 +74,138 @@ class ExamProvider extends ChangeNotifier {
   List<Exam> getExamsForWeek(DateTime weekStart) => _repository.getExamsForWeek(weekStart);
 
   Future<void> addExam(Exam exam) async {
-    await _repository.addExam(exam);
-    _refreshState();
-    await _notificationService.scheduleExamNotifications(exam);
+    try {
+      await _repository.addExam(exam);
+      _refreshState();
+      await _notificationService.scheduleExamNotifications(exam);
+      _error = null;
+    } catch (e) {
+      _error = 'Failed to add exam.';
+      notifyListeners();
+    }
   }
 
   Future<void> updateExam(Exam exam) async {
-    await _notificationService.cancelExamNotifications(exam.id);
-    await _repository.updateExam(exam);
-    _refreshState();
-    if (!exam.isCompleted) {
-      await _notificationService.scheduleExamNotifications(exam);
+    try {
+      await _notificationService.cancelExamNotifications(exam.id);
+      await _repository.updateExam(exam);
+      _refreshState();
+      if (!exam.isCompleted) {
+        await _notificationService.scheduleExamNotifications(exam);
+      }
+      _error = null;
+    } catch (e) {
+      _error = 'Failed to update exam.';
+      notifyListeners();
     }
   }
 
   Future<void> deleteExam(String id) async {
-    await _notificationService.cancelExamNotifications(id);
-    await _repository.deleteExam(id);
-    _refreshState();
+    try {
+      await _notificationService.cancelExamNotifications(id);
+      await _repository.deleteExam(id);
+      _refreshState();
+      _error = null;
+    } catch (e) {
+      _error = 'Failed to delete exam.';
+      notifyListeners();
+    }
   }
 
   Future<void> markExamCompleted(String id) async {
-    await _notificationService.cancelExamNotifications(id);
-    await _repository.markExamCompleted(id);
-    _refreshState();
+    try {
+      await _notificationService.cancelExamNotifications(id);
+      await _repository.markExamCompleted(id);
+      _refreshState();
+      _error = null;
+    } catch (e) {
+      _error = 'Failed to mark exam as completed.';
+      notifyListeners();
+    }
   }
 
   Future<void> toggleTopicStudied(String examId, String topicId) async {
-    final exam = _repository.getExamById(examId);
-    if (exam == null) return;
-    final topic = exam.syllabus.topics.where((t) => t.id == topicId).firstOrNull;
-    if (topic == null) return;
-    await _repository.updateSyllabusTopic(
-      examId: examId,
-      topicId: topicId,
-      isStudied: !topic.isStudied,
-    );
-    _refreshState();
+    try {
+      final exam = _repository.getExamById(examId);
+      if (exam == null) return;
+      final topic = exam.syllabus.topics.where((t) => t.id == topicId).firstOrNull;
+      if (topic == null) return;
+      await _repository.updateSyllabusTopic(
+        examId: examId,
+        topicId: topicId,
+        isStudied: !topic.isStudied,
+      );
+      _refreshState();
+    } catch (e) {
+      _error = 'Failed to update topic.';
+      notifyListeners();
+    }
   }
 
   Future<void> toggleTopicPriority(String examId, String topicId) async {
-    final exam = _repository.getExamById(examId);
-    if (exam == null) return;
-    final topic = exam.syllabus.topics.where((t) => t.id == topicId).firstOrNull;
-    if (topic == null) return;
-    await _repository.updateSyllabusTopic(
-      examId: examId,
-      topicId: topicId,
-      isPriority: !topic.isPriority,
-    );
-    _refreshState();
+    try {
+      final exam = _repository.getExamById(examId);
+      if (exam == null) return;
+      final topic = exam.syllabus.topics.where((t) => t.id == topicId).firstOrNull;
+      if (topic == null) return;
+      await _repository.updateSyllabusTopic(
+        examId: examId,
+        topicId: topicId,
+        isPriority: !topic.isPriority,
+      );
+      _refreshState();
+    } catch (e) {
+      _error = 'Failed to update topic.';
+      notifyListeners();
+    }
   }
 
   Future<void> addTopic(String examId, SyllabusTopic topic) async {
-    await _repository.addSyllabusTopic(examId, topic);
-    _refreshState();
+    try {
+      await _repository.addSyllabusTopic(examId, topic);
+      _refreshState();
+    } catch (e) {
+      _error = 'Failed to add topic.';
+      notifyListeners();
+    }
   }
 
   Future<void> removeTopic(String examId, String topicId) async {
-    await _repository.removeSyllabusTopic(examId, topicId);
-    _refreshState();
+    try {
+      await _repository.removeSyllabusTopic(examId, topicId);
+      _refreshState();
+    } catch (e) {
+      _error = 'Failed to remove topic.';
+      notifyListeners();
+    }
   }
 
   Future<void> addExamType(ExamType type) async {
-    await _repository.addExamType(type);
-    _examTypes = _repository.examTypes.toList();
-    notifyListeners();
+    try {
+      await _repository.addExamType(type);
+      _examTypes = _repository.examTypes.toList();
+      _error = null;
+      notifyListeners();
+    } catch (e) {
+      _error = 'Failed to add exam type.';
+      notifyListeners();
+    }
   }
 
-  Future<void> deleteExamType(String id) async {
-    await _repository.deleteExamType(id);
-    _examTypes = _repository.examTypes.toList();
-    notifyListeners();
+  Future<bool> deleteExamType(String id) async {
+    try {
+      final deleted = await _repository.deleteExamType(id);
+      if (deleted) {
+        _examTypes = _repository.examTypes.toList();
+        _error = null;
+        notifyListeners();
+      }
+      return deleted;
+    } catch (e) {
+      _error = 'Failed to delete exam type.';
+      notifyListeners();
+      return false;
+    }
   }
 
   void _refreshState() {

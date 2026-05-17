@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 class SyllabusTopicTile extends StatelessWidget {
+  final String topicId;
   final String title;
   final bool isStudied;
   final bool isPriority;
@@ -11,6 +12,7 @@ class SyllabusTopicTile extends StatelessWidget {
 
   const SyllabusTopicTile({
     super.key,
+    required this.topicId,
     required this.title,
     this.isStudied = false,
     this.isPriority = false,
@@ -22,7 +24,7 @@ class SyllabusTopicTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dismissible(
-      key: ValueKey(title + isStudied.toString()),
+      key: ValueKey(topicId),
       direction: DismissDirection.endToStart,
       onDismissed: (_) => onDelete?.call(),
       background: Container(

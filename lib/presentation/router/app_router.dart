@@ -73,7 +73,13 @@ final appRouter = GoRouter(
                   path: 'semester/:id',
                   parentNavigatorKey: _rootNavigatorKey,
                   pageBuilder: (context, state) {
-                    final semesterId = state.pathParameters['id']!;
+                    final semesterId = state.pathParameters['id'];
+                    if (semesterId == null) {
+                      return _buildPageTransition(
+                        child: const HomeScreen(),
+                        state: state,
+                      );
+                    }
                     return _buildPageTransition(
                       child: SemesterDetailScreen(semesterId: semesterId),
                       state: state,
@@ -106,7 +112,13 @@ final appRouter = GoRouter(
                   path: ':id',
                   parentNavigatorKey: _rootNavigatorKey,
                   pageBuilder: (context, state) {
-                    final examId = state.pathParameters['id']!;
+                    final examId = state.pathParameters['id'];
+                    if (examId == null) {
+                      return _buildPageTransition(
+                        child: const ExamRoutineScreen(),
+                        state: state,
+                      );
+                    }
                     return _buildPageTransition(
                       child: ExamDetailScreen(examId: examId),
                       state: state,

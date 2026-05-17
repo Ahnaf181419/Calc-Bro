@@ -15,14 +15,14 @@ void main() {
 
   testWidgets('renders topic title', (tester) async {
     await tester.pumpWidget(buildWidget(
-      const SyllabusTopicTile(title: 'Chapter 1: Introduction'),
+      const SyllabusTopicTile(topicId: 't1', title: 'Chapter 1: Introduction'),
     ));
     expect(find.text('Chapter 1: Introduction'), findsOneWidget);
   });
 
   testWidgets('renders unchecked circle when not studied', (tester) async {
     await tester.pumpWidget(buildWidget(
-      const SyllabusTopicTile(title: 'Chapter 1', isStudied: false),
+      const SyllabusTopicTile(topicId: 't1', title: 'Chapter 1', isStudied: false),
     ));
 
     final containers = find.byType(Container);
@@ -31,7 +31,7 @@ void main() {
 
   testWidgets('renders check icon when studied', (tester) async {
     await tester.pumpWidget(buildWidget(
-      const SyllabusTopicTile(title: 'Chapter 1', isStudied: true),
+      const SyllabusTopicTile(topicId: 't1', title: 'Chapter 1', isStudied: true),
     ));
 
     expect(find.byIcon(Icons.check), findsOneWidget);
@@ -39,7 +39,7 @@ void main() {
 
   testWidgets('renders star when priority', (tester) async {
     await tester.pumpWidget(buildWidget(
-      const SyllabusTopicTile(title: 'Chapter 1', isPriority: true),
+      const SyllabusTopicTile(topicId: 't1', title: 'Chapter 1', isPriority: true),
     ));
 
     expect(find.byIcon(Icons.star), findsOneWidget);
@@ -47,35 +47,28 @@ void main() {
 
   testWidgets('renders star border when not priority', (tester) async {
     await tester.pumpWidget(buildWidget(
-      const SyllabusTopicTile(title: 'Chapter 1', isPriority: false),
+      const SyllabusTopicTile(topicId: 't1', title: 'Chapter 1', isPriority: false),
     ));
 
     expect(find.byIcon(Icons.star_border), findsOneWidget);
   });
 
-  testWidgets('onToggleStudied callback is wired up', (tester) async {
-    var toggled = false;
+  testWidgets('renders line-through when studied', (tester) async {
     await tester.pumpWidget(buildWidget(
-      SyllabusTopicTile(
-        title: 'Chapter 1',
-        onToggleStudied: () => toggled = true,
-      ),
+      const SyllabusTopicTile(topicId: 't1', title: 'Chapter 1', isStudied: true),
     ));
 
-    expect(find.text('Chapter 1'), findsOneWidget);
-    expect(toggled, false);
+    final text = tester.widget<Text>(find.text('Chapter 1'));
+    expect(text.style?.decoration, TextDecoration.lineThrough);
   });
 
-  testWidgets('onTogglePriority callback is wired up', (tester) async {
-    var toggled = false;
+  testWidgets('uses topicId as Dismissible key', (tester) async {
     await tester.pumpWidget(buildWidget(
-      SyllabusTopicTile(
-        title: 'Chapter 1',
-        onTogglePriority: () => toggled = true,
-      ),
+      const SyllabusTopicTile(topicId: 'unique-id-123', title: 'Chapter 1'),
     ));
 
-    expect(find.text('Chapter 1'), findsOneWidget);
-    expect(toggled, false);
+    expect(find.byType(Dismissible), findsOneWidget);
+    final dismissible = tester.widget<Dismissible>(find.byType(Dismissible));
+    expect((dismissible.key as ValueKey).value, 'unique-id-123');
   });
 }

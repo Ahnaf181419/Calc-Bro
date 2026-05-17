@@ -168,7 +168,7 @@ class HomeScreen extends StatelessWidget {
                                 label: 'Undo',
                                 textColor: Colors.white,
                                 onPressed: () {
-                                  provider.addSemester(semester.name);
+                                  provider.restoreSemester(semester);
                                 },
                               ),
                             ),

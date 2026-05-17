@@ -4,8 +4,21 @@ import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/presentation/providers/exam_provider.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
-class ExamTypeManagerScreen extends StatelessWidget {
+class ExamTypeManagerScreen extends StatefulWidget {
   const ExamTypeManagerScreen({super.key});
+
+  @override
+  State<ExamTypeManagerScreen> createState() => _ExamTypeManagerScreenState();
+}
+
+class _ExamTypeManagerScreenState extends State<ExamTypeManagerScreen> {
+  final _nameController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +123,16 @@ class ExamTypeManagerScreen extends StatelessWidget {
                     ),
                   );
                   if (confirmed == true) {
-                    provider.deleteExamType(type.id);
+                    final deleted = await provider.deleteExamType(type.id);
+                    if (!deleted && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            'Cannot delete "${type.name}" — it is used by existing exams.',
+                          ),
+                        ),
+                      );
+                    }
                   }
                 },
                 child: Container(
@@ -130,12 +152,10 @@ class ExamTypeManagerScreen extends StatelessWidget {
   }
 
   Widget _buildAddTypeTile(BuildContext context, ExamProvider provider) {
-    final nameController = TextEditingController();
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: GestureDetector(
-        onTap: () => _showAddTypeDialog(context, provider, nameController),
+        onTap: () => _showAddTypeDialog(context, provider),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
@@ -165,11 +185,8 @@ class ExamTypeManagerScreen extends StatelessWidget {
     );
   }
 
-  void _showAddTypeDialog(
-    BuildContext context,
-    ExamProvider provider,
-    TextEditingController nameController,
-  ) {
+  void _showAddTypeDialog(BuildContext context, ExamProvider provider) {
+    _nameController.clear();
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -183,7 +200,7 @@ class ExamTypeManagerScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             TextFormField(
-              controller: nameController,
+              controller: _nameController,
               style: const TextStyle(color: Colors.white),
               decoration: const InputDecoration(
                 labelText: 'Type Name',
@@ -201,7 +218,7 @@ class ExamTypeManagerScreen extends StatelessWidget {
           ),
           ElevatedButton(
             onPressed: () {
-              final name = nameController.text.trim();
+              final name = _nameController.text.trim();
               if (name.isNotEmpty) {
                 final colors = [
                   0xFF5AC8FA,
@@ -218,7 +235,7 @@ class ExamTypeManagerScreen extends StatelessWidget {
                   name: name,
                   colorValue: colorValue,
                 ));
-                nameController.clear();
+                _nameController.clear();
                 Navigator.of(context).pop();
               }
             },

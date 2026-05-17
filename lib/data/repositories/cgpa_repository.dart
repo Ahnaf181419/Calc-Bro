@@ -29,6 +29,11 @@ class CgpaRepository {
     await _saveData();
   }
 
+  Future<void> restoreSemester(Semester semester) async {
+    _semesters.add(semester);
+    await _saveData();
+  }
+
   Future<void> removeSemester(String id) async {
     _semesters.removeWhere((s) => s.id == id);
     await _saveData();
