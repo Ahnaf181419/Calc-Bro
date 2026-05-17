@@ -7,6 +7,7 @@ import 'package:calc_bro/data/repositories/exam_repository.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 import 'package:calc_bro/data/services/notification_service.dart';
 import 'package:calc_bro/app/app.dart';
+import 'package:calc_bro/presentation/router/app_router.dart';
 
 void main() {
   runZonedGuarded(() async {
@@ -28,6 +29,10 @@ void main() {
 
       final notificationService = NotificationService();
       await notificationService.init();
+
+      NotificationService.onNotificationTap = (examId) {
+        appRouter.push('/exams/$examId');
+      };
 
       SystemChrome.setSystemUIOverlayStyle(
         const SystemUiOverlayStyle(

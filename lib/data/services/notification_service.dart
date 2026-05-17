@@ -10,6 +10,7 @@ class NotificationService {
   final Map<String, int> _examIdToNotificationId = {};
   int _nextNotificationId = 1;
   bool _initialized = false;
+  static void Function(String examId)? onNotificationTap;
 
   Future<void> init() async {
     if (_initialized) return;
@@ -38,7 +39,11 @@ class NotificationService {
   }
 
   void _onNotificationTap(NotificationResponse response) {
-    debugPrint('Notification tapped: ${response.payload}');
+    final payload = response.payload;
+    if (payload != null && payload.startsWith('exam_')) {
+      final examId = payload.substring(5);
+      onNotificationTap?.call(examId);
+    }
   }
 
   Future<bool> requestPermissions() async {

@@ -9,6 +9,8 @@ class StorageService {
   static const String semestersKey = 'cgpa_tracker_semesters';
   static const String examsKey = 'cgpa_tracker_exams';
   static const String examTypesKey = 'cgpa_tracker_exam_types';
+  static const String _schemaVersionKey = 'cgpa_tracker_schema_version';
+  static const int _currentSchemaVersion = 1;
 
   static const String _semestersKey = semestersKey;
   static const String _examsKey = examsKey;
@@ -18,6 +20,14 @@ class StorageService {
 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
+    await _migrateIfNeeded();
+  }
+
+  Future<void> _migrateIfNeeded() async {
+    final version = _prefs!.getInt(_schemaVersionKey) ?? 0;
+    if (version < _currentSchemaVersion) {
+      await _prefs!.setInt(_schemaVersionKey, _currentSchemaVersion);
+    }
   }
 
   Future<List<Semester>> loadSemesters() async {

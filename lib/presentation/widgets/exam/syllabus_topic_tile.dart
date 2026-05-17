@@ -26,6 +26,34 @@ class SyllabusTopicTile extends StatelessWidget {
     return Dismissible(
       key: ValueKey(topicId),
       direction: DismissDirection.endToStart,
+      confirmDismiss: (direction) async {
+        return await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            backgroundColor: const Color(0xFF1C1C1E),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.1), width: 0.5),
+            ),
+            title: const Text('Delete Topic', style: TextStyle(color: Colors.white)),
+            content: Text(
+              'Remove "$title" from syllabus?',
+              style: const TextStyle(color: Colors.white70),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('Cancel'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                style: TextButton.styleFrom(foregroundColor: Colors.red),
+                child: const Text('Delete'),
+              ),
+            ],
+          ),
+        );
+      },
       onDismissed: (_) => onDelete?.call(),
       background: Container(
         alignment: Alignment.centerRight,
@@ -52,22 +80,26 @@ class SyllabusTopicTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            GestureDetector(
-              onTap: onToggleStudied,
-              child: Container(
-                width: 22,
-                height: 22,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: isStudied ? AppColors.success : Colors.transparent,
-                  border: Border.all(
-                    color: isStudied ? AppColors.success : AppColors.textTertiary,
-                    width: 1.5,
+            Semantics(
+              label: isStudied ? 'Mark $title as not studied' : 'Mark $title as studied',
+              button: true,
+              child: GestureDetector(
+                onTap: onToggleStudied,
+                child: Container(
+                  width: 22,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isStudied ? AppColors.success : Colors.transparent,
+                    border: Border.all(
+                      color: isStudied ? AppColors.success : AppColors.textTertiary,
+                      width: 1.5,
+                    ),
                   ),
+                  child: isStudied
+                      ? const Icon(Icons.check, size: 14, color: Colors.black)
+                      : null,
                 ),
-                child: isStudied
-                    ? const Icon(Icons.check, size: 14, color: Colors.black)
-                    : null,
               ),
             ),
             const SizedBox(width: 12),
@@ -83,15 +115,23 @@ class SyllabusTopicTile extends StatelessWidget {
               ),
             ),
             if (isPriority)
-              GestureDetector(
-                onTap: onTogglePriority,
-                child: const Icon(Icons.star, size: 18, color: AppColors.warning),
+              Semantics(
+                label: 'Remove priority from $title',
+                button: true,
+                child: GestureDetector(
+                  onTap: onTogglePriority,
+                  child: const Icon(Icons.star, size: 18, color: AppColors.warning),
+                ),
               )
             else
-              GestureDetector(
-                onTap: onTogglePriority,
-                child: Icon(Icons.star_border,
-                    size: 18, color: AppColors.textTertiary.withValues(alpha: 0.4)),
+              Semantics(
+                label: 'Mark $title as priority',
+                button: true,
+                child: GestureDetector(
+                  onTap: onTogglePriority,
+                  child: Icon(Icons.star_border,
+                      size: 18, color: AppColors.textTertiary.withValues(alpha: 0.4)),
+                ),
               ),
           ],
         ),

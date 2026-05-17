@@ -184,15 +184,11 @@ class HomeScreen extends StatelessWidget {
           );
         },
       ),
-      floatingActionButton: Consumer<CgpaProvider>(
-        builder: (context, provider, _) {
-          return FloatingActionButton(
-            onPressed: () => _showAddSemesterDialog(context),
-            elevation: 8,
-            shape: const CircleBorder(),
-            child: const Icon(Icons.add, size: 28),
-          );
-        },
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _showAddSemesterDialog(context),
+        elevation: 8,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.add, size: 28),
       ),
     );
   }
