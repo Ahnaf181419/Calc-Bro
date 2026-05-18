@@ -4,6 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:calc_bro/data/repositories/cgpa_repository.dart';
 import 'package:calc_bro/data/repositories/exam_repository.dart';
+import 'package:calc_bro/data/repositories/study_repository.dart';
+import 'package:calc_bro/data/repositories/flashcard_repository.dart';
+import 'package:calc_bro/data/repositories/note_repository.dart';
+import 'package:calc_bro/data/repositories/schedule_repository.dart';
+import 'package:calc_bro/data/repositories/task_repository.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 import 'package:calc_bro/data/services/notification_service.dart';
 import 'package:calc_bro/app/app.dart';
@@ -26,6 +31,11 @@ void main() {
 
       final cgpaRepository = CgpaRepository(storageService: storageService);
       final examRepository = ExamRepository(storageService: storageService);
+      final studyRepository = StudyRepository(storageService: storageService);
+      final noteRepository = NoteRepository(storageService: storageService);
+      final flashcardRepository = FlashcardRepository(storageService: storageService);
+      final taskRepository = TaskRepository(storageService: storageService);
+      final scheduleRepository = ScheduleRepository(storageService: storageService);
 
       final notificationService = NotificationService();
       await notificationService.init();
@@ -47,6 +57,11 @@ void main() {
       runApp(App(
         repository: cgpaRepository,
         examRepository: examRepository,
+        taskRepository: taskRepository,
+        studyRepository: studyRepository,
+        noteRepository: noteRepository,
+        flashcardRepository: flashcardRepository,
+        scheduleRepository: scheduleRepository,
         notificationService: notificationService,
         storageService: storageService,
       ));

@@ -4,7 +4,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
+import 'package:calc_bro/data/models/subject_note.dart';
 import 'package:calc_bro/data/models/university_profile.dart';
+import 'package:calc_bro/data/models/flashcard_deck.dart';
+import 'package:calc_bro/data/models/flashcard.dart';
+import 'package:calc_bro/data/models/study_session.dart';
+import 'package:calc_bro/data/models/pomodoro_settings.dart';
+import 'package:calc_bro/data/models/task.dart';
+import 'package:calc_bro/data/models/schedule_entry.dart';
 
 class StorageService {
   static const String semestersKey = 'cgpa_tracker_semesters';
@@ -12,6 +19,14 @@ class StorageService {
   static const String examTypesKey = 'cgpa_tracker_exam_types';
   static const String profileKey = 'studybro_university_profile';
   static const String onboardingKey = 'studybro_onboarding_completed';
+  static const String notesKey = 'studybro_notes';
+  static const String tasksKey = 'studybro_tasks';
+  static const String _tasksKey = tasksKey;
+  static const String studySessionsKey = 'studybro_study_sessions';
+  static const String pomodoroSettingsKey = 'studybro_pomodoro_settings';
+  static const String flashcardDecksKey = 'studybro_flashcard_decks';
+  static const String flashcardsKey = 'studybro_flashcards';
+  static const String scheduleKey = 'studybro_schedule';
   static const String _schemaVersionKey = 'cgpa_tracker_schema_version';
 
   static const String _semestersKey = semestersKey;
@@ -163,11 +178,223 @@ class StorageService {
     }
   }
 
+  Future<List<FlashcardDeck>> loadFlashcardDecks() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(flashcardDecksKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => FlashcardDeck.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load flashcard decks - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveFlashcardDecks(List<FlashcardDeck> decks) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = decks.map((d) => d.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(flashcardDecksKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save flashcard decks - $e');
+      return false;
+    }
+  }
+
+  Future<List<Flashcard>> loadFlashcards() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(flashcardsKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => Flashcard.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load flashcards - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveFlashcards(List<Flashcard> cards) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = cards.map((c) => c.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(flashcardsKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save flashcards - $e');
+      return false;
+    }
+  }
+
+  Future<List<TaskItem>> loadTasks() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(_tasksKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => TaskItem.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load tasks - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveTasks(List<TaskItem> tasks) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = tasks.map((t) => t.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(_tasksKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save tasks - $e');
+      return false;
+    }
+  }
+
+  Future<List<StudySession>> loadStudySessions() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(studySessionsKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => StudySession.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load study sessions - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveStudySessions(List<StudySession> sessions) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = sessions.map((s) => s.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(studySessionsKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save study sessions - $e');
+      return false;
+    }
+  }
+
+  Future<PomodoroSettings> loadPomodoroSettings() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(pomodoroSettingsKey);
+      if (jsonString == null || jsonString.isEmpty) {
+        return const PomodoroSettings();
+      }
+      return PomodoroSettings.fromJson(
+          json.decode(jsonString) as Map<String, dynamic>);
+    } catch (e) {
+      debugPrint('StorageService: Failed to load pomodoro settings - $e');
+      return const PomodoroSettings();
+    }
+  }
+
+  Future<bool> savePomodoroSettings(PomodoroSettings settings) async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = json.encode(settings.toJson());
+      return await _prefs!.setString(pomodoroSettingsKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save pomodoro settings - $e');
+      return false;
+    }
+  }
+
+  Future<List<SubjectNote>> loadNotes() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(notesKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => SubjectNote.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load notes - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveNotes(List<SubjectNote> notes) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = notes.map((n) => n.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(notesKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save notes - $e');
+      return false;
+    }
+  }
+
+  Future<List<ScheduleEntry>> loadScheduleEntries() async {
+    _ensureInitialized();
+
+    try {
+      final jsonString = _prefs!.getString(scheduleKey);
+      if (jsonString == null || jsonString.isEmpty) return [];
+
+      final List<dynamic> jsonList = json.decode(jsonString) as List<dynamic>;
+      return jsonList
+          .map((e) => ScheduleEntry.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      debugPrint('StorageService: Failed to load schedule entries - $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveScheduleEntries(List<ScheduleEntry> entries) async {
+    _ensureInitialized();
+
+    try {
+      final jsonList = entries.map((e) => e.toJson()).toList();
+      final jsonString = json.encode(jsonList);
+      return await _prefs!.setString(scheduleKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save schedule entries - $e');
+      return false;
+    }
+  }
+
   Future<bool> clearAllData() async {
     _ensureInitialized();
     await _prefs!.remove(_semestersKey);
     await _prefs!.remove(_examsKey);
     await _prefs!.remove(_examTypesKey);
+    await _prefs!.remove(notesKey);
+    await _prefs!.remove(studySessionsKey);
+    await _prefs!.remove(pomodoroSettingsKey);
+    await _prefs!.remove(scheduleKey);
     return true;
   }
 

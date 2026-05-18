@@ -4,8 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
 import 'package:calc_bro/presentation/providers/exam_provider.dart';
 import 'package:calc_bro/presentation/providers/profile_provider.dart';
+import 'package:calc_bro/presentation/providers/task_provider.dart';
 import 'package:calc_bro/presentation/widgets/cgpa_card.dart';
 import 'package:calc_bro/presentation/widgets/semester_card.dart';
+import 'package:calc_bro/presentation/widgets/study/study_card.dart';
+import 'package:calc_bro/presentation/widgets/dashboard/tasks_card.dart';
+import 'package:calc_bro/presentation/widgets/dashboard/flashcard_review_card.dart';
+import 'package:calc_bro/presentation/widgets/dashboard/schedule_card.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 import 'package:calc_bro/core/utils/grading_utils.dart';
 
@@ -32,8 +37,8 @@ class DashboardScreen extends StatelessWidget {
         ],
       ),
       drawer: const _AppDrawer(),
-      body: Consumer2<CgpaProvider, ExamProvider>(
-        builder: (context, cgpaProvider, examProvider, _) {
+      body: Consumer3<CgpaProvider, ExamProvider, TaskProvider>(
+        builder: (context, cgpaProvider, examProvider, taskProvider, _) {
           if (cgpaProvider.isLoading) {
             return const Center(
               child: CircularProgressIndicator(color: AppColors.info),
@@ -62,7 +67,16 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ],
                 _buildNextExamCard(context, examProvider),
-                _buildQuickStatsRow(context, cgpaProvider, examProvider),
+                const StudyCard(),
+                const FlashcardReviewCard(),
+                _buildQuickStatsRow(context, cgpaProvider, examProvider, taskProvider),
+                const ScheduleCard(),
+                const SizedBox(height: 12),
+                TasksCard(
+                  upcomingTasks: taskProvider.upcomingTasks,
+                  pendingCount: taskProvider.pendingTasks.length,
+                  overdueCount: taskProvider.overdueTasks.length,
+                ),
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -205,6 +219,7 @@ class DashboardScreen extends StatelessWidget {
     BuildContext context,
     CgpaProvider cgpaProvider,
     ExamProvider examProvider,
+    TaskProvider taskProvider,
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -227,6 +242,12 @@ class DashboardScreen extends StatelessWidget {
             icon: Icons.credit_card,
             label: '${cgpaProvider.totalCredits.toStringAsFixed(1)} cr',
             color: AppColors.success,
+          ),
+          const SizedBox(width: 8),
+          _buildStatChip(
+            icon: Icons.task_outlined,
+            label: '${taskProvider.pendingTasks.length} tasks',
+            color: AppColors.orange,
           ),
         ],
       ),
@@ -397,31 +418,39 @@ class _AppDrawer extends StatelessWidget {
             ),
             _buildDrawerItem(
               context,
-              icon: Icons.construction,
+              icon: Icons.task_outlined,
               title: 'Tasks',
-              subtitle: 'Coming soon',
-              enabled: false,
+              onTap: () {
+                Navigator.pop(context);
+                context.go('/tasks');
+              },
             ),
             _buildDrawerItem(
               context,
               icon: Icons.schedule_outlined,
               title: 'Schedule',
-              subtitle: 'Coming soon',
-              enabled: false,
+              onTap: () {
+                Navigator.pop(context);
+                context.go('/schedule');
+              },
             ),
             _buildDrawerItem(
               context,
               icon: Icons.note_outlined,
               title: 'Notes',
-              subtitle: 'Coming soon',
-              enabled: false,
+              onTap: () {
+                Navigator.pop(context);
+                context.go('/notes');
+              },
             ),
             _buildDrawerItem(
               context,
               icon: Icons.ios_share,
               title: 'Export & Reports',
-              subtitle: 'Coming soon',
-              enabled: false,
+              onTap: () {
+                Navigator.pop(context);
+                context.go('/export');
+              },
             ),
             const Spacer(),
             const Divider(height: 1),
