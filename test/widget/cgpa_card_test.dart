@@ -6,7 +6,8 @@ void main() {
   Widget buildWidget({
     double cgpa = 3.50,
     double totalCredits = 30.0,
-    int semesterCount = 4,
+    int totalSemesters = 4,
+    String gradeLabel = 'A-',
     VoidCallback? onChartPressed,
     VoidCallback? onTargetPressed,
   }) {
@@ -16,7 +17,8 @@ void main() {
         child: CgpaCard(
           cgpa: cgpa,
           totalCredits: totalCredits,
-          semesterCount: semesterCount,
+          totalSemesters: totalSemesters,
+          gradeLabel: gradeLabel,
           onChartPressed: onChartPressed,
           onTargetPressed: onTargetPressed,
         ),
@@ -25,7 +27,7 @@ void main() {
   }
 
   testWidgets('renders CGPA value correctly', (tester) async {
-    await tester.pumpWidget(buildWidget(cgpa: 3.75));
+    await tester.pumpWidget(buildWidget(cgpa: 3.75, gradeLabel: 'A'));
     expect(find.text('3.75'), findsOneWidget);
   });
 
@@ -40,17 +42,17 @@ void main() {
   });
 
   testWidgets('renders semester count chip', (tester) async {
-    await tester.pumpWidget(buildWidget(semesterCount: 4));
+    await tester.pumpWidget(buildWidget(totalSemesters: 4));
     expect(find.text('4 sem'), findsOneWidget);
   });
 
   testWidgets('renders grade label A- for 3.50', (tester) async {
-    await tester.pumpWidget(buildWidget(cgpa: 3.50));
+    await tester.pumpWidget(buildWidget(cgpa: 3.50, gradeLabel: 'A-'));
     expect(find.text('A-'), findsOneWidget);
   });
 
   testWidgets('renders grade label B+ for 3.25', (tester) async {
-    await tester.pumpWidget(buildWidget(cgpa: 3.25));
+    await tester.pumpWidget(buildWidget(cgpa: 3.25, gradeLabel: 'B+'));
     expect(find.text('B+'), findsOneWidget);
   });
 

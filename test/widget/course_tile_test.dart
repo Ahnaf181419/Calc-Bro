@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:calc_bro/data/models/course.dart';
-import 'package:calc_bro/data/models/grade.dart';
 import 'package:calc_bro/presentation/widgets/course_tile.dart';
+
+const testGradingScale = <String, double>{
+  'A+': 4.0, 'A': 3.75, 'A-': 3.50,
+  'B+': 3.25, 'B': 3.00, 'B-': 2.75,
+  'C+': 2.50, 'C': 2.25,
+  'D': 2.00,
+  'F': 0.0,
+};
 
 void main() {
   Widget buildWidget({
@@ -16,6 +23,7 @@ void main() {
       home: SingleChildScrollView(
         child: CourseTile(
           course: course,
+          gradingScale: testGradingScale,
           onEdit: onEdit,
           onDelete: onDelete,
           onToggleClearance: onToggleClearance,
@@ -29,7 +37,7 @@ void main() {
       title: 'Data Structures',
       code: 'CSE 2101',
       credits: 3.0,
-      grade: Grade.a,
+      gradeLabel: 'A',
     );
     await tester.pumpWidget(buildWidget(course: course));
     expect(find.text('Data Structures'), findsOneWidget);
@@ -40,7 +48,7 @@ void main() {
       title: 'Physics',
       code: 'PHYS 1101',
       credits: 3.0,
-      grade: Grade.b,
+      gradeLabel: 'B',
     );
     await tester.pumpWidget(buildWidget(course: course));
     expect(find.text('PHYS 1101'), findsOneWidget);
@@ -51,7 +59,7 @@ void main() {
       title: 'Math',
       code: 'MATH 1101',
       credits: 3.0,
-      grade: Grade.aPlus,
+      gradeLabel: 'A+',
     );
     await tester.pumpWidget(buildWidget(course: course));
     expect(find.textContaining('3.0 cr'), findsOneWidget);
@@ -61,7 +69,7 @@ void main() {
     final course = Course(
       title: 'Test',
       credits: 3.0,
-      grade: Grade.aPlus,
+      gradeLabel: 'A+',
     );
     await tester.pumpWidget(buildWidget(course: course));
     expect(find.text('A+'), findsOneWidget);
@@ -71,7 +79,7 @@ void main() {
     final course = Course(
       title: 'Test',
       credits: 3.0,
-      grade: Grade.aPlus,
+      gradeLabel: 'A+',
       clearanceMode: true,
     );
     await tester.pumpWidget(buildWidget(course: course));
@@ -82,7 +90,7 @@ void main() {
     final course = Course(
       title: 'Test',
       credits: 3.0,
-      grade: Grade.aPlus,
+      gradeLabel: 'A+',
       clearanceMode: false,
     );
     await tester.pumpWidget(buildWidget(course: course));
@@ -93,7 +101,7 @@ void main() {
     final course = Course(
       title: 'Test',
       credits: 3.0,
-      grade: Grade.a,
+      gradeLabel: 'A',
     );
     await tester.pumpWidget(buildWidget(course: course));
     expect(find.textContaining('pts'), findsOneWidget);
@@ -104,7 +112,7 @@ void main() {
     final course = Course(
       title: 'Test',
       credits: 3.0,
-      grade: Grade.a,
+      gradeLabel: 'A',
     );
     await tester.pumpWidget(buildWidget(
       course: course,
@@ -118,7 +126,7 @@ void main() {
     final course = Course(
       title: 'Test',
       credits: 3.0,
-      grade: Grade.a,
+      gradeLabel: 'A',
     );
     await tester.pumpWidget(buildWidget(course: course));
     await tester.tap(find.byIcon(Icons.more_horiz));

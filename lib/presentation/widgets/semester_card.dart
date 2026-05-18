@@ -4,16 +4,20 @@ import 'package:calc_bro/theme/app_theme.dart';
 
 class SemesterCard extends StatelessWidget {
   final Semester semester;
-  final int index;
+  final Map<String, double> gradingScale;
+  final int? index;
   final VoidCallback? onTap;
-  final VoidCallback? onDelete;
+  final VoidCallback? onDismissed;
+  final VoidCallback? onRestore;
 
   const SemesterCard({
     super.key,
     required this.semester,
-    required this.index,
+    required this.gradingScale,
+    this.index,
     this.onTap,
-    this.onDelete,
+    this.onDismissed,
+    this.onRestore,
   });
 
   @override
@@ -28,7 +32,8 @@ class SemesterCard extends StatelessWidget {
             backgroundColor: AppColors.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: const BorderSide(color: AppColors.glassBorder, width: 0.5),
+              side:
+                  const BorderSide(color: AppColors.glassBorder, width: 0.5),
             ),
             title: const Text(
               'Delete Semester',
@@ -53,7 +58,7 @@ class SemesterCard extends StatelessWidget {
           ),
         );
       },
-      onDismissed: (direction) => onDelete?.call(),
+      onDismissed: (direction) => onDismissed?.call(),
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24),
@@ -93,7 +98,7 @@ class SemesterCard extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    'S${index + 1}',
+                    index != null ? 'S${index! + 1}' : 'S',
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -121,7 +126,7 @@ class SemesterCard extends StatelessWidget {
                     Text(
                       semester.isEmpty
                           ? 'No courses added'
-                          : '${semester.courses.length} course${semester.courses.length != 1 ? 's' : ''}  •  ${semester.totalCredits.toStringAsFixed(1)} cr',
+                          : '${semester.courses.length} course${semester.courses.length != 1 ? 's' : ''}  •  ${semester.totalCredits(gradingScale).toStringAsFixed(1)} cr',
                       style: const TextStyle(
                         fontSize: 13,
                         color: AppColors.textSecondary,
@@ -135,13 +140,15 @@ class SemesterCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    semester.isEmpty ? '-' : semester.gpa.toStringAsFixed(2),
+                    semester.isEmpty
+                        ? '-'
+                        : semester.gpa(gradingScale).toStringAsFixed(2),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: semester.isEmpty
                           ? AppColors.textTertiary
-                          : AppColors.gradeColor(semester.gpa),
+                          : AppColors.gradeColor(semester.gpa(gradingScale)),
                     ),
                   ),
                   const Text(

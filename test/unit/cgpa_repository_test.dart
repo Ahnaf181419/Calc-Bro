@@ -2,8 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 import 'package:calc_bro/data/repositories/cgpa_repository.dart';
-import 'package:calc_bro/data/models/grade.dart';
 import 'package:calc_bro/data/models/course.dart';
+
+const testGradingScale = <String, double>{
+  'A+': 4.0, 'A': 3.75, 'A-': 3.50,
+  'B+': 3.25, 'B': 3.00, 'B-': 2.75,
+  'C+': 2.50, 'C': 2.25,
+  'D': 2.00,
+  'F': 0.0,
+};
 
 void main() {
   late StorageService storageService;
@@ -84,7 +91,7 @@ void main() {
         title: 'Data Structures',
         code: 'CSE 2101',
         credits: 3.0,
-        grade: Grade.a,
+        gradeLabel: 'A',
       );
       await repository.addCourse(semId, course);
       final semester = repository.getSemesterById(semId);
@@ -96,7 +103,7 @@ void main() {
       final course = Course(
         title: 'Test',
         credits: 3.0,
-        grade: Grade.a,
+        gradeLabel: 'A',
       );
       await repository.addCourse('nonexistent', course);
       expect(repository.semesters, isEmpty);
@@ -111,7 +118,7 @@ void main() {
         title: 'Math',
         code: 'MATH 1101',
         credits: 3.0,
-        grade: Grade.b,
+        gradeLabel: 'B',
       );
       await repository.addCourse(semId, course);
       final courseId = repository.semesters.first.courses.first.id;
@@ -120,17 +127,17 @@ void main() {
         title: 'Math',
         code: 'MATH 1101',
         credits: 3.0,
-        grade: Grade.aPlus,
+        gradeLabel: 'A+',
       );
       await repository.updateCourse(semId, updated);
-      expect(repository.semesters.first.courses.first.grade, Grade.aPlus);
+      expect(repository.semesters.first.courses.first.gradeLabel, 'A+');
     });
 
     test('does nothing if semester not found', () async {
       await repository.updateCourse('nonexistent', Course(
         title: 'T',
         credits: 3.0,
-        grade: Grade.a,
+        gradeLabel: 'A',
       ));
     });
   });
@@ -142,12 +149,12 @@ void main() {
       await repository.addCourse(semId, Course(
         title: 'Course 1',
         credits: 3.0,
-        grade: Grade.a,
+        gradeLabel: 'A',
       ));
       await repository.addCourse(semId, Course(
         title: 'Course 2',
         credits: 3.0,
-        grade: Grade.b,
+        gradeLabel: 'B',
       ));
       final courseId = repository.semesters.first.courses.first.id;
       await repository.removeCourse(semId, courseId);
@@ -163,7 +170,7 @@ void main() {
       await repository.addCourse(semId, Course(
         title: 'Physics',
         credits: 3.0,
-        grade: Grade.aPlus,
+        gradeLabel: 'A+',
         clearanceMode: false,
       ));
       final courseId = repository.semesters.first.courses.first.id;
@@ -185,27 +192,27 @@ void main() {
 
   group('CgpaRepository.loadSampleData', () {
     test('loads 2 sample semesters', () async {
-      await repository.loadSampleData();
+      await repository.loadSampleData(testGradingScale);
       expect(repository.semesters.length, 2);
     });
 
     test('first semester has 5 courses', () async {
-      await repository.loadSampleData();
+      await repository.loadSampleData(testGradingScale);
       expect(repository.semesters.first.courses.length, 5);
     });
 
     test('second semester has 5 courses', () async {
-      await repository.loadSampleData();
+      await repository.loadSampleData(testGradingScale);
       expect(repository.semesters[1].courses.length, 5);
     });
 
     test('sample data yields expected CGPA', () async {
-      await repository.loadSampleData();
+      await repository.loadSampleData(testGradingScale);
       double totalCredits = 0;
       double totalQp = 0;
       for (final sem in repository.semesters) {
-        totalCredits += sem.totalCredits;
-        totalQp += sem.totalQualityPoints;
+        totalCredits += sem.totalCredits(testGradingScale);
+        totalQp += sem.totalQualityPoints(testGradingScale);
       }
       final cgpa = totalQp / totalCredits;
       expect(cgpa, closeTo(3.33, 0.02));

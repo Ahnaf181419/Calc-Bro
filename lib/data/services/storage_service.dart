@@ -4,13 +4,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
+import 'package:calc_bro/data/models/university_profile.dart';
 
 class StorageService {
   static const String semestersKey = 'cgpa_tracker_semesters';
   static const String examsKey = 'cgpa_tracker_exams';
   static const String examTypesKey = 'cgpa_tracker_exam_types';
+  static const String profileKey = 'studybro_university_profile';
+  static const String onboardingKey = 'studybro_onboarding_completed';
   static const String _schemaVersionKey = 'cgpa_tracker_schema_version';
-  static const int _currentSchemaVersion = 1;
 
   static const String _semestersKey = semestersKey;
   static const String _examsKey = examsKey;
@@ -25,8 +27,49 @@ class StorageService {
 
   Future<void> _migrateIfNeeded() async {
     final version = _prefs!.getInt(_schemaVersionKey) ?? 0;
-    if (version < _currentSchemaVersion) {
-      await _prefs!.setInt(_schemaVersionKey, _currentSchemaVersion);
+    if (version < 2) {
+      final hasProfile = _prefs!.containsKey(profileKey);
+      if (!hasProfile) {
+        final profile = GradingPresets.getById('aust').toProfile('AUST');
+        final profileJson = json.encode(profile.toJson());
+        await _prefs!.setString(profileKey, profileJson);
+      }
+      if (!_prefs!.containsKey(onboardingKey)) {
+        await _prefs!.setBool(onboardingKey, true);
+      }
+      await _prefs!.setInt(_schemaVersionKey, 2);
+    }
+  }
+
+  bool get isOnboardingCompleted =>
+      _prefs?.getBool(onboardingKey) ?? false;
+
+  Future<void> setOnboardingCompleted() async {
+    _ensureInitialized();
+    await _prefs!.setBool(onboardingKey, true);
+  }
+
+  Future<UniversityProfile?> loadProfile() async {
+    _ensureInitialized();
+    try {
+      final jsonString = _prefs!.getString(profileKey);
+      if (jsonString == null || jsonString.isEmpty) return null;
+      return UniversityProfile.fromJson(
+          json.decode(jsonString) as Map<String, dynamic>);
+    } catch (e) {
+      debugPrint('StorageService: Failed to load profile - $e');
+      return null;
+    }
+  }
+
+  Future<bool> saveProfile(UniversityProfile profile) async {
+    _ensureInitialized();
+    try {
+      final jsonString = json.encode(profile.toJson());
+      return await _prefs!.setString(profileKey, jsonString);
+    } catch (e) {
+      debugPrint('StorageService: Failed to save profile - $e');
+      return false;
     }
   }
 

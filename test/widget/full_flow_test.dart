@@ -13,8 +13,7 @@ void main() {
     registerFallbackValues();
   });
 
-  testWidgets('Full flow: launch, sample data, navigate, verify CGPA',
-      (tester) async {
+  Future<void> launchApp(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
     final storageService = StorageService();
     await storageService.init();
@@ -29,75 +28,57 @@ void main() {
       repository: cgpaRepository,
       examRepository: examRepository,
       notificationService: notificationService,
+      storageService: storageService,
     ));
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 2500));
+    await tester.pumpAndSettle();
+  }
 
-    expect(find.text('CGPA Tracker'), findsAny);
-    expect(find.text('Cumulative GPA'), findsOneWidget);
+  testWidgets('Full flow: launch and verify dashboard',
+      (tester) async {
+    await launchApp(tester);
 
-    expect(find.textContaining('sem'), findsWidgets);
+    expect(find.text('StudyBro'), findsAny);
     expect(find.text('Semesters'), findsOneWidget);
   });
 
   testWidgets('Full flow: add semester dialog opens and validates',
       (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final storageService = StorageService();
-    await storageService.init();
-    final cgpaRepository = CgpaRepository(storageService: storageService);
-    final examRepository = ExamRepository(storageService: storageService);
-    final notificationService = MockNotificationService();
-    when(() => notificationService.init()).thenAnswer((_) async {});
-    when(() => notificationService.scheduleExamNotifications(any())).thenAnswer((_) async {});
-    when(() => notificationService.cancelExamNotifications(any())).thenAnswer((_) async {});
-
-    await tester.pumpWidget(App(
-      repository: cgpaRepository,
-      examRepository: examRepository,
-      notificationService: notificationService,
-    ));
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    await launchApp(tester);
 
     expect(find.text('Semesters'), findsOneWidget);
 
-    final addButton = find.text('Add');
-    expect(addButton, findsOneWidget);
-    await tester.tap(addButton);
+    final addButton = find.byIcon(Icons.add);
+    expect(addButton, findsWidgets);
+    await tester.tap(addButton.first);
     await tester.pumpAndSettle();
 
     expect(find.text('Add Semester'), findsOneWidget);
-    expect(find.byType(TextFormField), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
 
     final elevatedButtons = find.byType(ElevatedButton);
     expect(elevatedButtons, findsWidgets);
 
-    await tester.enterText(find.byType(TextFormField), 'Year 3 Semester 1');
+    await tester.enterText(find.byType(TextField), 'Year 3 Semester 1');
     await tester.tap(elevatedButtons.last);
     await tester.pumpAndSettle();
 
     expect(find.text('Add Semester'), findsNothing);
   });
 
-  testWidgets('Full flow: tap semester navigates to detail',
+  testWidgets('Full flow: add semester then tap to navigate to detail',
       (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final storageService = StorageService();
-    await storageService.init();
-    final cgpaRepository = CgpaRepository(storageService: storageService);
-    final examRepository = ExamRepository(storageService: storageService);
-    final notificationService = MockNotificationService();
-    when(() => notificationService.init()).thenAnswer((_) async {});
-    when(() => notificationService.scheduleExamNotifications(any())).thenAnswer((_) async {});
-    when(() => notificationService.cancelExamNotifications(any())).thenAnswer((_) async {});
+    await launchApp(tester);
 
-    await tester.pumpWidget(App(
-      repository: cgpaRepository,
-      examRepository: examRepository,
-      notificationService: notificationService,
-    ));
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.pumpAndSettle();
 
-    final semesterFinder = find.text('Year 1 Semester 1');
+    await tester.enterText(find.byType(TextField), 'Sem 1');
+    await tester.tap(find.byType(ElevatedButton).last);
+    await tester.pumpAndSettle();
+
+    final semesterFinder = find.text('Sem 1');
+    expect(semesterFinder, findsOneWidget);
     await tester.ensureVisible(semesterFinder);
     await tester.pumpAndSettle();
     await tester.tap(semesterFinder, warnIfMissed: false);

@@ -1,106 +1,108 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:calc_bro/core/utils/grading_utils.dart';
-import 'package:calc_bro/data/models/grade.dart';
+
+const testGradingScale = <String, double>{
+  'A+': 4.0, 'A': 3.75, 'A-': 3.50,
+  'B+': 3.25, 'B': 3.00, 'B-': 2.75,
+  'C+': 2.50, 'C': 2.25,
+  'D': 2.00,
+  'F': 0.0,
+};
 
 void main() {
-  group('Grade', () {
-    test('fromLabel returns correct grade for all labels', () {
-      expect(Grade.fromLabel('A+'), Grade.aPlus);
-      expect(Grade.fromLabel('A'), Grade.a);
-      expect(Grade.fromLabel('A-'), Grade.aMinus);
-      expect(Grade.fromLabel('B+'), Grade.bPlus);
-      expect(Grade.fromLabel('B'), Grade.b);
-      expect(Grade.fromLabel('B-'), Grade.bMinus);
-      expect(Grade.fromLabel('C+'), Grade.cPlus);
-      expect(Grade.fromLabel('C'), Grade.c);
-      expect(Grade.fromLabel('D'), Grade.d);
-      expect(Grade.fromLabel('F'), Grade.f);
+  group('GradingUtils.gradeLabelToPoint', () {
+    test('returns correct points for all labels', () {
+      expect(GradingUtils.gradeLabelToPoint('A+', testGradingScale), 4.0);
+      expect(GradingUtils.gradeLabelToPoint('A', testGradingScale), 3.75);
+      expect(GradingUtils.gradeLabelToPoint('A-', testGradingScale), 3.50);
+      expect(GradingUtils.gradeLabelToPoint('B+', testGradingScale), 3.25);
+      expect(GradingUtils.gradeLabelToPoint('B', testGradingScale), 3.00);
+      expect(GradingUtils.gradeLabelToPoint('B-', testGradingScale), 2.75);
+      expect(GradingUtils.gradeLabelToPoint('C+', testGradingScale), 2.50);
+      expect(GradingUtils.gradeLabelToPoint('C', testGradingScale), 2.25);
+      expect(GradingUtils.gradeLabelToPoint('D', testGradingScale), 2.00);
+      expect(GradingUtils.gradeLabelToPoint('F', testGradingScale), 0.0);
     });
 
-    test('fromLabel returns F for unknown label', () {
-      expect(Grade.fromLabel('Z'), Grade.f);
-      expect(Grade.fromLabel(''), Grade.f);
-    });
-
-    test('allGrades returns all 10 grades', () {
-      final grades = Grade.allGrades;
-      expect(grades.length, 10);
-      expect(grades.toSet().length, 10);
-    });
-
-    test('points match AUST grading scale', () {
-      expect(Grade.aPlus.points, 4.00);
-      expect(Grade.a.points, 3.75);
-      expect(Grade.aMinus.points, 3.50);
-      expect(Grade.bPlus.points, 3.25);
-      expect(Grade.b.points, 3.00);
-      expect(Grade.bMinus.points, 2.75);
-      expect(Grade.cPlus.points, 2.50);
-      expect(Grade.c.points, 2.25);
-      expect(Grade.d.points, 2.00);
-      expect(Grade.f.points, 0.00);
+    test('returns 0 for unknown label', () {
+      expect(GradingUtils.gradeLabelToPoint('Z', testGradingScale), 0.0);
+      expect(GradingUtils.gradeLabelToPoint('', testGradingScale), 0.0);
     });
   });
 
-  group('GradingSystem.calculateGpa', () {
+  group('GradingUtils.getGradeLabel', () {
+    test('returns correct label for point thresholds', () {
+      expect(GradingUtils.getGradeLabel(4.0, testGradingScale), 'A+');
+      expect(GradingUtils.getGradeLabel(3.75, testGradingScale), 'A');
+      expect(GradingUtils.getGradeLabel(3.50, testGradingScale), 'A-');
+      expect(GradingUtils.getGradeLabel(3.25, testGradingScale), 'B+');
+      expect(GradingUtils.getGradeLabel(3.00, testGradingScale), 'B');
+    });
+
+    test('returns lowest label for 0', () {
+      expect(GradingUtils.getGradeLabel(0.0, testGradingScale), 'F');
+    });
+  });
+
+  group('GradingUtils.calculateGpa', () {
     test('returns 0 for empty courses', () {
-      expect(GradingSystem.calculateGpa([]), 0.0);
+      expect(GradingUtils.calculateGpa([], testGradingScale), 0.0);
     });
 
     test('calculates GPA for single course', () {
-      final result = GradingSystem.calculateGpa([
-        (credits: 3.0, grade: Grade.a, clearanceMode: false),
-      ]);
+      final result = GradingUtils.calculateGpa([
+        (credits: 3.0, gradeLabel: 'A', clearanceMode: false),
+      ], testGradingScale);
       expect(result, 3.75);
     });
 
     test('calculates GPA for multiple courses', () {
-      final result = GradingSystem.calculateGpa([
-        (credits: 3.0, grade: Grade.aPlus, clearanceMode: false),
-        (credits: 3.0, grade: Grade.b, clearanceMode: false),
-      ]);
+      final result = GradingUtils.calculateGpa([
+        (credits: 3.0, gradeLabel: 'A+', clearanceMode: false),
+        (credits: 3.0, gradeLabel: 'B', clearanceMode: false),
+      ], testGradingScale);
       expect(result, closeTo(3.50, 0.001));
     });
 
     test('caps grade at 3.00 when clearance mode enabled', () {
-      final result = GradingSystem.calculateGpa([
-        (credits: 3.0, grade: Grade.aPlus, clearanceMode: true),
-      ]);
+      final result = GradingUtils.calculateGpa([
+        (credits: 3.0, gradeLabel: 'A+', clearanceMode: true),
+      ], testGradingScale);
       expect(result, 3.00);
     });
 
     test('clearance mode does not reduce grades below 3.00', () {
-      final result = GradingSystem.calculateGpa([
-        (credits: 3.0, grade: Grade.c, clearanceMode: true),
-      ]);
+      final result = GradingUtils.calculateGpa([
+        (credits: 3.0, gradeLabel: 'C', clearanceMode: true),
+      ], testGradingScale);
       expect(result, 2.25);
     });
 
     test('calculates GPA with weighted credits', () {
-      final result = GradingSystem.calculateGpa([
-        (credits: 3.0, grade: Grade.aPlus, clearanceMode: false),
-        (credits: 1.5, grade: Grade.bPlus, clearanceMode: false),
-      ]);
+      final result = GradingUtils.calculateGpa([
+        (credits: 3.0, gradeLabel: 'A+', clearanceMode: false),
+        (credits: 1.5, gradeLabel: 'B+', clearanceMode: false),
+      ], testGradingScale);
       final expected = (4.00 * 3.0 + 3.25 * 1.5) / 4.5;
       expect(result, closeTo(expected, 0.001));
     });
 
     test('F grade contributes 0 quality points', () {
-      final result = GradingSystem.calculateGpa([
-        (credits: 3.0, grade: Grade.f, clearanceMode: false),
-        (credits: 3.0, grade: Grade.aPlus, clearanceMode: false),
-      ]);
+      final result = GradingUtils.calculateGpa([
+        (credits: 3.0, gradeLabel: 'F', clearanceMode: false),
+        (credits: 3.0, gradeLabel: 'A+', clearanceMode: false),
+      ], testGradingScale);
       expect(result, closeTo(2.0, 0.001));
     });
   });
 
-  group('GradingSystem.calculateCgpa', () {
+  group('GradingUtils.calculateCgpa', () {
     test('returns 0 for empty semesters', () {
-      expect(GradingSystem.calculateCgpa([]), 0.0);
+      expect(GradingUtils.calculateCgpa([]), 0.0);
     });
 
     test('calculates CGPA across multiple semesters', () {
-      final result = GradingSystem.calculateCgpa([
+      final result = GradingUtils.calculateCgpa([
         (totalCredits: 12.5, totalQualityPoints: 44.375),
         (totalCredits: 13.5, totalQualityPoints: 43.875),
       ]);
@@ -108,7 +110,7 @@ void main() {
     });
 
     test('handles semester with 0 credits', () {
-      final result = GradingSystem.calculateCgpa([
+      final result = GradingUtils.calculateCgpa([
         (totalCredits: 0.0, totalQualityPoints: 0.0),
         (totalCredits: 3.0, totalQualityPoints: 12.0),
       ]);
@@ -116,9 +118,9 @@ void main() {
     });
   });
 
-  group('GradingSystem.calculateRequiredGpa', () {
+  group('GradingUtils.calculateRequiredGpa', () {
     test('returns 0 when next semester credits is 0', () {
-      final result = GradingSystem.calculateRequiredGpa(
+      final result = GradingUtils.calculateRequiredGpa(
         currentCgpa: 3.50,
         currentTotalCredits: 30.0,
         targetCgpa: 3.75,
@@ -128,7 +130,7 @@ void main() {
     });
 
     test('calculates required GPA correctly', () {
-      final result = GradingSystem.calculateRequiredGpa(
+      final result = GradingUtils.calculateRequiredGpa(
         currentCgpa: 3.00,
         currentTotalCredits: 30.0,
         targetCgpa: 3.50,
@@ -142,7 +144,7 @@ void main() {
     });
 
     test('returns unclamped value when required GPA exceeds 4.0', () {
-      final result = GradingSystem.calculateRequiredGpa(
+      final result = GradingUtils.calculateRequiredGpa(
         currentCgpa: 2.00,
         currentTotalCredits: 60.0,
         targetCgpa: 4.00,
@@ -152,7 +154,7 @@ void main() {
     });
 
     test('returns negative value when target is below current CGPA', () {
-      final result = GradingSystem.calculateRequiredGpa(
+      final result = GradingUtils.calculateRequiredGpa(
         currentCgpa: 4.00,
         currentTotalCredits: 30.0,
         targetCgpa: 2.00,
@@ -162,18 +164,17 @@ void main() {
     });
   });
 
-  group('GradingSystem.getGradeDescription', () {
+  group('GradingUtils.getGradeDescription', () {
     test('returns formatted description', () {
-      final desc = GradingSystem.getGradeDescription(Grade.aPlus);
+      final desc = GradingUtils.getGradeDescription('A+', testGradingScale);
       expect(desc, contains('A+'));
       expect(desc, contains('4.00'));
-      expect(desc, contains('80%'));
     });
   });
 
-  group('GradingSystem.availableCredits', () {
+  group('GradingUtils.availableCredits', () {
     test('contains expected credit options', () {
-      final credits = GradingSystem.availableCredits;
+      final credits = GradingUtils.availableCredits;
       expect(credits, [0.75, 1.0, 1.5, 2.0, 3.0, 4.0]);
     });
   });

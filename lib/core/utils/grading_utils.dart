@@ -1,29 +1,21 @@
-import 'package:calc_bro/data/models/grade.dart';
-
-class GradingSystem {
+class GradingUtils {
   static const double passingGradePoints = 2.0;
 
-  static const Map<Grade, Map<String, dynamic>> scale = {
-    Grade.aPlus: {'points': 4.00, 'minPercentage': 80, 'label': 'A+'},
-    Grade.a: {'points': 3.75, 'minPercentage': 75, 'label': 'A'},
-    Grade.aMinus: {'points': 3.50, 'minPercentage': 70, 'label': 'A-'},
-    Grade.bPlus: {'points': 3.25, 'minPercentage': 65, 'label': 'B+'},
-    Grade.b: {'points': 3.00, 'minPercentage': 60, 'label': 'B'},
-    Grade.bMinus: {'points': 2.75, 'minPercentage': 55, 'label': 'B-'},
-    Grade.cPlus: {'points': 2.50, 'minPercentage': 50, 'label': 'C+'},
-    Grade.c: {'points': 2.25, 'minPercentage': 45, 'label': 'C'},
-    Grade.d: {'points': 2.00, 'minPercentage': 40, 'label': 'D'},
-    Grade.f: {'points': 0.00, 'minPercentage': 0, 'label': 'F'},
-  };
+  static double gradeLabelToPoint(String label, Map<String, double> scale) {
+    return scale[label] ?? 0.0;
+  }
 
-  static double calculateGpa(List<({double credits, Grade grade, bool clearanceMode})> courses) {
+  static double calculateGpa(
+    List<({double credits, String gradeLabel, bool clearanceMode})> courses,
+    Map<String, double> scale,
+  ) {
     if (courses.isEmpty) return 0.0;
 
     double totalCredits = 0.0;
     double totalQualityPoints = 0.0;
 
     for (final course in courses) {
-      double points = course.grade.points;
+      double points = gradeLabelToPoint(course.gradeLabel, scale);
       if (course.clearanceMode && points > 3.00) {
         points = 3.00;
       }
@@ -35,7 +27,9 @@ class GradingSystem {
     return totalQualityPoints / totalCredits;
   }
 
-  static double calculateCgpa(List<({double totalCredits, double totalQualityPoints})> semesters) {
+  static double calculateCgpa(
+    List<({double totalCredits, double totalQualityPoints})> semesters,
+  ) {
     if (semesters.isEmpty) return 0.0;
 
     double totalCredits = 0.0;
@@ -62,26 +56,25 @@ class GradingSystem {
     final targetTotalQp = targetCgpa * totalCreditsAfter;
     final currentQp = currentCgpa * currentTotalCredits;
     final requiredQp = targetTotalQp - currentQp;
-    final requiredGpa = requiredQp / nextSemesterCredits;
-
-    return requiredGpa;
+    return requiredQp / nextSemesterCredits;
   }
 
-  static String getGradeLabel(double gpa) {
-    if (gpa >= 4.00) return 'A+';
-    if (gpa >= 3.75) return 'A';
-    if (gpa >= 3.50) return 'A-';
-    if (gpa >= 3.25) return 'B+';
-    if (gpa >= 3.00) return 'B';
-    if (gpa >= 2.75) return 'B-';
-    if (gpa >= 2.50) return 'C+';
-    if (gpa >= 2.25) return 'C';
-    if (gpa >= 2.00) return 'D';
-    return 'F';
+  static String getGradeLabel(double gpa, Map<String, double> scale) {
+    final sorted = scale.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+
+    for (final entry in sorted) {
+      if (gpa >= entry.value) return entry.key;
+    }
+    return scale.entries.last.key;
   }
 
-  static String getGradeDescription(Grade grade) {
-    return '${grade.label} (${grade.points.toStringAsFixed(2)}) - ${grade.minPercentage}%+';
+  static String getGradeDescription(
+    String label,
+    Map<String, double> scale,
+  ) {
+    final points = gradeLabelToPoint(label, scale);
+    return '$label (${points.toStringAsFixed(2)})';
   }
 
   static List<double> get availableCredits => [0.75, 1.0, 1.5, 2.0, 3.0, 4.0];

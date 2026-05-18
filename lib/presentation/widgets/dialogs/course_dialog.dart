@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/course.dart';
-import 'package:calc_bro/data/models/grade.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 class CourseDialog extends StatefulWidget {
   final Course? course;
   final Function(Course) onSave;
+  final Map<String, double> gradingScale;
 
   const CourseDialog({
     super.key,
     this.course,
     required this.onSave,
+    required this.gradingScale,
   });
 
   @override
@@ -22,10 +23,13 @@ class _CourseDialogState extends State<CourseDialog> {
   late TextEditingController _titleController;
   late TextEditingController _codeController;
   late double _credits;
-  late Grade _grade;
+  late String _gradeLabel;
   late bool _clearanceMode;
 
   final List<double> _creditOptions = [0.75, 1.0, 1.5, 2.0, 3.0, 4.0];
+
+  List<String> get _gradeLabels =>
+      widget.gradingScale.keys.toList().reversed.toList();
 
   @override
   void initState() {
@@ -33,7 +37,7 @@ class _CourseDialogState extends State<CourseDialog> {
     _titleController = TextEditingController(text: widget.course?.title ?? '');
     _codeController = TextEditingController(text: widget.course?.code ?? '');
     _credits = widget.course?.credits ?? 3.0;
-    _grade = widget.course?.grade ?? Grade.a;
+    _gradeLabel = widget.course?.gradeLabel ?? _gradeLabels.first;
     _clearanceMode = widget.course?.clearanceMode ?? false;
   }
 
@@ -91,7 +95,9 @@ class _CourseDialogState extends State<CourseDialog> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  isEditing ? 'Update course details' : 'Enter course information',
+                  isEditing
+                      ? 'Update course details'
+                      : 'Enter course information',
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
@@ -104,7 +110,8 @@ class _CourseDialogState extends State<CourseDialog> {
                   decoration: const InputDecoration(
                     labelText: 'Course Title',
                     hintText: 'e.g., Data Structures',
-                    prefixIcon: Icon(Icons.book_outlined, color: AppColors.textTertiary),
+                    prefixIcon: Icon(Icons.book_outlined,
+                        color: AppColors.textTertiary),
                   ),
                   textCapitalization: TextCapitalization.words,
                   validator: (value) {
@@ -149,8 +156,8 @@ class _CourseDialogState extends State<CourseDialog> {
                   },
                 ),
                 const SizedBox(height: 14),
-                DropdownButtonFormField<Grade>(
-                  initialValue: _grade,
+                DropdownButtonFormField<String>(
+                  initialValue: _gradeLabel,
                   style: const TextStyle(color: Colors.white),
                   dropdownColor: AppColors.surfaceElevated,
                   decoration: InputDecoration(
@@ -158,27 +165,28 @@ class _CourseDialogState extends State<CourseDialog> {
                     prefixIcon: Icon(Icons.grade_outlined,
                         color: AppColors.textTertiary),
                   ),
-                  items: Grade.allGrades.map((grade) {
+                  items: _gradeLabels.map((label) {
+                    final points = widget.gradingScale[label] ?? 0.0;
                     return DropdownMenuItem(
-                      value: grade,
+                      value: label,
                       child: Row(
                         children: [
                           Container(
                             width: 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: AppColors.gradeColor(grade.points),
+                              color: AppColors.gradeColor(points),
                               shape: BoxShape.circle,
                             ),
                           ),
                           const SizedBox(width: 12),
                           Text(
-                            grade.label,
+                            label,
                             style: const TextStyle(color: Colors.white),
                           ),
                           const Spacer(),
                           Text(
-                            grade.points.toStringAsFixed(2),
+                            points.toStringAsFixed(2),
                             style: TextStyle(
                               color: AppColors.textTertiary,
                               fontSize: 13,
@@ -189,7 +197,7 @@ class _CourseDialogState extends State<CourseDialog> {
                     );
                   }).toList(),
                   onChanged: (value) {
-                    if (value != null) setState(() => _grade = value);
+                    if (value != null) setState(() => _gradeLabel = value);
                   },
                 ),
                 const SizedBox(height: 16),
@@ -217,7 +225,8 @@ class _CourseDialogState extends State<CourseDialog> {
                     ),
                     subtitle: const Text(
                       'Max grade capped at B (3.00)',
-                      style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
+                      style: TextStyle(
+                          fontSize: 12, color: AppColors.textTertiary),
                     ),
                     secondary: Icon(
                       Icons.shield_outlined,
@@ -243,7 +252,7 @@ class _CourseDialogState extends State<CourseDialog> {
                         child: const Text('Cancel'),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(height: 12),
                     Expanded(
                       child: ElevatedButton(
                         onPressed: _saveCourse,
@@ -267,7 +276,7 @@ class _CourseDialogState extends State<CourseDialog> {
         title: _titleController.text.trim(),
         code: _codeController.text.trim(),
         credits: _credits,
-        grade: _grade,
+        gradeLabel: _gradeLabel,
         clearanceMode: _clearanceMode,
       );
       widget.onSave(course);

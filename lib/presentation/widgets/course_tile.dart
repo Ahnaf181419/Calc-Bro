@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/course.dart';
-import 'package:calc_bro/data/models/grade.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 class CourseTile extends StatelessWidget {
   final Course course;
+  final Map<String, double> gradingScale;
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
   final VoidCallback? onToggleClearance;
@@ -12,18 +12,16 @@ class CourseTile extends StatelessWidget {
   const CourseTile({
     super.key,
     required this.course,
+    required this.gradingScale,
     this.onEdit,
     this.onDelete,
     this.onToggleClearance,
   });
 
-  Color _getGradeColor(Grade grade) {
-    return AppColors.gradeColor(grade.points);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final gradeColor = _getGradeColor(course.grade);
+    final effectivePoints = course.effectivePoints(gradingScale);
+    final gradeColor = AppColors.gradeColor(effectivePoints);
 
     return GestureDetector(
       onTap: onEdit,
@@ -53,7 +51,7 @@ class CourseTile extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  course.grade.label,
+                  course.gradeLabel,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -131,7 +129,7 @@ class CourseTile extends StatelessWidget {
                       ),
                       _dot(),
                       Text(
-                        '${course.effectivePoints.toStringAsFixed(2)} pts',
+                        '${effectivePoints.toStringAsFixed(2)} pts',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textTertiary,
@@ -144,10 +142,12 @@ class CourseTile extends StatelessWidget {
               ),
             ),
             PopupMenuButton<String>(
-              icon: Icon(Icons.more_horiz, color: AppColors.textTertiary, size: 20),
+              icon: Icon(Icons.more_horiz,
+                  color: AppColors.textTertiary, size: 20),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: const BorderSide(color: AppColors.glassBorder, width: 0.5),
+                side:
+                    const BorderSide(color: AppColors.glassBorder, width: 0.5),
               ),
               color: AppColors.surfaceElevated,
               onSelected: (value) {
@@ -165,9 +165,12 @@ class CourseTile extends StatelessWidget {
                   value: 'edit',
                   child: Row(
                     children: [
-                      const Icon(Icons.edit_outlined, size: 18, color: Colors.white54),
+                      const Icon(Icons.edit_outlined,
+                          size: 18, color: Colors.white54),
                       const SizedBox(width: 12),
-                      Text('Edit', style: TextStyle(color: Colors.white.withValues(alpha: 0.8))),
+                      Text('Edit',
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.8))),
                     ],
                   ),
                 ),
@@ -176,14 +179,19 @@ class CourseTile extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(
-                        course.clearanceMode ? Icons.toggle_on : Icons.toggle_off,
+                        course.clearanceMode
+                            ? Icons.toggle_on
+                            : Icons.toggle_off,
                         size: 18,
                         color: Colors.white54,
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        course.clearanceMode ? 'Disable Clearance' : 'Enable Clearance',
-                        style: TextStyle(color: Colors.white.withValues(alpha: 0.8)),
+                        course.clearanceMode
+                            ? 'Disable Clearance'
+                            : 'Enable Clearance',
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.8)),
                       ),
                     ],
                   ),
@@ -192,9 +200,13 @@ class CourseTile extends StatelessWidget {
                   value: 'delete',
                   child: Row(
                     children: [
-                      const Icon(Icons.delete_outline, size: 18, color: AppColors.destructive),
+                      const Icon(Icons.delete_outline,
+                          size: 18, color: AppColors.destructive),
                       const SizedBox(width: 12),
-                      Text('Delete', style: TextStyle(color: AppColors.destructive.withValues(alpha: 0.8))),
+                      Text('Delete',
+                          style: TextStyle(
+                              color:
+                                  AppColors.destructive.withValues(alpha: 0.8))),
                     ],
                   ),
                 ),

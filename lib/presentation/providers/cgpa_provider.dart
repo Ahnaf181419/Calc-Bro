@@ -6,27 +6,28 @@ import 'package:calc_bro/data/repositories/cgpa_repository.dart';
 
 class CgpaProvider extends ChangeNotifier {
   final CgpaRepository _repository;
+  Map<String, double> _gradingScale;
 
   List<Semester> _semesters = [];
   bool _isLoading = true;
-  bool _isFirstRun = false;
   String? _error;
   final Completer<void> _initCompleter = Completer<void>();
 
   List<Semester> get semesters => _semesters;
   bool get isLoading => _isLoading;
-  bool get isFirstRun => _isFirstRun;
   String? get error => _error;
   Future<void> get initialized => _initCompleter.future;
 
   int get totalSemesters => _semesters.length;
 
   double get totalCredits {
-    return _semesters.fold(0.0, (sum, sem) => sum + sem.totalCredits);
+    return _semesters.fold(
+        0.0, (sum, sem) => sum + sem.totalCredits(_gradingScale));
   }
 
   double get totalQualityPoints {
-    return _semesters.fold(0.0, (sum, sem) => sum + sem.totalQualityPoints);
+    return _semesters.fold(
+        0.0, (sum, sem) => sum + sem.totalQualityPoints(_gradingScale));
   }
 
   double get cgpa {
@@ -35,12 +36,22 @@ class CgpaProvider extends ChangeNotifier {
   }
 
   List<double> get semesterGpas {
-    return _semesters.map((s) => s.gpa).toList();
+    return _semesters.map((s) => s.gpa(_gradingScale)).toList();
   }
 
-  CgpaProvider({required CgpaRepository repository})
-      : _repository = repository {
+  Map<String, double> get gradingScale => _gradingScale;
+
+  CgpaProvider({
+    required CgpaRepository repository,
+    required Map<String, double> gradingScale,
+  })  : _repository = repository,
+        _gradingScale = gradingScale {
     _loadData();
+  }
+
+  void updateGradingScale(Map<String, double> scale) {
+    _gradingScale = scale;
+    notifyListeners();
   }
 
   Future<void> _loadData() async {
@@ -51,17 +62,22 @@ class CgpaProvider extends ChangeNotifier {
     try {
       await _repository.loadData();
       _semesters = _repository.semesters.toList();
-
-      if (_semesters.isEmpty) {
-        _isFirstRun = true;
-        await _repository.loadSampleData();
-        _semesters = _repository.semesters.toList();
-      }
     } catch (e) {
       _error = 'Failed to load data. Please restart the app.';
     } finally {
       _isLoading = false;
       _initCompleter.complete();
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadSampleData() async {
+    try {
+      await _repository.loadSampleData(_gradingScale);
+      _semesters = _repository.semesters.toList();
+      notifyListeners();
+    } catch (e) {
+      _error = 'Failed to load sample data.';
       notifyListeners();
     }
   }
@@ -175,9 +191,7 @@ class CgpaProvider extends ChangeNotifier {
     final totalCreditsAfter = totalCredits + nextSemesterCredits;
     final targetTotalQp = targetCgpa * totalCreditsAfter;
     final requiredQp = targetTotalQp - totalQualityPoints;
-    final requiredGpa = requiredQp / nextSemesterCredits;
-
-    return requiredGpa;
+    return requiredQp / nextSemesterCredits;
   }
 
   Future<void> clearAllData() async {

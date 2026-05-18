@@ -1,6 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:calc_bro/presentation/providers/profile_provider.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -42,7 +44,12 @@ class _SplashScreenState extends State<SplashScreen>
 
     Future.delayed(const Duration(milliseconds: 2200), () {
       if (mounted) {
-        context.go('/home');
+        final profileProvider = context.read<ProfileProvider>();
+        if (!profileProvider.isOnboardingComplete) {
+          context.go('/onboarding');
+        } else {
+          context.go('/home');
+        }
       }
     });
   }
@@ -115,7 +122,7 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                             const SizedBox(height: 24),
                             const Text(
-                              'CGPA Tracker',
+                              'StudyBro',
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w700,
@@ -125,12 +132,12 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'AUST',
+                              'ACADEMIC HELPER',
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white.withValues(alpha: 0.4),
-                                letterSpacing: 6,
+                                letterSpacing: 4,
                               ),
                             ),
                             const SizedBox(height: 40),

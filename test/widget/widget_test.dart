@@ -27,8 +27,10 @@ void main() {
       repository: cgpaRepository,
       examRepository: examRepository,
       notificationService: notificationService,
+      storageService: storageService,
     ));
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
-    expect(find.text('CGPA Tracker'), findsAny);
+    await tester.pump(const Duration(milliseconds: 2500));
+    await tester.pumpAndSettle();
+    expect(find.text('StudyBro'), findsAny);
   });
 }

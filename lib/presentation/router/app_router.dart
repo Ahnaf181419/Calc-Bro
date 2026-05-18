@@ -1,13 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:calc_bro/presentation/screens/home/home_screen.dart';
+import 'package:calc_bro/presentation/screens/dashboard/dashboard_screen.dart';
 import 'package:calc_bro/presentation/screens/semester_detail/semester_detail_screen.dart';
 import 'package:calc_bro/presentation/screens/cgpa_chart/cgpa_chart_screen.dart';
 import 'package:calc_bro/presentation/screens/splash/splash_screen.dart';
 import 'package:calc_bro/presentation/screens/exam_routine/exam_routine_screen.dart';
 import 'package:calc_bro/presentation/screens/exam_routine/exam_detail_screen.dart';
 import 'package:calc_bro/presentation/screens/exam_routine/exam_type_manager_screen.dart';
+import 'package:calc_bro/presentation/screens/settings/settings_screen.dart';
+import 'package:calc_bro/presentation/screens/onboarding/onboarding_screen.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
 CustomTransitionPage<T> _buildPageTransition<T>({
@@ -37,8 +39,8 @@ CustomTransitionPage<T> _buildPageTransition<T>({
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'home');
-final _examsNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'exams');
-final _chartNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'chart');
+final _studyNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'study');
+final _gradesNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'grades');
 
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
@@ -67,8 +69,10 @@ final appRouter = GoRouter(
           routes: [
             GoRoute(
               path: '/home',
-              pageBuilder: (context, state) =>
-                  _buildPageTransition(child: const HomeScreen(), state: state),
+              pageBuilder: (context, state) => _buildPageTransition(
+                child: const DashboardScreen(),
+                state: state,
+              ),
               routes: [
                 GoRoute(
                   path: 'semester/:id',
@@ -77,7 +81,7 @@ final appRouter = GoRouter(
                     final semesterId = state.pathParameters['id'];
                     if (semesterId == null) {
                       return _buildPageTransition(
-                        child: const HomeScreen(),
+                        child: const DashboardScreen(),
                         state: state,
                       );
                     }
@@ -92,36 +96,40 @@ final appRouter = GoRouter(
           ],
         ),
         StatefulShellBranch(
-          navigatorKey: _examsNavigatorKey,
+          navigatorKey: _studyNavigatorKey,
           routes: [
             GoRoute(
-              path: '/exams',
+              path: '/study',
               pageBuilder: (context, state) => _buildPageTransition(
-                child: const ExamRoutineScreen(),
+                child: const _StudyToolsPlaceholder(),
+                state: state,
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          navigatorKey: _gradesNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/grades',
+              pageBuilder: (context, state) => _buildPageTransition(
+                child: const CgpaChartScreen(),
                 state: state,
               ),
               routes: [
                 GoRoute(
-                  path: 'types',
-                  parentNavigatorKey: _rootNavigatorKey,
-                  pageBuilder: (context, state) => _buildPageTransition(
-                    child: const ExamTypeManagerScreen(),
-                    state: state,
-                  ),
-                ),
-                GoRoute(
-                  path: ':id',
+                  path: 'semester/:id',
                   parentNavigatorKey: _rootNavigatorKey,
                   pageBuilder: (context, state) {
-                    final examId = state.pathParameters['id'];
-                    if (examId == null) {
+                    final semesterId = state.pathParameters['id'];
+                    if (semesterId == null) {
                       return _buildPageTransition(
-                        child: const ExamRoutineScreen(),
+                        child: const CgpaChartScreen(),
                         state: state,
                       );
                     }
                     return _buildPageTransition(
-                      child: ExamDetailScreen(examId: examId),
+                      child: SemesterDetailScreen(semesterId: semesterId),
                       state: state,
                     );
                   },
@@ -130,22 +138,96 @@ final appRouter = GoRouter(
             ),
           ],
         ),
-        StatefulShellBranch(
-          navigatorKey: _chartNavigatorKey,
-          routes: [
-            GoRoute(
-              path: '/chart',
-              pageBuilder: (context, state) => _buildPageTransition(
-                child: const CgpaChartScreen(),
+      ],
+    ),
+    GoRoute(
+      path: '/exams',
+      parentNavigatorKey: _rootNavigatorKey,
+      pageBuilder: (context, state) => _buildPageTransition(
+        child: const ExamRoutineScreen(),
+        state: state,
+      ),
+      routes: [
+        GoRoute(
+          path: 'types',
+          pageBuilder: (context, state) => _buildPageTransition(
+            child: const ExamTypeManagerScreen(),
+            state: state,
+          ),
+        ),
+        GoRoute(
+          path: ':id',
+          pageBuilder: (context, state) {
+            final examId = state.pathParameters['id'];
+            if (examId == null) {
+              return _buildPageTransition(
+                child: const ExamRoutineScreen(),
                 state: state,
-              ),
-            ),
-          ],
+              );
+            }
+            return _buildPageTransition(
+              child: ExamDetailScreen(examId: examId),
+              state: state,
+            );
+          },
         ),
       ],
     ),
+    GoRoute(
+      path: '/onboarding',
+      parentNavigatorKey: _rootNavigatorKey,
+      pageBuilder: (context, state) => _buildPageTransition(
+        child: OnboardingScreen(
+          onComplete: () => context.go('/home'),
+        ),
+        state: state,
+      ),
+    ),
+    GoRoute(
+      path: '/settings',
+      parentNavigatorKey: _rootNavigatorKey,
+      pageBuilder: (context, state) => _buildPageTransition(
+        child: const SettingsScreen(),
+        state: state,
+      ),
+    ),
   ],
 );
+
+class _StudyToolsPlaceholder extends StatelessWidget {
+  const _StudyToolsPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(title: const Text('Study Tools')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.construction_rounded,
+                size: 64, color: AppColors.textTertiary),
+            const SizedBox(height: 16),
+            const Text(
+              'Study Tools Coming Soon',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Pomodoro timer, flashcards, and more',
+              style: TextStyle(color: AppColors.textTertiary),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class ScaffoldWithNavBar extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -184,19 +266,19 @@ class ScaffoldWithNavBar extends StatelessWidget {
               },
               destinations: const [
                 NavigationDestination(
+                  icon: Icon(Icons.dashboard_outlined),
+                  selectedIcon: Icon(Icons.dashboard),
+                  label: 'Home',
+                ),
+                NavigationDestination(
                   icon: Icon(Icons.school_outlined),
                   selectedIcon: Icon(Icons.school),
-                  label: 'GPA',
+                  label: 'Study',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.calendar_today_outlined),
-                  selectedIcon: Icon(Icons.calendar_today),
-                  label: 'Exams',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.show_chart),
-                  selectedIcon: Icon(Icons.show_chart),
-                  label: 'Trend',
+                  icon: Icon(Icons.assessment_outlined),
+                  selectedIcon: Icon(Icons.assessment),
+                  label: 'Grades',
                 ),
               ],
             ),

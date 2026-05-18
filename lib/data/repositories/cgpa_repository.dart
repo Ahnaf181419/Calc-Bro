@@ -1,6 +1,5 @@
 import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/course.dart';
-import 'package:calc_bro/data/models/grade.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
 class CgpaRepository {
@@ -116,8 +115,8 @@ class CgpaRepository {
     await _storageService.clearCgpaData();
   }
 
-  Future<void> loadSampleData() async {
-    _semesters = _buildSampleData();
+  Future<void> loadSampleData(Map<String, double> gradingScale) async {
+    _semesters = _buildSampleData(gradingScale);
     await _saveData();
   }
 
@@ -125,7 +124,9 @@ class CgpaRepository {
     await _storageService.saveSemesters(_semesters);
   }
 
-  static List<Semester> _buildSampleData() {
+  List<Semester> _buildSampleData(Map<String, double> gradingScale) {
+    final hasLabel = (String label) => gradingScale.containsKey(label);
+
     return [
       Semester(
         name: 'Year 1 Semester 1',
@@ -134,31 +135,31 @@ class CgpaRepository {
             title: 'Computer Fundamentals',
             code: 'CSE 1101',
             credits: 3.0,
-            grade: Grade.a,
+            gradeLabel: hasLabel('A') ? 'A' : gradingScale.keys.first,
           ),
           Course(
             title: 'Computer Fundamentals Lab',
             code: 'CSE 1102',
             credits: 1.5,
-            grade: Grade.aMinus,
+            gradeLabel: hasLabel('A-') ? 'A-' : gradingScale.keys.first,
           ),
           Course(
             title: 'Mathematics I',
             code: 'MATH 1101',
             credits: 3.0,
-            grade: Grade.bPlus,
+            gradeLabel: hasLabel('B+') ? 'B+' : gradingScale.keys.elementAt(1),
           ),
           Course(
             title: 'Physics',
             code: 'PHYS 1101',
             credits: 3.0,
-            grade: Grade.b,
+            gradeLabel: hasLabel('B') ? 'B' : gradingScale.keys.elementAt(2),
           ),
           Course(
             title: 'English',
             code: 'ENG 1101',
             credits: 2.0,
-            grade: Grade.a,
+            gradeLabel: hasLabel('A') ? 'A' : gradingScale.keys.first,
           ),
         ],
       ),
@@ -166,34 +167,34 @@ class CgpaRepository {
         name: 'Year 1 Semester 2',
         courses: [
           Course(
-            title: 'C Programming',
+            title: 'Programming I',
             code: 'CSE 1201',
             credits: 3.0,
-            grade: Grade.a,
+            gradeLabel: hasLabel('A') ? 'A' : gradingScale.keys.first,
           ),
           Course(
-            title: 'C Programming Lab',
+            title: 'Programming I Lab',
             code: 'CSE 1202',
             credits: 1.5,
-            grade: Grade.bPlus,
+            gradeLabel: hasLabel('B+') ? 'B+' : gradingScale.keys.elementAt(1),
           ),
           Course(
             title: 'Mathematics II',
             code: 'MATH 1201',
             credits: 3.0,
-            grade: Grade.b,
+            gradeLabel: hasLabel('B') ? 'B' : gradingScale.keys.elementAt(2),
           ),
           Course(
             title: 'Electrical Circuits',
             code: 'EEE 1201',
             credits: 3.0,
-            grade: Grade.bMinus,
+            gradeLabel: hasLabel('B-') ? 'B-' : gradingScale.keys.elementAt(3),
           ),
           Course(
             title: 'Discrete Mathematics',
             code: 'CSE 1203',
             credits: 3.0,
-            grade: Grade.aMinus,
+            gradeLabel: hasLabel('A-') ? 'A-' : gradingScale.keys.first,
           ),
         ],
       ),

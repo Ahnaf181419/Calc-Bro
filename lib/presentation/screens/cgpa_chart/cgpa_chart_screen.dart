@@ -17,6 +17,7 @@ class CgpaChartScreen extends StatelessWidget {
       body: Consumer<CgpaProvider>(
         builder: (context, provider, child) {
           final semesters = provider.semesters;
+          final gradingScale = provider.gradingScale;
 
           if (semesters.isEmpty) {
             return Center(
@@ -63,7 +64,7 @@ class CgpaChartScreen extends StatelessWidget {
             );
           }
 
-          final gpaData = _buildGpaData(semesters);
+          final gpaData = _buildGpaData(semesters, gradingScale);
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16),
@@ -347,7 +348,7 @@ class CgpaChartScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${semester.courses.length} courses  •  ${semester.totalCredits.toStringAsFixed(1)} cr',
+                                  '${semester.courses.length} courses  •  ${semester.totalCredits(gradingScale).toStringAsFixed(1)} cr',
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: AppColors.textTertiary,
@@ -362,13 +363,13 @@ class CgpaChartScreen extends StatelessWidget {
                               Text(
                                 semester.isEmpty
                                     ? '-'
-                                    : semester.gpa.toStringAsFixed(2),
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w700,
-                                  color: semester.isEmpty
-                                      ? AppColors.textTertiary
-                                      : AppColors.gradeColor(semester.gpa),
+                                 : semester.gpa(gradingScale).toStringAsFixed(2),
+                                 style: TextStyle(
+                                   fontSize: 18,
+                                   fontWeight: FontWeight.w700,
+                                   color: semester.isEmpty
+                                       ? AppColors.textTertiary
+                                       : AppColors.gradeColor(semester.gpa(gradingScale)),
                                 ),
                               ),
                               const Text(
@@ -394,9 +395,9 @@ class CgpaChartScreen extends StatelessWidget {
     );
   }
 
-  List<FlSpot> _buildGpaData(List<Semester> semesters) {
+  List<FlSpot> _buildGpaData(List<Semester> semesters, Map<String, double> gradingScale) {
     return semesters.asMap().entries.map((entry) {
-      return FlSpot(entry.key.toDouble(), entry.value.gpa);
+      return FlSpot(entry.key.toDouble(), entry.value.gpa(gradingScale));
     }).toList();
   }
 }

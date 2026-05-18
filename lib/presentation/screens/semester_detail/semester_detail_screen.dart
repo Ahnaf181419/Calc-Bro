@@ -21,6 +21,7 @@ class SemesterDetailScreen extends StatelessWidget {
     return Consumer<CgpaProvider>(
       builder: (context, provider, child) {
         final semester = provider.getSemesterById(semesterId);
+        final gradingScale = provider.gradingScale;
 
         if (semester == null) {
           return Scaffold(
@@ -54,7 +55,7 @@ class SemesterDetailScreen extends StatelessWidget {
           body: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
-                child: _buildHeader(semester),
+                child: _buildHeader(semester, gradingScale),
               ),
               SliverToBoxAdapter(
                 child: Padding(
@@ -76,7 +77,7 @@ class SemesterDetailScreen extends StatelessWidget {
                       if (semester.courses.isNotEmpty)
                         GestureDetector(
                           onTap: () =>
-                              _showCourseDialog(context, semesterId),
+                              _showCourseDialog(context, semesterId, gradingScale),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -115,7 +116,7 @@ class SemesterDetailScreen extends StatelessWidget {
               if (semester.courses.isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
-                  child: _buildEmptyState(context, semesterId),
+                  child: _buildEmptyState(context, semesterId, gradingScale),
                 )
               else
                 SliverList(
@@ -124,8 +125,9 @@ class SemesterDetailScreen extends StatelessWidget {
                       final course = semester.courses[index];
                       return CourseTile(
                         course: course,
+                        gradingScale: gradingScale,
                         onEdit: () =>
-                            _showCourseDialog(context, semesterId, course),
+                            _showCourseDialog(context, semesterId, gradingScale, course),
                         onDelete: () => _deleteCourse(context, course),
                         onToggleClearance: () {
                           provider.toggleClearanceMode(
@@ -143,7 +145,7 @@ class SemesterDetailScreen extends StatelessWidget {
               ? null
               : FloatingActionButton(
                   onPressed: () =>
-                      _showCourseDialog(context, semesterId),
+                      _showCourseDialog(context, semesterId, gradingScale),
                   elevation: 8,
                   shape: const CircleBorder(),
                   child: const Icon(Icons.add, size: 28),
@@ -153,7 +155,7 @@ class SemesterDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(Semester semester) {
+  Widget _buildHeader(Semester semester, Map<String, double> gradingScale) {
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
@@ -216,7 +218,7 @@ class SemesterDetailScreen extends StatelessWidget {
                     Text(
                       semester.isEmpty
                           ? '-'
-                          : semester.gpa.toStringAsFixed(2),
+                          : semester.gpa(gradingScale).toStringAsFixed(2),
                       style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
@@ -251,7 +253,7 @@ class SemesterDetailScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _buildStatItem(
-                  semester.totalCredits.toStringAsFixed(1),
+                  semester.totalCredits(gradingScale).toStringAsFixed(1),
                   'Credits',
                 ),
                 Container(
@@ -262,7 +264,7 @@ class SemesterDetailScreen extends StatelessWidget {
                 _buildStatItem(
                   semester.isEmpty
                       ? '-'
-                      : semester.totalQualityPoints.toStringAsFixed(1),
+                      : semester.totalQualityPoints(gradingScale).toStringAsFixed(1),
                   'Quality Pts',
                 ),
                 Container(
@@ -271,7 +273,7 @@ class SemesterDetailScreen extends StatelessWidget {
                   color: Colors.white.withValues(alpha: 0.08),
                 ),
                 _buildStatItem(
-                  _getPassRate(semester),
+                  _getPassRate(semester, gradingScale),
                   'Pass Rate',
                 ),
               ],
@@ -306,14 +308,18 @@ class SemesterDetailScreen extends StatelessWidget {
     );
   }
 
-  String _getPassRate(Semester semester) {
+  String _getPassRate(Semester semester, Map<String, double> gradingScale) {
     if (semester.courses.isEmpty) return '-';
-    final passed =
-        semester.courses.where((c) => c.grade.points >= GradingSystem.passingGradePoints).length;
+    final passed = semester.courses
+        .where((c) =>
+            (gradingScale[c.gradeLabel] ?? 0.0) >=
+            GradingUtils.passingGradePoints)
+        .length;
     return '${((passed / semester.courses.length) * 100).toStringAsFixed(0)}%';
   }
 
-  Widget _buildEmptyState(BuildContext context, String semesterId) {
+  Widget _buildEmptyState(
+      BuildContext context, String semesterId, Map<String, double> gradingScale) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(40),
@@ -358,7 +364,8 @@ class SemesterDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             ElevatedButton.icon(
-              onPressed: () => _showCourseDialog(context, semesterId),
+              onPressed: () =>
+                  _showCourseDialog(context, semesterId, gradingScale),
               icon: const Icon(Icons.add, size: 18),
               label: const Text('Add First Course'),
             ),
@@ -369,11 +376,13 @@ class SemesterDetailScreen extends StatelessWidget {
   }
 
   void _showCourseDialog(BuildContext context, String semesterId,
+      Map<String, double> gradingScale,
       [Course? course]) {
     showDialog(
       context: context,
       builder: (context) => CourseDialog(
         course: course,
+        gradingScale: gradingScale,
         onSave: (newCourse) {
           final provider = context.read<CgpaProvider>();
           if (course != null) {

@@ -1,12 +1,12 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
-import 'package:calc_bro/core/utils/grading_utils.dart';
 
 class CgpaCard extends StatelessWidget {
   final double cgpa;
   final double totalCredits;
-  final int semesterCount;
+  final int totalSemesters;
+  final String gradeLabel;
   final VoidCallback? onChartPressed;
   final VoidCallback? onTargetPressed;
 
@@ -14,7 +14,8 @@ class CgpaCard extends StatelessWidget {
     super.key,
     required this.cgpa,
     required this.totalCredits,
-    required this.semesterCount,
+    required this.totalSemesters,
+    required this.gradeLabel,
     this.onChartPressed,
     this.onTargetPressed,
   });
@@ -113,7 +114,7 @@ class CgpaCard extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          GradingSystem.getGradeLabel(cgpa),
+                          gradeLabel,
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -156,7 +157,7 @@ class CgpaCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 10),
                     _buildChip(
-                      '$semesterCount sem',
+                      '$totalSemesters sem',
                       Icons.school_outlined,
                     ),
                   ],
@@ -264,5 +265,4 @@ class CgpaCard extends StatelessWidget {
       ),
     );
   }
-
 }

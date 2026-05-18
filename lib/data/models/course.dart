@@ -1,12 +1,11 @@
 import 'package:uuid/uuid.dart';
-import 'package:calc_bro/data/models/grade.dart';
 
 class Course {
   final String id;
   final String title;
   final String code;
   final double credits;
-  final Grade grade;
+  final String gradeLabel;
   final bool clearanceMode;
 
   Course({
@@ -14,24 +13,26 @@ class Course {
     required this.title,
     this.code = '',
     required this.credits,
-    required this.grade,
+    required this.gradeLabel,
     this.clearanceMode = false,
   }) : id = id ?? const Uuid().v4();
 
-  double get effectivePoints {
-    if (clearanceMode && grade.points > 3.00) {
-      return 3.00;
+  double effectivePoints(Map<String, double> gradingScale) {
+    double points = gradingScale[gradeLabel] ?? 0.0;
+    if (clearanceMode && points > 3.00) {
+      points = 3.00;
     }
-    return grade.points;
+    return points;
   }
 
-  double get qualityPoints => effectivePoints * credits;
+  double qualityPoints(Map<String, double> gradingScale) =>
+      effectivePoints(gradingScale) * credits;
 
   Course copyWith({
     String? title,
     String? code,
     double? credits,
-    Grade? grade,
+    String? gradeLabel,
     bool? clearanceMode,
   }) {
     return Course(
@@ -39,7 +40,7 @@ class Course {
       title: title ?? this.title,
       code: code ?? this.code,
       credits: credits ?? this.credits,
-      grade: grade ?? this.grade,
+      gradeLabel: gradeLabel ?? this.gradeLabel,
       clearanceMode: clearanceMode ?? this.clearanceMode,
     );
   }
@@ -52,12 +53,13 @@ class Course {
         other.title == title &&
         other.code == code &&
         other.credits == credits &&
-        other.grade == grade &&
+        other.gradeLabel == gradeLabel &&
         other.clearanceMode == clearanceMode;
   }
 
   @override
-  int get hashCode => Object.hash(id, title, code, credits, grade, clearanceMode);
+  int get hashCode =>
+      Object.hash(id, title, code, credits, gradeLabel, clearanceMode);
 
   Map<String, dynamic> toJson() {
     return {
@@ -65,18 +67,22 @@ class Course {
       'title': title,
       'code': code,
       'credits': credits,
-      'grade': grade.label,
+      'grade': gradeLabel,
+      'gradeLabel': gradeLabel,
       'clearanceMode': clearanceMode,
     };
   }
 
   factory Course.fromJson(Map<String, dynamic> json) {
+    final gradeLabel = json['gradeLabel'] as String? ??
+        json['grade'] as String? ??
+        'F';
     return Course(
       id: json['id'] as String,
       title: json['title'] as String,
       code: json['code'] as String? ?? '',
       credits: (json['credits'] as num).toDouble(),
-      grade: Grade.fromLabel(json['grade'] as String),
+      gradeLabel: gradeLabel,
       clearanceMode: json['clearanceMode'] as bool? ?? false,
     );
   }

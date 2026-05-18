@@ -48,6 +48,7 @@ void main() {
         repository: cgpaRepository,
         examRepository: examRepository,
         notificationService: notificationService,
+        storageService: storageService,
       ));
     } catch (e, stack) {
       debugPrint('Fatal initialization error: $e\n$stack');

@@ -2,9 +2,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 import 'package:calc_bro/data/repositories/cgpa_repository.dart';
-import 'package:calc_bro/data/models/grade.dart';
 import 'package:calc_bro/data/models/course.dart';
 import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
+
+const testGradingScale = <String, double>{
+  'A+': 4.0, 'A': 3.75, 'A-': 3.50,
+  'B+': 3.25, 'B': 3.00, 'B-': 2.75,
+  'C+': 2.50, 'C': 2.25,
+  'D': 2.00,
+  'F': 0.0,
+};
 
 void main() {
   late CgpaRepository repository;
@@ -18,25 +25,19 @@ void main() {
   });
 
   CgpaProvider createProvider() {
-    return CgpaProvider(repository: repository);
+    return CgpaProvider(
+      repository: repository,
+      gradingScale: testGradingScale,
+    );
   }
 
   group('CgpaProvider initial state', () {
-    test('starts with isLoading true, then loads sample data', () async {
+    test('starts with isLoading true, then finishes loading', () async {
       final provider = createProvider();
       expect(provider.isLoading, true);
       await provider.initialized;
       expect(provider.isLoading, false);
-      expect(provider.totalSemesters, 2);
-      expect(provider.isFirstRun, true);
-    });
-
-    test('does not load sample data when data exists', () async {
-      await repository.addSemester('Existing Sem');
-      final provider = createProvider();
-      await provider.initialized;
-      expect(provider.totalSemesters, 1);
-      expect(provider.isFirstRun, false);
+      expect(provider.totalSemesters, 0);
     });
   });
 
@@ -46,6 +47,7 @@ void main() {
     setUp(() async {
       provider = createProvider();
       await provider.initialized;
+      await provider.loadSampleData();
     });
 
     test('cgpa returns correct value with sample data', () {
@@ -73,7 +75,7 @@ void main() {
       provider.addListener(() => notifyCount++);
 
       await provider.addSemester('Year 3 Semester 1');
-      expect(provider.totalSemesters, 3);
+      expect(provider.totalSemesters, 1);
       expect(notifyCount, 1);
     });
   });
@@ -82,6 +84,7 @@ void main() {
     test('removes semester and notifies listeners', () async {
       final provider = createProvider();
       await provider.initialized;
+      await provider.loadSampleData();
       final semId = provider.semesters.first.id;
       int notifyCount = 0;
       provider.addListener(() => notifyCount++);
@@ -96,6 +99,7 @@ void main() {
     test('updates semester name', () async {
       final provider = createProvider();
       await provider.initialized;
+      await provider.loadSampleData();
       final semId = provider.semesters.first.id;
 
       await provider.updateSemesterName(semId, 'Updated Name');
@@ -119,7 +123,7 @@ void main() {
         title: 'Test Course',
         code: 'TST 101',
         credits: 3.0,
-        grade: Grade.a,
+        gradeLabel: 'A',
       ));
       final sem = provider.getSemesterById(semId);
       expect(sem!.courses.length, 1);
@@ -130,24 +134,24 @@ void main() {
       await provider.addCourse(semId, Course(
         title: 'Math',
         credits: 3.0,
-        grade: Grade.b,
+        gradeLabel: 'B',
       ));
       final courseId = provider.getSemesterById(semId)!.courses.first.id;
       await provider.updateCourse(semId, Course(
         id: courseId,
         title: 'Math',
         credits: 3.0,
-        grade: Grade.aPlus,
+        gradeLabel: 'A+',
       ));
       final updated = provider.getSemesterById(semId)!.courses.first;
-      expect(updated.grade, Grade.aPlus);
+      expect(updated.gradeLabel, 'A+');
     });
 
     test('removeCourse removes course', () async {
       await provider.addCourse(semId, Course(
         title: 'ToDelete',
         credits: 3.0,
-        grade: Grade.f,
+        gradeLabel: 'F',
       ));
       final courseId = provider.getSemesterById(semId)!.courses.first.id;
       await provider.removeCourse(semId, courseId);
@@ -158,7 +162,7 @@ void main() {
       await provider.addCourse(semId, Course(
         title: 'Physics',
         credits: 3.0,
-        grade: Grade.aPlus,
+        gradeLabel: 'A+',
         clearanceMode: false,
       ));
       final courseId = provider.getSemesterById(semId)!.courses.first.id;
@@ -172,6 +176,7 @@ void main() {
     test('calculates required GPA correctly', () async {
       final provider = createProvider();
       await provider.initialized;
+      await provider.loadSampleData();
 
       final result = provider.calculateRequiredGpa(
         targetCgpa: 3.75,
@@ -196,6 +201,7 @@ void main() {
     test('clears all semesters', () async {
       final provider = createProvider();
       await provider.initialized;
+      await provider.loadSampleData();
 
       await provider.clearAllData();
       expect(provider.totalSemesters, 0);
