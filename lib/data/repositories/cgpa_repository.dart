@@ -2,6 +2,8 @@ import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/course.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
+// Repository for CGPA/semester data.
+// Provides CRUD operations on semesters and their courses, with persistence.
 class CgpaRepository {
   final StorageService _storageService;
   List<Semester> _semesters = [];
@@ -85,6 +87,8 @@ class CgpaRepository {
     }
   }
 
+  // Toggles the clearance mode flag on a course.
+  // Clearance mode caps the grade at 3.00 for retaken courses.
   Future<void> toggleClearanceMode(String semesterId, String courseId) async {
     final semIndex = _semesters.indexWhere((s) => s.id == semesterId);
     if (semIndex != -1) {
@@ -115,6 +119,7 @@ class CgpaRepository {
     await _storageService.clearCgpaData();
   }
 
+  // Loads demo semester data for first-time users to explore the app.
   Future<void> loadSampleData(Map<String, double> gradingScale) async {
     _semesters = _buildSampleData(gradingScale);
     await _saveData();
@@ -124,6 +129,8 @@ class CgpaRepository {
     await _storageService.saveSemesters(_semesters);
   }
 
+  // Creates two sample semesters with typical first-year engineering courses.
+  // Grade labels adapt to the current grading scale to ensure compatibility.
   List<Semester> _buildSampleData(Map<String, double> gradingScale) {
     final hasLabel = (String label) => gradingScale.containsKey(label);
 

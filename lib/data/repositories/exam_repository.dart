@@ -3,6 +3,8 @@ import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/data/models/syllabus_content.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
+// Repository for exam data, exam types, and syllabus tracking.
+// Provides filtered queries (upcoming, past, by date/week/semester/type).
 class ExamRepository {
   final StorageService _storageService;
   List<Exam> _exams = [];
@@ -72,6 +74,7 @@ class ExamRepository {
     return examDate.difference(today).inDays;
   }
 
+  // Number of calendar days between two exams (absolute value).
   int getGapDays(Exam exam1, Exam exam2) {
     final date1 = DateTime(exam1.dateTime.year, exam1.dateTime.month, exam1.dateTime.day);
     final date2 = DateTime(exam2.dateTime.year, exam2.dateTime.month, exam2.dateTime.day);
@@ -118,6 +121,7 @@ class ExamRepository {
   bool _dataLoadFailed = false;
   bool get dataLoadFailed => _dataLoadFailed;
 
+  // Populates default exam types if none exist and data didn't fail to load.
   Future<void> loadDefaultExamTypes() async {
     if (_examTypes.isEmpty && !_dataLoadFailed) {
       _examTypes = ExamType.defaults;
@@ -160,6 +164,7 @@ class ExamRepository {
     return _exams.any((e) => e.examTypeId == typeId);
   }
 
+  // Deletes an exam type only if no exams reference it.
   Future<bool> deleteExamType(String id) async {
     if (isExamTypeInUse(id)) return false;
     _examTypes.removeWhere((t) => t.id == id);
@@ -167,6 +172,7 @@ class ExamRepository {
     return true;
   }
 
+  // Updates a single syllabus topic's studied/priority flags.
   Future<void> updateSyllabusTopic({
     required String examId,
     required String topicId,

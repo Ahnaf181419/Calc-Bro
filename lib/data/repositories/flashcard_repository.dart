@@ -2,6 +2,9 @@ import 'package:calc_bro/data/models/flashcard_deck.dart';
 import 'package:calc_bro/data/models/flashcard.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
+// Repository for flashcard decks and individual cards.
+// Provides queries for due cards (based on spaced repetition scheduling)
+// and deck statistics (accuracy, learned count, etc.).
 class FlashcardRepository {
   final StorageService _storageService;
   List<FlashcardDeck> _decks = [];
@@ -37,6 +40,7 @@ class FlashcardRepository {
     }
   }
 
+  // Deletes a deck and all cards belonging to it.
   Future<void> deleteDeck(String id) async {
     _decks.removeWhere((d) => d.id == id);
     _cards.removeWhere((c) => c.deckId == id);
@@ -66,6 +70,7 @@ class FlashcardRepository {
     return _cards.where((c) => c.deckId == deckId).toList();
   }
 
+  // Cards whose next review date is null (new) or has passed.
   List<Flashcard> getDueCards(String deckId) {
     final now = DateTime.now();
     return _cards
@@ -83,6 +88,8 @@ class FlashcardRepository {
         .length;
   }
 
+  // Returns aggregate stats for a deck: total, learned (>=80% accuracy),
+  // due today, and overall accuracy percentage.
   Map<String, dynamic> getDeckStats(String deckId) {
     final deckCards = getCardsForDeck(deckId);
     final total = deckCards.length;
