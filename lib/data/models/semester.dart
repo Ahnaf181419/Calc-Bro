@@ -1,6 +1,7 @@
 import 'package:uuid/uuid.dart';
 import 'package:calc_bro/data/models/course.dart';
 
+// Represents a single academic semester containing a list of enrolled courses.
 class Semester {
   final String id;
   final String name;
@@ -13,15 +14,18 @@ class Semester {
   })  : id = id ?? const Uuid().v4(),
         courses = courses ?? [];
 
+  // Sum of all course credits in this semester.
   double totalCredits(Map<String, double> gradingScale) {
     return courses.fold(0.0, (sum, course) => sum + course.credits);
   }
 
+  // Sum of (credits * grade points) across all courses.
   double totalQualityPoints(Map<String, double> gradingScale) {
     return courses.fold(
         0.0, (sum, course) => sum + course.qualityPoints(gradingScale));
   }
 
+  // GPA = total quality points / total credits.
   double gpa(Map<String, double> gradingScale) {
     final credits = totalCredits(gradingScale);
     if (credits == 0) return 0.0;
@@ -53,6 +57,7 @@ class Semester {
   @override
   int get hashCode => Object.hash(id, name, Object.hashAll(courses));
 
+  // Deep equality check for Course lists.
   static bool _listEquals(List<Course> a, List<Course> b) {
     if (a.length != b.length) return false;
     for (var i = 0; i < a.length; i++) {
@@ -61,6 +66,7 @@ class Semester {
     return true;
   }
 
+  // Serializes semester to a JSON-compatible map for persistence.
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -69,6 +75,7 @@ class Semester {
     };
   }
 
+  // Deserializes a semester from stored JSON data.
   factory Semester.fromJson(Map<String, dynamic> json) {
     return Semester(
       id: json['id'] as String,

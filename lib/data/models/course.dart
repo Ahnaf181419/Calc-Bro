@@ -1,12 +1,14 @@
 import 'package:uuid/uuid.dart';
 
+// Represents a single course within a semester, with its credits and grade.
+// Supports clearance mode for retaken courses that cap grade points at 3.00.
 class Course {
   final String id;
   final String title;
-  final String code;
+  final String code; // Course code (e.g., "CSE 101").
   final double credits;
-  final String gradeLabel;
-  final bool clearanceMode;
+  final String gradeLabel; // Letter grade (e.g., "A+", "B").
+  final bool clearanceMode; // When true, caps grade at 3.00 (B equivalent).
 
   Course({
     String? id,
@@ -17,6 +19,7 @@ class Course {
     this.clearanceMode = false,
   }) : id = id ?? const Uuid().v4();
 
+  // Returns the numeric grade points, applying the 3.00 cap in clearance mode.
   double effectivePoints(Map<String, double> gradingScale) {
     double points = gradingScale[gradeLabel] ?? 0.0;
     if (clearanceMode && points > 3.00) {
@@ -25,6 +28,7 @@ class Course {
     return points;
   }
 
+  // Quality points = grade points * credit hours.
   double qualityPoints(Map<String, double> gradingScale) =>
       effectivePoints(gradingScale) * credits;
 
@@ -61,6 +65,8 @@ class Course {
   int get hashCode =>
       Object.hash(id, title, code, credits, gradeLabel, clearanceMode);
 
+  // Serializes to JSON. Stores both 'grade' (legacy) and 'gradeLabel' keys
+  // for backward compatibility with earlier versions.
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -73,6 +79,7 @@ class Course {
     };
   }
 
+  // Deserializes from JSON, falling back to legacy 'grade' key.
   factory Course.fromJson(Map<String, dynamic> json) {
     final gradeLabel = json['gradeLabel'] as String? ??
         json['grade'] as String? ??
