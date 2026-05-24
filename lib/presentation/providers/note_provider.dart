@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:calc_bro/data/models/subject_note.dart';
 import 'package:calc_bro/data/repositories/note_repository.dart';
 
+// ChangeNotifier provider for study notes.
+// Supports CRUD, pinning, and full-text search across title/content/tags.
 class NoteProvider extends ChangeNotifier {
   final NoteRepository _repository;
 

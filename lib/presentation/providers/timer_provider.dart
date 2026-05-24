@@ -4,6 +4,9 @@ import 'package:calc_bro/data/models/study_session.dart';
 import 'package:calc_bro/data/models/pomodoro_settings.dart';
 import 'package:calc_bro/data/repositories/study_repository.dart';
 
+// ChangeNotifier provider for the Pomodoro study timer.
+// Manages timer state (running, paused, session type), tick counting,
+// and automatic session-to-break transitions.
 class TimerProvider extends ChangeNotifier {
   final StudyRepository _repository;
 
@@ -26,6 +29,7 @@ class TimerProvider extends ChangeNotifier {
   String? get currentCourseCode => _currentCourseCode;
   PomodoroSettings get settings => _settings;
 
+  // Timer progress as a fraction (0.0 to 1.0).
   double get progress {
     if (_totalSeconds == 0) return 0.0;
     return 1.0 - (_remainingSeconds / _totalSeconds);
@@ -56,6 +60,7 @@ class TimerProvider extends ChangeNotifier {
 
   StudyRepository get repository => _repository;
 
+  // How many focus sessions completed in the current Pomodoro cycle.
   int get sessionsInCycle =>
       _completedSessions % _settings.sessionsBeforeLongBreak;
 
@@ -124,6 +129,7 @@ class TimerProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Ticks every second, decrementing the timer.
   void _startTimer() {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -137,6 +143,9 @@ class TimerProvider extends ChangeNotifier {
     });
   }
 
+  // Called when a focus or break session completes.
+  // Records the session to the repository and transitions to the next type
+  // (focus -> short/long break -> focus).
   void _completeCurrentSession() {
     if (_sessionStartTime != null && _currentSessionType == SessionType.focus) {
       final endTime = DateTime.now();

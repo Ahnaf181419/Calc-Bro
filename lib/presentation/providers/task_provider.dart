@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:calc_bro/data/models/task.dart';
 import 'package:calc_bro/data/repositories/task_repository.dart';
 
+// ChangeNotifier provider for task management.
+// Handles CRUD, subtask toggling, and completion/pending transitions.
 class TaskProvider extends ChangeNotifier {
   final TaskRepository _repository;
 

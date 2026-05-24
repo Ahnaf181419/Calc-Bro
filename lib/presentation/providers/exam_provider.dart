@@ -6,6 +6,8 @@ import 'package:calc_bro/data/models/syllabus_content.dart';
 import 'package:calc_bro/data/repositories/exam_repository.dart';
 import 'package:calc_bro/data/services/notification_service.dart';
 
+// ChangeNotifier provider for exams and syllabus management.
+// Coordinates exam CRUD with push notification scheduling.
 class ExamProvider extends ChangeNotifier {
   final ExamRepository _repository;
   final NotificationService _notificationService;
@@ -31,6 +33,7 @@ class ExamProvider extends ChangeNotifier {
     return _repository.getDaysUntilExam(next);
   }
 
+  // Average syllabus study progress across all exams that have topics defined.
   double get overallStudyProgress {
     if (_exams.isEmpty) return 0.0;
     final examsWithTopics = _exams.where((e) => e.syllabus.topics.isNotEmpty).toList();

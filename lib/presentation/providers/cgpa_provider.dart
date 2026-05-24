@@ -4,6 +4,9 @@ import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/course.dart';
 import 'package:calc_bro/data/repositories/cgpa_repository.dart';
 
+// ChangeNotifier provider for CGPA/semester state.
+// Uses a Completer pattern to signal when initial data loading is complete.
+// Used as a ChangeNotifierProxyProvider in app.dart to react to grading scale changes.
 class CgpaProvider extends ChangeNotifier {
   final CgpaRepository _repository;
   Map<String, double> _gradingScale;
@@ -11,6 +14,8 @@ class CgpaProvider extends ChangeNotifier {
   List<Semester> _semesters = [];
   bool _isLoading = true;
   String? _error;
+  // Completer that resolves once _loadData finishes.
+  // UI screens can await this to know when data is ready.
   final Completer<void> _initCompleter = Completer<void>();
 
   List<Semester> get semesters => _semesters;
@@ -30,6 +35,7 @@ class CgpaProvider extends ChangeNotifier {
         0.0, (sum, sem) => sum + sem.totalQualityPoints(_gradingScale));
   }
 
+  // Cumulative CGPA across all semesters.
   double get cgpa {
     if (totalCredits == 0) return 0.0;
     return totalQualityPoints / totalCredits;
@@ -49,6 +55,7 @@ class CgpaProvider extends ChangeNotifier {
     _loadData();
   }
 
+  // Called by the ProxyProvider when the profile's grading scale changes.
   void updateGradingScale(Map<String, double> scale) {
     _gradingScale = scale;
     notifyListeners();
@@ -182,6 +189,7 @@ class CgpaProvider extends ChangeNotifier {
     }
   }
 
+  // Calculates the GPA needed in the next semester to reach a target CGPA.
   double calculateRequiredGpa({
     required double targetCgpa,
     required double nextSemesterCredits,

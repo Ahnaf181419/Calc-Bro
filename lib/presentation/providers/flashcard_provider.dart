@@ -4,14 +4,16 @@ import 'package:calc_bro/data/models/flashcard.dart';
 import 'package:calc_bro/data/repositories/flashcard_repository.dart';
 import 'package:calc_bro/data/services/spaced_repetition_service.dart';
 
+// ChangeNotifier provider for flashcard decks and study sessions.
+// Manages a study queue with shuffling, card rating, and spaced repetition scheduling.
 class FlashcardProvider extends ChangeNotifier {
   final FlashcardRepository _repository;
   final SpacedRepetitionService _srService = SpacedRepetitionService();
 
   bool _isLoading = true;
   String? _error;
-  List<Flashcard> _studyQueue = [];
-  int _currentIndex = 0;
+  List<Flashcard> _studyQueue = []; // Cards queued for the current study session.
+  int _currentIndex = 0; // Position in the study queue.
   int _sessionCorrect = 0;
   int _sessionTotal = 0;
 
@@ -121,6 +123,7 @@ class FlashcardProvider extends ChangeNotifier {
     }
   }
 
+  // Starts a study session with due cards from a given deck, shuffled randomly.
   void startStudySession(String deckId) {
     _studyQueue = _repository.getDueCards(deckId)..shuffle();
     _currentIndex = 0;
@@ -129,6 +132,8 @@ class FlashcardProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Rates the current card and schedules its next review via spaced repetition.
+  // Hard-rated cards are not counted as correct.
   Future<void> rateCard(String cardId, Difficulty difficulty) async {
     final cardIndex = _studyQueue.indexWhere((c) => c.id == cardId);
     if (cardIndex == -1) return;

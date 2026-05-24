@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:calc_bro/data/models/schedule_entry.dart';
 import 'package:calc_bro/data/repositories/schedule_repository.dart';
 
+// ChangeNotifier provider for the weekly schedule.
+// Exposes today's entries, the next upcoming entry, and conflict checking.
 class ScheduleProvider extends ChangeNotifier {
   final ScheduleRepository _repository;
 

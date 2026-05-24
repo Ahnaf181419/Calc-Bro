@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:calc_bro/data/models/university_profile.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
+// ChangeNotifier provider for the user's university profile and onboarding state.
+// The grading scale from this provider is linked to CgpaProvider via ChangeNotifierProxyProvider.
 class ProfileProvider extends ChangeNotifier {
   final StorageService _storageService;
   UniversityProfile _profile;
@@ -48,6 +50,7 @@ class ProfileProvider extends ChangeNotifier {
     }
   }
 
+  // Completes the first-launch onboarding flow with the chosen profile.
   Future<void> completeOnboarding(UniversityProfile profile) async {
     try {
       _profile = profile;

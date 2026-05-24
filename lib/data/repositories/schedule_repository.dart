@@ -1,6 +1,8 @@
 import 'package:calc_bro/data/models/schedule_entry.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
+// Repository for the weekly class/lab/study schedule.
+// Provides queries by day, next upcoming entry, and conflict detection.
 class ScheduleRepository {
   final StorageService _storageService;
   List<ScheduleEntry> _entries = [];
@@ -32,6 +34,7 @@ class ScheduleRepository {
     await _saveEntries();
   }
 
+  // Returns entries for a specific day, sorted by start time.
   List<ScheduleEntry> getEntriesForDay(int dayOfWeek) {
     return _entries
         .where((e) => e.dayOfWeek == dayOfWeek)
@@ -44,6 +47,8 @@ class ScheduleRepository {
     return getEntriesForDay(today);
   }
 
+  // Finds the next schedule entry relative to now.
+  // First checks today for upcoming entries, then future days.
   ScheduleEntry? getNextEntry() {
     final now = DateTime.now();
     final todayMinutes = now.hour * 60 + now.minute;
@@ -62,6 +67,7 @@ class ScheduleRepository {
     return null;
   }
 
+  // Checks if a new entry would overlap with any existing entry on the same day.
   bool hasConflict(ScheduleEntry entry) {
     final dayEntries = getEntriesForDay(entry.dayOfWeek);
     for (final existing in dayEntries) {
@@ -74,6 +80,7 @@ class ScheduleRepository {
     return false;
   }
 
+  // All entries sorted by day then start time.
   List<ScheduleEntry> getAllEntries() {
     return List.from(_entries)
       ..sort((a, b) {

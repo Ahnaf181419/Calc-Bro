@@ -1,6 +1,8 @@
 import 'package:calc_bro/data/models/subject_note.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
+// Repository for user's study notes.
+// Supports pinning, searching, and filtering by course code.
 class NoteRepository {
   final StorageService _storageService;
   List<SubjectNote> _notes = [];
@@ -17,6 +19,7 @@ class NoteRepository {
     return null;
   }
 
+  // Returns notes sorted: pinned first (by updatedAt desc), then unpinned.
   List<SubjectNote> getAllNotes() {
     final pinned = _notes.where((n) => n.isPinned).toList()
       ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
@@ -34,6 +37,7 @@ class NoteRepository {
       ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
   }
 
+  // Searches notes by title, content, course code, or tags (case-insensitive).
   List<SubjectNote> searchNotes(String query) {
     final lowerQuery = query.toLowerCase();
     return _notes.where((n) {

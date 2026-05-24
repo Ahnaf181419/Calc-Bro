@@ -1,6 +1,8 @@
 import 'package:calc_bro/data/models/task.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
+// Repository for task items (assignments, homework, projects, etc.).
+// Provides filtered queries: pending, overdue, upcoming, by course, completed.
 class TaskRepository {
   final StorageService _storageService;
   List<TaskItem> _tasks = [];
@@ -49,6 +51,8 @@ class TaskRepository {
       });
   }
 
+  // Returns the next N upcoming (non-completed, due today or later) tasks.
+  // Sorted by due date, then by priority (highest first).
   List<TaskItem> getUpcomingTasks({int limit = 5}) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
