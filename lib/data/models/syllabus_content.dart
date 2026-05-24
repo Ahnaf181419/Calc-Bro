@@ -1,12 +1,14 @@
 import 'package:uuid/uuid.dart';
 
+// A single topic within an exam syllabus.
+// Students can mark topics as studied and flag priority ones for focus.
 class SyllabusTopic {
   final String id;
   final String title;
   final String? description;
-  final bool isPriority;
-  final bool isStudied;
-  final List<String> subtopics;
+  final bool isPriority; // High-priority topic to focus on.
+  final bool isStudied; // Whether the student has studied this topic.
+  final List<String> subtopics; // Nested sub-topics.
 
   SyllabusTopic({
     String? id,
@@ -84,10 +86,12 @@ class SyllabusTopic {
   }
 }
 
+// Holds the full syllabus for an exam: raw text and structured topics.
+// Tracks study progress as a percentage of topics marked as studied.
 class SyllabusContent {
   final String id;
-  final String rawText;
-  final List<SyllabusTopic> topics;
+  final String rawText; // Free-form syllabus text pasted by the user.
+  final List<SyllabusTopic> topics; // Structured topic breakdown.
   final DateTime lastEdited;
 
   SyllabusContent({
@@ -98,6 +102,7 @@ class SyllabusContent {
   })  : id = id ?? const Uuid().v4(),
         lastEdited = lastEdited ?? DateTime.now();
 
+  // Percentage of topics marked as studied (0-100).
   double get progressPercentage {
     if (topics.isEmpty) return 0.0;
     final studied = topics.where((t) => t.isStudied).length;

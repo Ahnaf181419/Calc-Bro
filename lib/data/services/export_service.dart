@@ -7,7 +7,10 @@ import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
 
+// Generates PDF reports for CGPA transcripts, exam schedules, tasks, and study stats.
+// Uses the 'pdf' and 'printing' packages to create A4-formatted documents.
 class ExportService {
+  // Color constants for PDF styling (blue-based professional theme).
   static const PdfColor _primary = PdfColors.blue800;
   static const PdfColor _headerBg = PdfColors.blue700;
   static const PdfColor _textDark = PdfColors.grey900;
@@ -18,6 +21,9 @@ class ExportService {
   static const double _margin = 32;
   static const double _cellPadding = 6;
 
+  // ┌─ Report Generators ──────────────────────────────────
+
+  // Generates a PDF transcript showing each semester's courses, GPA, and final CGPA.
   Future<String> generateCgpaTranscript(
     List<Semester> semesters,
     Map<String, double> gradingScale,
@@ -48,6 +54,7 @@ class ExportService {
     return _savePdf(pdf, 'CGPA_Transcript');
   }
 
+  // Generates a PDF of all exams sorted by date, with type and countdown status.
   Future<String> generateExamSchedule(
     List<Exam> exams,
     List<ExamType> examTypes,
@@ -73,6 +80,7 @@ class ExportService {
     return _savePdf(pdf, 'Exam_Schedule');
   }
 
+  // Generates a PDF task report with summary stats and a full task table.
   Future<String> generateTaskReport(List<Map<String, dynamic>> tasks) async {
     final pdf = _createDocument();
     pdf.addPage(
@@ -95,6 +103,7 @@ class ExportService {
     return _savePdf(pdf, 'Task_Report');
   }
 
+  // Generates a PDF study statistics report with total hours, streak, and breakdowns.
   Future<String> generateStudyReport(
     List<Map<String, dynamic>> sessions,
     int streak,
@@ -123,6 +132,7 @@ class ExportService {
     return _savePdf(pdf, 'Study_Statistics');
   }
 
+  // Combines all reports (transcript, exams, tasks, study) into a single PDF.
   Future<String> generateFullReport({
     required List<Semester> semesters,
     required Map<String, double> gradingScale,
@@ -210,6 +220,8 @@ class ExportService {
     );
     return _savePdf(pdf, 'Full_Academic_Report');
   }
+
+  // ┌─ PDF Building Helpers ───────────────────────────────
 
   pw.Document _createDocument() {
     return pw.Document(
@@ -539,6 +551,7 @@ class ExportService {
     );
   }
 
+  // Shared table builder with header row, alternating row colors, and custom column widths.
   pw.Widget _buildTable({
     required List<String> headers,
     required List<List<String>> data,
@@ -582,6 +595,7 @@ class ExportService {
     return input[0].toUpperCase() + input.substring(1);
   }
 
+  // Saves the PDF to a temporary file and returns its path.
   Future<String> _savePdf(pw.Document pdf, String fileName) async {
     final dir = await getTemporaryDirectory();
     final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());

@@ -1,8 +1,10 @@
+// Configuration for the Pomodoro study timer.
+// Defaults follow the classic Pomodoro Technique: 25 min focus, 5 min break.
 class PomodoroSettings {
-  final int focusDuration;
-  final int shortBreakDuration;
-  final int longBreakDuration;
-  final int sessionsBeforeLongBreak;
+  final int focusDuration; // Minutes per focus session.
+  final int shortBreakDuration; // Minutes for a short break.
+  final int longBreakDuration; // Minutes for a long break (after N sessions).
+  final int sessionsBeforeLongBreak; // Number of focus sessions before a long break.
 
   const PomodoroSettings({
     this.focusDuration = 25,

@@ -1,11 +1,10 @@
 import 'package:uuid/uuid.dart';
 
 enum TaskPriority { low, medium, high, urgent }
-
 enum TaskStatus { pending, inProgress, completed }
-
 enum TaskType { assignment, homework, project, reading, lab, custom }
 
+// A smaller step within a TaskItem that can be checked off independently.
 class Subtask {
   final String id;
   final String title;
@@ -57,13 +56,15 @@ class Subtask {
   int get hashCode => Object.hash(id, title, isCompleted);
 }
 
+// A task with optional due date, subtasks, priority, and course association.
+// Used in the task manager for tracking assignments, homework, projects, etc.
 class TaskItem {
   final String id;
   final String title;
   final String? description;
   final String? courseCode;
   final DateTime? dueDate;
-  final int? dueTimeMinutes;
+  final int? dueTimeMinutes; // Time-of-day for the due date, in minutes from midnight.
   final TaskPriority priority;
   final TaskStatus status;
   final TaskType type;
@@ -91,6 +92,8 @@ class TaskItem {
 
   bool get isCompleted => status == TaskStatus.completed;
 
+  // True if the due date has passed and the task is not yet completed.
+  // Accounts for both full-day and specific-time deadlines.
   bool get isOverdue {
     if (dueDate == null || isCompleted) return false;
     final now = DateTime.now();
@@ -107,6 +110,7 @@ class TaskItem {
     return dueDay.isBefore(today);
   }
 
+  // Fraction of subtasks completed (0.0 to 1.0).
   double get subtaskProgress {
     if (subtasks.isEmpty) return 0.0;
     final completed = subtasks.where((s) => s.isCompleted).length;

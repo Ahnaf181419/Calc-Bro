@@ -1,13 +1,15 @@
 import 'package:uuid/uuid.dart';
 
+// A named collection of flashcards, typically for one subject or course.
+// Tracks aggregate review statistics across all cards in the deck.
 class FlashcardDeck {
   final String id;
   final String name;
-  final String? courseCode;
-  final int color;
+  final String? courseCode; // Optional link to a course.
+  final int color; // ARGB color for visual identification.
   final DateTime createdAt;
-  final DateTime? lastReviewed;
-  final int totalReviews;
+  final DateTime? lastReviewed; // Last time any card in the deck was reviewed.
+  final int totalReviews; // Total review count across all cards.
 
   FlashcardDeck({
     String? id,

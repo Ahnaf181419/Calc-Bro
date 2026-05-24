@@ -1,14 +1,16 @@
 import 'package:uuid/uuid.dart';
 
+// A user-written study note that can be tagged and optionally linked to a course.
+// Supports pinning for quick access at the top of the notes list.
 class SubjectNote {
   final String id;
   final String title;
-  final String? courseCode;
-  final String content;
-  final List<String> tags;
+  final String? courseCode; // Optional link to a course.
+  final String content; // Markdown or plain text content.
+  final List<String> tags; // User-defined tags for categorization.
   final DateTime createdAt;
   final DateTime updatedAt;
-  final bool isPinned;
+  final bool isPinned; // Pinned notes appear first in the list.
 
   SubjectNote({
     String? id,

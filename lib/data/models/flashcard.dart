@@ -1,16 +1,19 @@
 import 'package:uuid/uuid.dart';
 
+// Self-assessed difficulty of a flashcard, used for spaced repetition scheduling.
 enum Difficulty { easy, medium, hard }
 
+// A single question-and-answer card within a flashcard deck.
+// Tracks review history for spaced repetition algorithms.
 class Flashcard {
   final String id;
-  final String deckId;
-  final String front;
-  final String back;
+  final String deckId; // References FlashcardDeck.id.
+  final String front; // Question/prompt side.
+  final String back; // Answer side.
   final Difficulty difficulty;
-  final DateTime? nextReviewDate;
-  final int reviewCount;
-  final int correctCount;
+  final DateTime? nextReviewDate; // When this card should be reviewed next.
+  final int reviewCount; // Total times reviewed.
+  final int correctCount; // Total times answered correctly.
   final DateTime createdAt;
 
   Flashcard({

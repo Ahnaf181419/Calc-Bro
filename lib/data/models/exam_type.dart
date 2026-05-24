@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
+// Categorizes exams into types (Midterm, Final, Quiz, etc.).
+// Each type has a distinct color and emoji icon for visual identification.
 class ExamType {
   final String id;
   final String name;
-  final int colorValue;
-  final String icon;
-  final bool isDefault;
+  final int colorValue; // ARGB color integer for UI theming.
+  final String icon; // Emoji icon displayed alongside exam cards.
+  final bool isDefault; // True for built-in types; user-created are false.
 
   ExamType({
     String? id,
@@ -67,6 +69,7 @@ class ExamType {
     );
   }
 
+  // Built-in exam types available out of the box.
   static List<ExamType> get defaults => [
         ExamType(
           name: 'Midterm',

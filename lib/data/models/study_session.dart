@@ -1,10 +1,13 @@
 import 'package:uuid/uuid.dart';
 
+// Type of timer session in the Pomodoro-style study timer.
 enum SessionType { focus, shortBreak, longBreak }
 
+// A recorded study timer session with start/end times and type.
+// Used for tracking study hours and generating stats.
 class StudySession {
   final String id;
-  final String? courseCode;
+  final String? courseCode; // Optional link to a course being studied.
   final DateTime startTime;
   final DateTime endTime;
   final int durationMinutes;

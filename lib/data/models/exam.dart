@@ -1,16 +1,19 @@
 import 'package:uuid/uuid.dart';
 import 'package:calc_bro/data/models/syllabus_content.dart';
 
+// Represents a scheduled exam with syllabus tracking and study progress.
+// Each exam belongs to an ExamType (midterm, final, quiz, etc.) and has
+// a list of syllabus topics the student can track progress on.
 class Exam {
   final String id;
   final String title;
   final String? courseCode;
   final String? semesterTag;
-  final String examTypeId;
+  final String examTypeId; // References ExamType.id.
   final DateTime dateTime;
   final int durationMinutes;
   final String venue;
-  final SyllabusContent syllabus;
+  final SyllabusContent syllabus; // Tracks topics and study progress.
   final bool isCompleted;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -33,6 +36,7 @@ class Exam {
         createdAt = createdAt ?? DateTime.now(),
         updatedAt = updatedAt ?? DateTime.now();
 
+  // Number of calendar days until the exam (negative = overdue).
   int get daysLeft {
     final now = DateTime.now();
     final examDate = DateTime(dateTime.year, dateTime.month, dateTime.day);
@@ -49,6 +53,7 @@ class Exam {
         dateTime.day == now.day;
   }
 
+  // Human-readable time range (e.g., "09:00 - 11:00").
   String get timeRange {
     final end = dateTime.add(Duration(minutes: durationMinutes));
     final startStr =

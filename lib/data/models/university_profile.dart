@@ -1,9 +1,11 @@
+// Configurable university profile with name and grading scale.
+// The grading scale is a map from letter grade label to numeric point value.
 class UniversityProfile {
   final String name;
   final Map<String, double> gradingScale;
   final double minCredits;
   final double maxCredits;
-  final String gradingPresetId;
+  final String gradingPresetId; // References the GradingPreset used.
 
   UniversityProfile({
     required this.name,
@@ -13,6 +15,7 @@ class UniversityProfile {
     this.gradingPresetId = 'us_4pt',
   });
 
+  // Grade labels sorted descending (highest grade first).
   List<String> get gradeLabels =>
       gradingScale.keys.toList().reversed.toList();
 
@@ -59,6 +62,7 @@ class UniversityProfile {
       GradingPresets.getById('us_4pt').toProfile('My University');
 }
 
+// A named grading scale preset (e.g., "US 4.0 Scale", "AUST Scale").
 class GradingPreset {
   final String id;
   final String name;
@@ -72,6 +76,7 @@ class GradingPreset {
     required this.scale,
   });
 
+  // Converts this preset into a full UniversityProfile with a given name.
   UniversityProfile toProfile([String universityName = 'My University']) {
     return UniversityProfile(
       name: universityName,
@@ -81,8 +86,10 @@ class GradingPreset {
   }
 }
 
+// Registry of built-in grading scale presets for various university systems.
 class GradingPresets {
   static const List<GradingPreset> all = [
+    // US 4.0 scale: A+=4.0, A=4.0, A-=3.7, B+=3.3, etc.
     GradingPreset(
       id: 'us_4pt',
       name: 'US 4.0 Scale',
@@ -95,6 +102,7 @@ class GradingPresets {
         'F': 0.0,
       },
     ),
+    // AUST (Ahsanullah University of Science and Technology) scale.
     GradingPreset(
       id: 'aust',
       name: 'AUST Scale',
@@ -107,6 +115,7 @@ class GradingPresets {
         'F': 0.0,
       },
     ),
+    // Indian 10-point scale: O=10, A+=9, A=8, etc.
     GradingPreset(
       id: 'indian_10',
       name: 'Indian 10-Point',
@@ -119,6 +128,7 @@ class GradingPresets {
         'F': 0.0,
       },
     ),
+    // UK degree classification mapped to GPA equivalents.
     GradingPreset(
       id: 'uk_classification',
       name: 'UK Classification',
@@ -132,6 +142,7 @@ class GradingPresets {
         'Fail': 0.0,
       },
     ),
+    // Common Bangladeshi university scale with 0.25 grade steps.
     GradingPreset(
       id: 'bangladesh_standard',
       name: 'Bangladesh Standard',
@@ -146,6 +157,7 @@ class GradingPresets {
     ),
   ];
 
+  // Looks up a preset by its unique ID. Falls back to the first preset.
   static GradingPreset getById(String id) {
     return all.firstWhere(
       (p) => p.id == id,

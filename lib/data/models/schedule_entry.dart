@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
+// Type of a weekly schedule block (class, lab, self-study, break, or custom).
 enum ScheduleEntryType { class_, lab, study, break_, custom }
 
+// A single time block on the weekly schedule (e.g., "Mon 9:00-10:30 Class").
+// Start/end times are stored as minutes from midnight for easy comparison.
 class ScheduleEntry {
   final String id;
   final String title;
-  final int dayOfWeek;
-  final int startMinutes;
-  final int endMinutes;
+  final int dayOfWeek; // 1=Monday .. 7=Sunday.
+  final int startMinutes; // Minutes from midnight (e.g., 540 = 9:00 AM).
+  final int endMinutes; // Minutes from midnight.
   final ScheduleEntryType type;
   final String? venue;
   final String? courseCode;
-  final int color;
-  final bool isRecurring;
+  final int color; // ARGB color for the schedule block.
+  final bool isRecurring; // Whether this repeats weekly.
 
   ScheduleEntry({
     String? id,
@@ -29,6 +32,7 @@ class ScheduleEntry {
   })  : id = id ?? const Uuid().v4(),
         color = color ?? defaultColorForType(type);
 
+  // Returns a default color based on the schedule entry type.
   static int defaultColorForType(ScheduleEntryType type) {
     switch (type) {
       case ScheduleEntryType.class_:
@@ -44,6 +48,7 @@ class ScheduleEntry {
     }
   }
 
+  // Returns the Material icon for the entry type.
   static IconData iconForType(ScheduleEntryType type) {
     switch (type) {
       case ScheduleEntryType.class_:
@@ -59,6 +64,7 @@ class ScheduleEntry {
     }
   }
 
+  // Human-readable label for the entry type.
   static String labelForType(ScheduleEntryType type) {
     switch (type) {
       case ScheduleEntryType.class_:
@@ -90,6 +96,7 @@ class ScheduleEntry {
   String get endTimeFormatted => formatMinutes(endMinutes);
   String get timeRangeFormatted => '$startTimeFormatted – $endTimeFormatted';
 
+  // Converts minutes-from-midnight to a 12-hour time string (e.g., 540 -> "9:00 AM").
   static String formatMinutes(int minutes) {
     final hour24 = minutes ~/ 60;
     final minute = minutes % 60;

@@ -5,11 +5,15 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:calc_bro/data/models/exam.dart';
 
+// Manages local push notifications for exam reminders.
+// Schedules three notifications per exam: 1-day-before, day-of, and 2-hours-before.
 class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  // Maps exam IDs to their base notification ID in SharedPreferences.
   final Map<String, int> _examIdToNotificationId = {};
   int _nextNotificationId = 1;
   bool _initialized = false;
+  // Callback invoked when the user taps a notification (routes to exam detail).
   static void Function(String examId)? onNotificationTap;
 
   Future<void> init() async {
@@ -38,6 +42,7 @@ class NotificationService {
     _initialized = true;
   }
 
+  // Extracts exam ID from the notification payload and fires the callback.
   void _onNotificationTap(NotificationResponse response) {
     final payload = response.payload;
     if (payload != null && payload.startsWith('exam_')) {
@@ -63,6 +68,7 @@ class NotificationService {
     return false;
   }
 
+  // Allocates 3 consecutive notification IDs for one exam.
   int _getBaseId(String examId) {
     return _examIdToNotificationId.putIfAbsent(examId, () {
       final id = _nextNotificationId;
@@ -71,6 +77,8 @@ class NotificationService {
     });
   }
 
+  // Schedules 3 notifications for a single exam:
+  // 1. Day before at 9:00 AM  2. Day of at 7:00 AM  3. 2 hours before.
   Future<void> scheduleExamNotifications(Exam exam) async {
     if (!_initialized) await init();
 
@@ -123,6 +131,7 @@ class NotificationService {
     await _plugin.cancelAll();
   }
 
+  // Re-schedules notifications for all upcoming, uncompleted exams.
   Future<void> rescheduleAllNotifications(List<Exam> exams) async {
     await cancelAllNotifications();
     final now = DateTime.now();

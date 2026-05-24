@@ -13,7 +13,11 @@ import 'package:calc_bro/data/models/pomodoro_settings.dart';
 import 'package:calc_bro/data/models/task.dart';
 import 'package:calc_bro/data/models/schedule_entry.dart';
 
+// Persistence layer using SharedPreferences.
+// Each entity type is serialized to JSON and stored under its own key.
+// Schema versioning is handled via _migrateIfNeeded() for forward compatibility.
 class StorageService {
+  // SharedPreferences keys for each data entity.
   static const String semestersKey = 'cgpa_tracker_semesters';
   static const String examsKey = 'cgpa_tracker_exams';
   static const String examTypesKey = 'cgpa_tracker_exam_types';
@@ -29,17 +33,21 @@ class StorageService {
   static const String scheduleKey = 'studybro_schedule';
   static const String _schemaVersionKey = 'cgpa_tracker_schema_version';
 
+  // Private aliases used internally.
   static const String _semestersKey = semestersKey;
   static const String _examsKey = examsKey;
   static const String _examTypesKey = examTypesKey;
 
   SharedPreferences? _prefs;
 
+  // Must be called once before any load/save operation.
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
     await _migrateIfNeeded();
   }
 
+  // Runs schema migrations based on a stored version number.
+  // Version 2: ensures a default AUST profile and onboarding flag exist.
   Future<void> _migrateIfNeeded() async {
     final version = _prefs!.getInt(_schemaVersionKey) ?? 0;
     if (version < 2) {
@@ -64,6 +72,8 @@ class StorageService {
     await _prefs!.setBool(onboardingKey, true);
   }
 
+  // ┌─ Profile ────────────────────────────────────────────
+
   Future<UniversityProfile?> loadProfile() async {
     _ensureInitialized();
     try {
@@ -87,6 +97,8 @@ class StorageService {
       return false;
     }
   }
+
+  // ┌─ Semesters (CGPA) ───────────────────────────────────
 
   Future<List<Semester>> loadSemesters() async {
     _ensureInitialized();
@@ -118,6 +130,8 @@ class StorageService {
     }
   }
 
+  // ┌─ Exams ──────────────────────────────────────────────
+
   Future<List<Exam>> loadExams() async {
     _ensureInitialized();
 
@@ -148,6 +162,8 @@ class StorageService {
     }
   }
 
+  // ┌─ Exam Types ─────────────────────────────────────────
+
   Future<List<ExamType>> loadExamTypes() async {
     _ensureInitialized();
 
@@ -177,6 +193,8 @@ class StorageService {
       return false;
     }
   }
+
+  // ┌─ Flashcards ─────────────────────────────────────────
 
   Future<List<FlashcardDeck>> loadFlashcardDecks() async {
     _ensureInitialized();
@@ -238,6 +256,8 @@ class StorageService {
     }
   }
 
+  // ┌─ Tasks ──────────────────────────────────────────────
+
   Future<List<TaskItem>> loadTasks() async {
     _ensureInitialized();
 
@@ -267,6 +287,8 @@ class StorageService {
       return false;
     }
   }
+
+  // ┌─ Study Sessions (Timer) ─────────────────────────────
 
   Future<List<StudySession>> loadStudySessions() async {
     _ensureInitialized();
@@ -298,6 +320,8 @@ class StorageService {
     }
   }
 
+  // ┌─ Pomodoro Settings ──────────────────────────────────
+
   Future<PomodoroSettings> loadPomodoroSettings() async {
     _ensureInitialized();
 
@@ -325,6 +349,8 @@ class StorageService {
       return false;
     }
   }
+
+  // ┌─ Notes ──────────────────────────────────────────────
 
   Future<List<SubjectNote>> loadNotes() async {
     _ensureInitialized();
@@ -356,6 +382,8 @@ class StorageService {
     }
   }
 
+  // ┌─ Schedule ───────────────────────────────────────────
+
   Future<List<ScheduleEntry>> loadScheduleEntries() async {
     _ensureInitialized();
 
@@ -386,6 +414,9 @@ class StorageService {
     }
   }
 
+  // ┌─ Utilities ──────────────────────────────────────────
+
+  // Removes all app data from SharedPreferences.
   Future<bool> clearAllData() async {
     _ensureInitialized();
     await _prefs!.remove(_semestersKey);
@@ -398,6 +429,7 @@ class StorageService {
     return true;
   }
 
+  // Clears only CGPA/semester data.
   Future<bool> clearCgpaData() async {
     _ensureInitialized();
     await _prefs!.remove(_semestersKey);
