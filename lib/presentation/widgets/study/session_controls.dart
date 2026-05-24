@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Timer control bar: play/pause (large primary circle), stop,
+// and skip buttons.
 class SessionControls extends StatelessWidget {
   final bool isRunning;
   final bool isPaused;

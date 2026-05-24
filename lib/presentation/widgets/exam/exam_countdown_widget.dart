@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Full-width countdown banner: "TODAY", "1 DAY LEFT", "5 DAYS
+// LEFT", or "COMPLETED" / "PAST" with urgency colour coding.
 class ExamCountdownWidget extends StatelessWidget {
   final int daysLeft;
   final bool isCompleted;

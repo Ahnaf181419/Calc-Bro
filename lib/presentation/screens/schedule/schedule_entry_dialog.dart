@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/schedule_entry.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Create/edit dialog for a schedule entry. Checks for time-slot
+// conflicts before saving and shows a warning banner if one exists.
 class ScheduleEntryDialog extends StatefulWidget {
   final ScheduleEntry? entry;
   final bool Function(ScheduleEntry) hasConflict;
@@ -54,6 +56,7 @@ class _ScheduleEntryDialogState extends State<ScheduleEntryDialog> {
     super.dispose();
   }
 
+  // Builds a temporary entry and asks the provider if it overlaps an existing one.
   void _checkConflict() {
     final tempEntry = ScheduleEntry(
       id: widget.entry?.id,

@@ -2,6 +2,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Hero CGPA card on the dashboard: large grade display with
+// glassmorphism background, cumulative progress bar, credits/
+// semesters chips, and Trend/Target action buttons.
 class CgpaCard extends StatelessWidget {
   final double cgpa;
   final double totalCredits;

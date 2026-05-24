@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Semester list tile showing name, course count, credits, GPA,
+// and a swipe-to-delete with confirmation dialog.
 class SemesterCard extends StatelessWidget {
   final Semester semester;
   final Map<String, double> gradingScale;

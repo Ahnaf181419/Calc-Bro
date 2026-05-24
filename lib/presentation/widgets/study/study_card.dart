@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:calc_bro/presentation/providers/timer_provider.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Dashboard card for the Pomodoro timer. Shows today's study
+// minutes and current streak badge.
 class StudyCard extends StatelessWidget {
   const StudyCard({super.key});
 

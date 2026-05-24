@@ -24,6 +24,7 @@ import 'package:calc_bro/presentation/screens/notes/notes_list_screen.dart';
 import 'package:calc_bro/presentation/screens/notes/note_editor_screen.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Default page transition: slides in from the right with a fade.
 CustomTransitionPage<T> _buildPageTransition<T>({
   required Widget child,
   required GoRouterState state,
@@ -49,16 +50,26 @@ CustomTransitionPage<T> _buildPageTransition<T>({
   );
 }
 
+// Navigator keys: root for full-screen routes, branch keys for tab preservation.
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'home');
 final _studyNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'study');
 final _gradesNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'grades');
 
+// ┌─ Route Configuration ───────────────────────────────
+// Structure:
+//   /   -> SplashScreen
+//   StatefulShellRoute (3 tabs): /home, /study, /grades
+//   /exams, /onboarding, /export, /schedule, /settings, /notes, /tasks (full-screen)
+//
+// Child routes (e.g., /home/semester/:id) use parentNavigatorKey: _rootNavigatorKey
+// so they push as full-screen overlays rather than replacing the tab.
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/',
   debugLogDiagnostics: kDebugMode,
   routes: [
+    // ── Splash (no transition) ─────────────────────
     GoRoute(
       path: '/',
       parentNavigatorKey: _rootNavigatorKey,
@@ -70,12 +81,15 @@ final appRouter = GoRouter(
         transitionDuration: Duration.zero,
       ),
     ),
+
+    // ── Main Shell with Bottom Nav (3 tabs) ─────────
     StatefulShellRoute.indexedStack(
       parentNavigatorKey: _rootNavigatorKey,
       builder: (context, state, navigationShell) {
         return ScaffoldWithNavBar(navigationShell: navigationShell);
       },
       branches: [
+        // Tab 1: Home / Dashboard
         StatefulShellBranch(
           navigatorKey: _homeNavigatorKey,
           routes: [
@@ -107,6 +121,7 @@ final appRouter = GoRouter(
             ),
           ],
         ),
+        // Tab 2: Study Tools (timer, flashcards, stats, settings)
         StatefulShellBranch(
           navigatorKey: _studyNavigatorKey,
           routes: [
@@ -189,6 +204,7 @@ final appRouter = GoRouter(
             ),
           ],
         ),
+        // Tab 3: Grades / CGPA Charts
         StatefulShellBranch(
           navigatorKey: _gradesNavigatorKey,
           routes: [
@@ -222,6 +238,8 @@ final appRouter = GoRouter(
         ),
       ],
     ),
+
+    // ── Full-screen routes (outside shell) ──────────
     GoRoute(
       path: '/exams',
       parentNavigatorKey: _rootNavigatorKey,
@@ -351,6 +369,8 @@ final appRouter = GoRouter(
   ],
 );
 
+// Hub screen shown in the Study tab of the bottom nav.
+// Displays a hero card for "Start Focus Session" and a list of tool entries.
 class _StudyHubScreen extends StatelessWidget {
   const _StudyHubScreen();
 
@@ -456,6 +476,7 @@ class _StudyHubScreen extends StatelessWidget {
   }
 }
 
+// Reusable card widget for each study tool entry in the study hub.
 class _StudyToolCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -526,6 +547,8 @@ class _StudyToolCard extends StatelessWidget {
   }
 }
 
+// Main scaffold wrapper with a 3-tab bottom navigation bar.
+// Used by StatefulShellRoute to preserve each tab's navigation stack.
 class ScaffoldWithNavBar extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 

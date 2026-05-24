@@ -5,6 +5,9 @@ import 'package:calc_bro/data/models/study_session.dart';
 import 'package:calc_bro/presentation/providers/timer_provider.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Study statistics with a date-range toggle (Week / Month / All Time),
+// a daily bar chart, summary cards (total, avg/day, best day, streak),
+// and a per-course breakdown.
 class StudyStatsScreen extends StatefulWidget {
   const StudyStatsScreen({super.key});
 

@@ -5,6 +5,9 @@ import 'package:calc_bro/presentation/providers/schedule_provider.dart';
 import 'package:calc_bro/presentation/screens/schedule/schedule_entry_dialog.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Scrollable weekly timetable grid inspired by Google Calendar.
+// Time axis on the left, 7 day columns, coloured entry blocks,
+// a red "now" indicator, and conflict detection on save.
 class WeeklyScheduleScreen extends StatelessWidget {
   const WeeklyScheduleScreen({super.key});
 

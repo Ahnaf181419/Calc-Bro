@@ -14,6 +14,9 @@ import 'package:calc_bro/presentation/widgets/dashboard/schedule_card.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 import 'package:calc_bro/core/utils/grading_utils.dart';
 
+// Main home tab. Shows CGPA summary, next exam, study timer,
+// flashcard review, today's schedule, tasks, and semester list.
+// Serves as the hub linking all features.
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
@@ -121,6 +124,7 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
+  // Shows the closest upcoming exam with days-remaining color coding.
   Widget _buildNextExamCard(BuildContext context, ExamProvider examProvider) {
     final nextExam = examProvider.nextExam;
     if (nextExam == null) return const SizedBox.shrink();
@@ -215,6 +219,7 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
+  // Row of four stat chips (semesters, exams, credits, tasks).
   Widget _buildQuickStatsRow(
     BuildContext context,
     CgpaProvider cgpaProvider,
@@ -316,6 +321,7 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
+  // Inline dialog to create a new semester by name.
   void _showAddSemesterDialog(BuildContext context) {
     final controller = TextEditingController();
     showDialog(
@@ -353,6 +359,8 @@ class DashboardScreen extends StatelessWidget {
   }
 }
 
+// Slide-out navigation — right now it mirrors the bottom-tab
+// destinations plus Settings. Kept as a side drawer for tablets.
 class _AppDrawer extends StatelessWidget {
   const _AppDrawer();
 

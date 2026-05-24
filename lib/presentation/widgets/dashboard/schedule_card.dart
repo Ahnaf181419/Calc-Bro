@@ -5,6 +5,8 @@ import 'package:calc_bro/presentation/providers/schedule_provider.dart';
 import 'package:calc_bro/presentation/widgets/schedule/schedule_entry_tile.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Dashboard card showing today's schedule entries (up to 4).
+// Links to the full weekly schedule.
 class ScheduleCard extends StatelessWidget {
   const ScheduleCard({super.key});
 

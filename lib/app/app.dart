@@ -21,6 +21,8 @@ import 'package:calc_bro/presentation/providers/schedule_provider.dart';
 import 'package:calc_bro/presentation/router/app_router.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Root widget: wires up all repositories and services into Provider state,
+// then renders MaterialApp.router with go_router and dark theme.
 class App extends StatelessWidget {
   final CgpaRepository repository;
   final ExamRepository examRepository;
@@ -49,12 +51,16 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        // Profile provider: manages university profile and onboarding state.
         ChangeNotifierProvider(
           create: (context) => ProfileProvider(
             storageService: storageService,
             isOnboardingComplete: storageService.isOnboardingCompleted,
           ),
         ),
+
+        // CgpaProvider depends on ProfileProvider's grading scale.
+        // ChangeNotifierProxyProvider automatically updates the scale when the profile changes.
         ChangeNotifierProxyProvider<ProfileProvider, CgpaProvider>(
           create: (context) => CgpaProvider(
             repository: repository,
@@ -70,32 +76,44 @@ class App extends StatelessWidget {
             return provider;
           },
         ),
+
+        // Exam provider with notification service integration.
         ChangeNotifierProvider(
           create: (context) => ExamProvider(
             repository: examRepository,
             notificationService: notificationService,
           ),
         ),
+
+        // Study timer / Pomodoro provider.
         ChangeNotifierProvider(
           create: (context) => TimerProvider(
             repository: studyRepository,
           ),
         ),
+
+        // Notes provider.
         ChangeNotifierProvider(
           create: (context) => NoteProvider(
             repository: noteRepository,
           ),
         ),
+
+        // Flashcards provider (decks + spaced repetition).
         ChangeNotifierProvider(
           create: (context) => FlashcardProvider(
             repository: flashcardRepository,
           ),
         ),
+
+        // Weekly schedule provider.
         ChangeNotifierProvider(
           create: (context) => ScheduleProvider(
             repository: scheduleRepository,
           ),
         ),
+
+        // Task manager provider.
         ChangeNotifierProvider(
           create: (context) => TaskProvider(
             repository: taskRepository,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Single syllabus topic row with a studied check-circle, title,
+// star priority toggle, and swipe-to-delete with confirmation.
 class SyllabusTopicTile extends StatelessWidget {
   final String topicId;
   final String title;

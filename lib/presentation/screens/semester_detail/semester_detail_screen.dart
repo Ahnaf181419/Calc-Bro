@@ -8,6 +8,9 @@ import 'package:calc_bro/presentation/widgets/course_tile.dart';
 import 'package:calc_bro/presentation/widgets/dialogs/course_dialog.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Drill-down view of a single semester: header card with GPA,
+// credits, quality points, pass rate, plus the list of courses
+// with inline CRUD via CourseDialog.
 class SemesterDetailScreen extends StatelessWidget {
   final String semesterId;
 
@@ -308,6 +311,7 @@ class SemesterDetailScreen extends StatelessWidget {
     );
   }
 
+  // Percentage of courses with grade points ≥ passing threshold.
   String _getPassRate(Semester semester, Map<String, double> gradingScale) {
     if (semester.courses.isEmpty) return '-';
     final passed = semester.courses
@@ -395,6 +399,7 @@ class SemesterDetailScreen extends StatelessWidget {
     );
   }
 
+  // Removes course with an undo snackbar.
   void _deleteCourse(BuildContext context, Course course) {
     final provider = context.read<CgpaProvider>();
     provider.removeCourse(semesterId, course.id);

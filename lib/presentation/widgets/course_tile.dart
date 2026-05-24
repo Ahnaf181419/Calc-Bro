@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/course.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Course list tile with grade-coloured left box, title, code,
+// credits, effective points, clearance badge, and a three-dot
+// menu (edit / toggle clearance / delete).
 class CourseTile extends StatelessWidget {
   final Course course;
   final Map<String, double> gradingScale;

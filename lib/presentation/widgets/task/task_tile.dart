@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/task.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Single task row: priority-left-border, type icon, course code,
+// title, due date/time, subtask progress, and swipe gestures
+// (left = mark complete, right = delete).
 class TaskTile extends StatelessWidget {
   final TaskItem task;
   final VoidCallback? onTap;

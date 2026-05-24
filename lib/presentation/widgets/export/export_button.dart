@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Button that generates a PDF via the provided async callback,
+// then opens the native share sheet with share_plus. Shows a
+// loading spinner during generation.
 class ExportButton extends StatefulWidget {
   final Future<String> Function() onGenerate;
   final String label;

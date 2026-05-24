@@ -7,6 +7,8 @@ import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/presentation/widgets/exam/empty_exam_state.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Week-at-a-glance: each day column shows its exams. Navigate
+// forward/backward by week with chevron buttons.
 class ExamWeekTab extends StatefulWidget {
   final VoidCallback? onAddExam;
 

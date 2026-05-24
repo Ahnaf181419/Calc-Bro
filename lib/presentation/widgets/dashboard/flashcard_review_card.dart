@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:calc_bro/presentation/providers/flashcard_provider.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Dashboard card showing due card counts per deck and a
+// "Start Review" / "View Decks" CTA.
 class FlashcardReviewCard extends StatelessWidget {
   const FlashcardReviewCard({super.key});
 

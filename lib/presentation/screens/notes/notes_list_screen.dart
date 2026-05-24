@@ -5,6 +5,8 @@ import 'package:calc_bro/presentation/providers/note_provider.dart';
 import 'package:calc_bro/presentation/widgets/notes/note_tile.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Notes list with search bar, course-code filter chips, and
+// pinned/unpinned sections. Swipe to delete.
 class NotesListScreen extends StatefulWidget {
   const NotesListScreen({super.key});
 

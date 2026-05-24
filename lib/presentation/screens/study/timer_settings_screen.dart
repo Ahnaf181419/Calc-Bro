@@ -4,6 +4,8 @@ import 'package:calc_bro/data/models/pomodoro_settings.dart';
 import 'package:calc_bro/presentation/providers/timer_provider.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Slider-based settings for focus duration, short/long break
+// durations, and sessions-before-long-break count.
 class TimerSettingsScreen extends StatefulWidget {
   const TimerSettingsScreen({super.key});
 

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Visual indicator between timeline exams showing the gap duration
+// ("< 1 day gap — Back-to-back!", "3 days gap — Comfortable", etc.).
 class ExamGapIndicator extends StatelessWidget {
   final int gapDays;
 

@@ -5,6 +5,9 @@ import 'package:calc_bro/presentation/providers/task_provider.dart';
 import 'package:calc_bro/presentation/screens/tasks/task_dialog.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Full task detail: info card (status, priority, dates, overdue),
+// description, subtask list with progress bar, tags, and a
+// popup menu for edit/mark-complete/reopen/delete actions.
 class TaskDetailScreen extends StatelessWidget {
   final String taskId;
 

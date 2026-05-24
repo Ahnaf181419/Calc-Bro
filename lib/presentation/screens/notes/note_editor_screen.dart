@@ -4,6 +4,8 @@ import 'package:calc_bro/data/models/subject_note.dart';
 import 'package:calc_bro/presentation/providers/note_provider.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Note editor with title, content, course code, and tags fields.
+// Auto-saves on pop if content exists. Tracks unsaved changes.
 class NoteEditorScreen extends StatefulWidget {
   final String? noteId;
 

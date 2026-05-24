@@ -9,6 +9,9 @@ import 'package:calc_bro/presentation/widgets/study/timer_display.dart';
 import 'package:calc_bro/presentation/widgets/study/session_controls.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Pomodoro-style focus timer. Shows the circular countdown,
+// session progress dots, today's stats (minutes/sessions/streak),
+// and a course-code selector to tag sessions.
 class TimerScreen extends StatelessWidget {
   const TimerScreen({super.key});
 

@@ -2,6 +2,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Circular countdown timer with a CustomPaint progress ring and
+// an animated label showing the current session type (FOCUS / SHORT
+// BREAK / LONG BREAK).
 class TimerDisplay extends StatelessWidget {
   final int remainingSeconds;
   final int totalSeconds;

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Syllabus study progress bar with percentage label and topic
+// count (e.g., "3 of 10 topics"). Colour shifts green ≥80 %.
 class StudyProgressBar extends StatelessWidget {
   final double progress;
   final int studiedTopics;

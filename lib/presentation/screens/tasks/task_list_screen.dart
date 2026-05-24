@@ -7,6 +7,8 @@ import 'package:calc_bro/presentation/widgets/task/task_tile.dart';
 import 'package:calc_bro/presentation/screens/tasks/task_dialog.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Filterable, sortable task list with status chips (All / Pending /
+// In Progress / Completed) and an optional sort-toggle (Due Date / Priority).
 class TaskListScreen extends StatefulWidget {
   const TaskListScreen({super.key});
 

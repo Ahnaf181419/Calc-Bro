@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+// ┌─ AppColor Palette & Theme ─────────────────────────────────
+// Dark-first design system with glassmorphism tokens and
+// semester-grade color stops for GPA visualisation.
 class AppColors {
   static const Color background = Color(0xFF000000);
   static const Color surface = Color(0xFF1C1C1E);
@@ -33,6 +36,7 @@ class AppColors {
   static const Color gradeD = Color(0xFFFF9F0A);
   static const Color gradeF = Color(0xFFFF453A);
 
+  // Maps GPA points to a semantic color (green → red).
   static Color gradeColor(double points) {
     if (points >= 3.75) return gradeAPlus;
     if (points >= 3.50) return gradeA;
@@ -46,6 +50,9 @@ class AppColors {
   }
 }
 
+// Material 3 dark theme built entirely from AppColors tokens.
+// Every widget is styled inline rather than relying on defaults,
+// so theme changes here cascade across the app.
 class AppTheme {
   static ThemeData get darkTheme {
     return ThemeData(

@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:calc_bro/data/models/task.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Dashboard card showing overdue count and upcoming tasks (top 5)
+// with priority-coloured bars, type icons, and due-date labels.
 class TasksCard extends StatelessWidget {
   final List<TaskItem> upcomingTasks;
   final int pendingCount;

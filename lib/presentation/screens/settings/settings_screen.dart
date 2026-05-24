@@ -5,6 +5,8 @@ import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
 import 'package:calc_bro/data/models/university_profile.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// University name, grading scale, and destructive data-clearing
+// actions. Inline dialogs keep the list simple.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -110,6 +112,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+  // Opens an AlertDialog to rename the university.
   void _editUniversityName(
       BuildContext context, ProfileProvider provider) {
     final controller = TextEditingController(text: provider.profile.name);
@@ -148,6 +151,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+  // Radio-list dialog that switches the grading preset.
   void _showGradingScalePicker(
       BuildContext context, ProfileProvider provider) {
     String selected = provider.profile.gradingPresetId;
@@ -205,6 +209,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+  // Destructive — calls CgpaProvider.clearCgpaData().
   void _confirmClearCgpa(BuildContext context) {
     showDialog(
       context: context,
@@ -238,6 +243,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+  // Destructive — calls CgpaProvider.clearAllData() and resets the app.
   void _confirmClearAll(BuildContext context) {
     showDialog(
       context: context,

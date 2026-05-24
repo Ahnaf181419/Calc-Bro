@@ -6,6 +6,7 @@ import 'package:calc_bro/presentation/widgets/exam/exam_card.dart';
 import 'package:calc_bro/presentation/widgets/exam/empty_exam_state.dart';
 import 'package:calc_bro/presentation/widgets/exam/exam_gap_indicator.dart';
 
+// Chronological list of upcoming exams with gap indicators between them.
 class ExamTimelineTab extends StatelessWidget {
   final VoidCallback? onAddExam;
 

@@ -3,6 +3,8 @@ import 'package:calc_bro/data/models/syllabus_content.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 import 'package:calc_bro/presentation/widgets/exam/syllabus_topic_tile.dart';
 
+// Syllabus section that lists all topics with studied/priority
+// toggles, drag-to-delete, and a text-field row to add new topics.
 class SyllabusEditor extends StatefulWidget {
   final SyllabusContent syllabus;
   final VoidCallback? onRefresh;

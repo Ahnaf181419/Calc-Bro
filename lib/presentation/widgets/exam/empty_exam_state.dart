@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Centred empty-state placeholder with icon, message, and optional
+// "Add Exam" button.
 class EmptyExamState extends StatelessWidget {
   final VoidCallback? onAdd;
 

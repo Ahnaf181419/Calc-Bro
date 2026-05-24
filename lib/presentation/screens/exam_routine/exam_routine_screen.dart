@@ -10,6 +10,9 @@ import 'package:calc_bro/presentation/screens/exam_routine/tabs/exam_timeline_ta
 import 'package:calc_bro/presentation/screens/exam_routine/tabs/exam_week_tab.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Three-tab exam dashboard: Calendar (calendar grid), Timeline
+// (chronological list with gap indicators), and Week (day-by-day
+// breakdown). Next-exam preview card header.
 class ExamRoutineScreen extends StatefulWidget {
   const ExamRoutineScreen({super.key});
 
@@ -183,6 +186,7 @@ class _ExamRoutineScreenState extends State<ExamRoutineScreen>
     );
   }
 
+  // Preview card showing the nearest exam with countdown + progress bar.
   Widget _buildNextExamCard(ExamProvider provider) {
     final nextExam = provider.nextExam!;
     final examType = provider.getExamTypeById(nextExam.examTypeId);
@@ -262,6 +266,7 @@ class _ExamRoutineScreenState extends State<ExamRoutineScreen>
     );
   }
 
+  // Opens ExamDialog to create a new exam.
   void _showAddExamDialog(BuildContext context, ExamProvider provider) {
     showDialog(
       context: context,
@@ -274,6 +279,7 @@ class _ExamRoutineScreenState extends State<ExamRoutineScreen>
     );
   }
 
+  // Inline formatter (avoids importing DateFormatters just for one use).
   String _formatDate(DateTime dt) {
     const months = [
       '', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',

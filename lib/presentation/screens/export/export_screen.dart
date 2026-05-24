@@ -7,6 +7,8 @@ import 'package:calc_bro/presentation/providers/profile_provider.dart';
 import 'package:calc_bro/presentation/widgets/export/export_button.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Export & Reports hub. Each card generates a PDF via ExportService
+// and opens the share sheet. Reports are built from live provider data.
 class ExportScreen extends StatelessWidget {
   const ExportScreen({super.key});
 

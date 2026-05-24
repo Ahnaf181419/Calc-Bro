@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// 3D Y-axis flip card. Tapping triggers a 300 ms rotation animation
+// between the front (question) and back (answer) face.
 class FlashcardFlipCard extends StatefulWidget {
   final String frontText;
   final String backText;

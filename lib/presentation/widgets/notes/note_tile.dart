@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/subject_note.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Tappable note list tile with title, content preview, course code
+// badge, tag pills, updated-at timestamp, and swipe-to-delete.
 class NoteTile extends StatelessWidget {
   final SubjectNote note;
   final VoidCallback? onTap;

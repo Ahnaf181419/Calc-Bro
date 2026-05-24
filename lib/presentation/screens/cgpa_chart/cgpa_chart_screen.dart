@@ -5,6 +5,9 @@ import 'package:calc_bro/presentation/providers/cgpa_provider.dart';
 import 'package:calc_bro/data/models/semester.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Line chart showing GPA trend across semesters (fl_chart).
+// Includes a deans-list threshold line at 3.50 and a scrollable
+// per-semester summary below the graph.
 class CgpaChartScreen extends StatelessWidget {
   const CgpaChartScreen({super.key});
 
@@ -395,6 +398,7 @@ class CgpaChartScreen extends StatelessWidget {
     );
   }
 
+  // Converts semesters into FlSpot data points for the chart.
   List<FlSpot> _buildGpaData(List<Semester> semesters, Map<String, double> gradingScale) {
     return semesters.asMap().entries.map((entry) {
       return FlSpot(entry.key.toDouble(), entry.value.gpa(gradingScale));

@@ -4,6 +4,8 @@ import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/presentation/providers/exam_provider.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// CRUD for exam categories (Midterm, Final, Quiz, Viva, etc.).
+// Default types cannot be deleted; custom types show a delete icon.
 class ExamTypeManagerScreen extends StatefulWidget {
   const ExamTypeManagerScreen({super.key});
 

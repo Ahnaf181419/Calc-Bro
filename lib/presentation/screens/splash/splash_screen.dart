@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:calc_bro/presentation/providers/profile_provider.dart';
 
+// Animated entry point. Plays a fade+scale intro, then routes
+// to onboarding (first launch) or /home (returning user).
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -21,6 +23,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
+    // Fade in from 0 → 1 over the first 60% of the animation, scale with a slight overshoot.
     _controller = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
@@ -42,6 +45,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
+    // After the animation finishes, decide where to go.
     Future.delayed(const Duration(milliseconds: 2200), () {
       if (mounted) {
         final profileProvider = context.read<ProfileProvider>();

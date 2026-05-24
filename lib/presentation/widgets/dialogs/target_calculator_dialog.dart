@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// CGPA target planner: enter a target CGPA and next-semester
+// credits, and it calculates the required semester GPA. Warns
+// when the target is beyond 4.00.
 class TargetCalculatorDialog extends StatefulWidget {
   final double currentCgpa;
   final double totalCredits;

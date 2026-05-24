@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/flashcard_deck.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Grid card for a flashcard deck: coloured top bar, name, course
+// code, card count, due badge, and learning progress bar.
 class DeckCard extends StatelessWidget {
   final FlashcardDeck deck;
   final int cardCount;

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/schedule_entry.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Reusable schedule entry row with colour-coded icon, time range,
+// venue, and optional course-code badge. Supports compact mode.
 class ScheduleEntryTile extends StatelessWidget {
   final ScheduleEntry entry;
   final VoidCallback? onTap;

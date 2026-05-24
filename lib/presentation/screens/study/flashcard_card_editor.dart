@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Bottom-sheet form to create or edit a single flashcard (front/back).
 class FlashcardCardEditor extends StatefulWidget {
   final String deckId;
   final String? initialFront;

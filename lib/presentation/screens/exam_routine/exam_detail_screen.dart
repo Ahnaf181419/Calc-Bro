@@ -11,6 +11,8 @@ import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Full exam detail with info card, countdown, study progress bar,
+// syllabus topic editor, and a popup menu for edit/complete/delete.
 class ExamDetailScreen extends StatelessWidget {
   final String examId;
 

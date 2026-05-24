@@ -14,10 +14,15 @@ import 'package:calc_bro/data/services/notification_service.dart';
 import 'package:calc_bro/app/app.dart';
 import 'package:calc_bro/presentation/router/app_router.dart';
 
+// App entry point.
+// Initializes services (storage, notifications), wires up repositories,
+// configures edge-to-edge display, and launches the App widget.
+// Errors during initialization show a fallback _ErrorApp screen.
 void main() {
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
 
+    // Global error handler: present in debug, log in release.
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
       if (kReleaseMode) {
@@ -26,9 +31,11 @@ void main() {
     };
 
     try {
+      // ── Services ─────────────────────────────────
       final storageService = StorageService();
       await storageService.init();
 
+      // ── Repositories ─────────────────────────────
       final cgpaRepository = CgpaRepository(storageService: storageService);
       final examRepository = ExamRepository(storageService: storageService);
       final studyRepository = StudyRepository(storageService: storageService);
@@ -37,13 +44,16 @@ void main() {
       final taskRepository = TaskRepository(storageService: storageService);
       final scheduleRepository = ScheduleRepository(storageService: storageService);
 
+      // ── Notifications ────────────────────────────
       final notificationService = NotificationService();
       await notificationService.init();
 
+      // Route to exam detail on notification tap.
       NotificationService.onNotificationTap = (examId) {
         appRouter.push('/exams/$examId');
       };
 
+      // ── UI Configuration ─────────────────────────
       SystemChrome.setSystemUIOverlayStyle(
         const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -54,6 +64,7 @@ void main() {
 
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
+      // ── Launch ───────────────────────────────────
       runApp(App(
         repository: cgpaRepository,
         examRepository: examRepository,
@@ -74,6 +85,7 @@ void main() {
   });
 }
 
+// Fallback UI shown when initialization fails catastrophically.
 class _ErrorApp extends StatelessWidget {
   const _ErrorApp();
 

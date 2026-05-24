@@ -6,6 +6,8 @@ import 'package:calc_bro/presentation/widgets/exam/exam_card.dart';
 import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Month-view calendar with exam dots. Tapping a date shows that
+// day's exams below the grid.
 class ExamCalendarTab extends StatefulWidget {
   final VoidCallback? onAddExam;
 

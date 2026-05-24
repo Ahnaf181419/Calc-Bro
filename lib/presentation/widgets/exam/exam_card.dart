@@ -5,6 +5,9 @@ import 'package:calc_bro/theme/app_theme.dart';
 import 'package:calc_bro/presentation/widgets/exam/exam_type_chip.dart';
 import 'package:calc_bro/presentation/widgets/exam/study_progress_bar.dart';
 
+// Exam list card with type chip, title, course code, date, time,
+// venue, countdown badge (colour-coded urgency), and study
+// progress bar.
 class ExamCard extends StatelessWidget {
   final Exam exam;
   final ExamType? examType;

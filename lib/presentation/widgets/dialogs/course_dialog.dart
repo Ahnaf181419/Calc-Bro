@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/course.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Create/edit dialog for a course: title, code, credit hours,
+// grade label (from the active grading scale), and a clearance
+// mode toggle that caps the max grade at B (3.00).
 class CourseDialog extends StatefulWidget {
   final Course? course;
   final Function(Course) onSave;

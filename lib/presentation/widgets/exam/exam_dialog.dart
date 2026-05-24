@@ -3,6 +3,8 @@ import 'package:calc_bro/data/models/exam.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Create/edit dialog for an exam: title, course code, exam type,
+// date picker, time picker, duration dropdown, and venue.
 class ExamDialog extends StatefulWidget {
   final Exam? exam;
   final List<ExamType> examTypes;

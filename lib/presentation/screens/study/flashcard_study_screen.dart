@@ -6,6 +6,9 @@ import 'package:calc_bro/data/models/flashcard.dart';
 import 'package:calc_bro/presentation/widgets/flashcard/flashcard_flip_card.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Study/review session with flip-card animation, progress indicator,
+// and difficulty rating buttons (Hard / Good / Easy) that feed back
+// into the spaced-repetition algorithm.
 class FlashcardStudyScreen extends StatefulWidget {
   final String deckId;
 

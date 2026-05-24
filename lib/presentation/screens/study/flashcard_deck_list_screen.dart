@@ -6,6 +6,8 @@ import 'package:calc_bro/data/models/flashcard_deck.dart';
 import 'package:calc_bro/presentation/widgets/flashcard/deck_card.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Grid of flashcard decks showing name, card count, due count,
+// and a progress bar. Tapping opens the deck detail screen.
 class FlashcardDeckListScreen extends StatelessWidget {
   const FlashcardDeckListScreen({super.key});
 

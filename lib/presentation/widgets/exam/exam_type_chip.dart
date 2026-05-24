@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/exam_type.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Small coloured chip showing the exam-type icon + name (or "Unknown").
 class ExamTypeChip extends StatelessWidget {
   final ExamType? type;
 

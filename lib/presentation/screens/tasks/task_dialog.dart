@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:calc_bro/data/models/task.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Create/edit dialog for tasks. Includes title, description, course
+// code, type/priority dropdowns, due date/time pickers, tags, and
+// a dynamic subtask list with a bottom-sheet adder.
 class TaskDialog extends StatefulWidget {
   final TaskItem? task;
   final Function(TaskItem) onSave;

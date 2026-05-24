@@ -7,6 +7,9 @@ import 'package:calc_bro/data/models/flashcard.dart';
 import 'package:calc_bro/presentation/screens/study/flashcard_card_editor.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 
+// Deck detail: stats header (total/learned/due/accuracy), a "Start
+// Review" button when cards are due, and a scrollable list of cards
+// with inline edit/delete. FAB adds new cards.
 class FlashcardDeckDetailScreen extends StatelessWidget {
   final String deckId;
 

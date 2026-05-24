@@ -4,6 +4,8 @@ import 'package:calc_bro/data/models/university_profile.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 import 'package:calc_bro/presentation/providers/profile_provider.dart';
 
+// Two-page onboarding: welcome + setup (university name, grading
+// scale preset, sample-data toggle). Runs once per install.
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onComplete;
 
@@ -27,6 +29,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
+  // Advance to the second (setup) page unless already there.
   void _nextPage() {
     if (_currentPage < 1) {
       _pageController.nextPage(
@@ -36,6 +39,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
+  // Persist profile and flag onboarding as complete.
   void _complete() {
     final preset = GradingPresets.getById(_selectedPresetId);
     final profile = preset.toProfile(_universityController.text.trim());
