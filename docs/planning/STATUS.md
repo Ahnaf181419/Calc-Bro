@@ -1,5 +1,5 @@
 # StudyBro 2.0 planning status
-Updated 2026-12-29 (session 2, end of round 2). **PLANNING / DRAFT. G0 baseline measured; G1 desk round 2 RESEARCH COMPLETE but NOT AUDIT-ACCEPTED (independent auditor terminated on an environment usage limit). No gates passed. No product architecture/design finalized. No issue creation approved until final gate.**
+Updated 2026-12-29 (session 2, end of round 2). **PLANNING / DRAFT. G0 baseline measured; G1 desk round 2 RESEARCH COMPLETE, INDEPENDENTLY AUDITED (10 findings, corrections applied) and ACCEPTED BY RE-AUDIT — but G1 remains CONDITIONAL (zero student participants, no hands-on validation, no human reviewer). No gates passed. No product architecture/design finalized. No issue creation approved until final gate.**
 
 ## Owner-confirmed constraints
 - Free app, daily usefulness, student trust, ease and calmness; growth first.

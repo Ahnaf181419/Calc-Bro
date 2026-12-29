@@ -165,6 +165,8 @@ Chrome-Stats additional texts (undated):
 
 ## 3. Theme coding table (theme × app; counts are observations, multi-coded)
 
+> **SUPERSEDED IN PART — see §8 audit correction.** Independent audit AUD2-02 recounted the register and corrected several cells below (Schedo attendance, MSL/Structured schedule-management, MSL abandonment, paywall app count, sample denominator). The original values are retained here for history; §8 holds the corrected values.
+
 **Denominators are n new observations sampled (after dedup), not app user bases. Visible-review samples are anecdotal — these counts say nothing about frequency in the general user population.**
 
 | Theme | ClassCue (n=11) | VarsityKotha (n=1) | PreConnect (n=7) | Schedo (n=10) | My Study Life (n=11 codable) | School Planner (n=10) | Atten (n=0) | Structured (n=7) | Forest (n=11) | Total |
@@ -201,6 +203,8 @@ Supporting third-party aggregates (Chrome-Stats summaries, 2026-12-28/29, not re
 The stability of the Play-visible sets across rounds (PreConnect, School Planner, Structured identical) is itself evidence that Play web's logged-out "helpfulness-weighted" view is slow-moving — useful for dedup, poor for recency, which is exactly the ADJ-A05 limitation this round could only partially mitigate (dates captured where shown; Chrome-Stats texts remain undated).
 
 ## 5. Synthesis — recurring problems and desired outcomes relevant to StudyBro
+
+> **SUPERSEDED IN PART — see §8 audit correction.** §5.1 (paywall app count), §5.5 (Schedo attendance ratio) and §5.7 (AI inference) were corrected by the independent audit; corrected wording is in §8.
 
 Frequencies below are anecdote counts in a 69-observation visible-review sample, not population evidence. Each implication is a hypothesis for the planning gate, not a decision.
 
