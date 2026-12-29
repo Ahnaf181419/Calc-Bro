@@ -29,3 +29,20 @@ Zero recruited student participants (owner-deferred); no hands-on competitor ins
 
 ## Closure summary after re-audit
 CLOSED 6 (AUD2-03, 04, 05, 07, 08, 09) · PARTIALLY CLOSED 3 (AUD2-01, 02, 06) · NOT CLOSED 1 (AUD2-10, deliberate open desk queue) · NEW findings 3, all fixed. **No gate promoted; G1 remains CONDITIONAL.**
+
+## Scoped audit of lead-collected evidence (2026-12-29)
+
+Auditor: same independent session. Verdict: **usable as provisional desk evidence — minor corrections required**. 23 checks: 16 REPRODUCED, 7 PARTIAL, 0 NOT REPRODUCED (local PDFs matched the cited Drive IDs by MD5; IUMS stamps and terms matched; ARCH Drive file confirmed to be a 2013 prospectus; Wayback, TF-49, TF-50, TF-51 reproduced with notes).
+
+| ID | Severity | Finding | Disposition | Status |
+|---|---|---|---|---|
+| C-2 | Medium | AU2-33 described EEE PG as "likely a notice, not a full grid" — it is a one-room (4A03) Fall 2025 class-schedule grid | Row rewritten with the observed grid structure | Fixed |
+| C-4 | Medium | Synthesis said ARCH's page "serves a 2013 prospectus … no usable current routine at all", omitting the page's second link (Feb 2025 image-only PDF, content unverified) | Both links recorded in AU2-32 and synthesis §7; the image PDF's content stays UNKNOWN | Fixed |
+| C-7 | Medium | Bangla-risk narrowing overgeneralised from published department PDFs to "the realistic import corpus" / "text extraction, not OCR" | Scoped to published department PDFs; "narrows but does not close R-015" restored; photos/screenshots and Bangla notices marked untested | Fixed |
+| C-1 | Low | Text figures labelled "characters" were `wc -c` bytes | Count note added (byte/char difference <0.2%); labels corrected | Fixed |
+| C-3 | Low | MPE-linked PDF is headed **Civil Engineering** Spring 2022 — a wrong-department document on a department routine page | Recorded in AU2-31 and promoted into the import requirement (validate programme heading, not just term) | Fixed |
+| C-5 | Low | TF-50 truncated clause continuation (metrics to Google, user-notice responsibility) already covered by TF-04 | Cross-reference added | Fixed |
+| C-6 | Low | TF-49 omitted the 4 GB / 30 GB / 34 GB cumulative tiers and the legacy 100 MB APK cap | Added | Fixed |
+| C-8 | Low | Stale "re-audit pending" wording in synthesis/STATUS; no inline pointer at direct-market RE2-D01 | G1 rows and synthesis updated; inline pointer added to the RE2-D01 row | Fixed |
+
+Unchanged: TF-52 (Apple/provider key docs) remains honestly UNVERIFIED; the visual Bangla content of the bus PDF and the image-only PDFs was not OCR-read.
