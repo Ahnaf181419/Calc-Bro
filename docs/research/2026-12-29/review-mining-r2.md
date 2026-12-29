@@ -231,3 +231,18 @@ Frequencies below are anecdote counts in a 69-observation visible-review sample,
 5. **Price-sensitivity evidence beyond anecdotes** (RR2-07): free-core willingness-to-switch tests rather than any willingness-to-pay claim.
 6. **Non-English review coverage:** Bangla/Persian review sampling via localized storefronts or device-authorized access; current method cannot see them.
 7. **Weekly repeat capture** of the same URLs/metrics to turn snapshot variances (§6) into dated series before any growth statement.
+
+## 8. Audit correction (2026-12-29, applied by lead after independent audit AUD2-02)
+
+The independent audit (docs/audits/G1/2026-12-29/g1-round2-audit.md) recounted the RR2 register and found counting errors in the §3 theme table and §5 derived sentences. No fabricated reviews were found; the register rows themselves stand. **The values below supersede the corresponding cells and sentences in §3 and §5.1/§5.5/§5.7; original text is retained above for history.**
+
+| Item | Stated in §3/§5 | Corrected from the register |
+|---|---|---|
+| Schedo attendance theme | 9 | **7** tagged rows (RR2-20, 21, 22, 23, 24, 27, 28). §5.5 "9/10 Schedo observations positive about attendance/bunk tracking" should read: 9/10 positive overall, of which **7/10 are explicitly about attendance**, drawn from visible, mostly undated Chrome-Stats reviews |
+| Schedule-management theme | MSL 2, Structured 1 | **MSL 1** (RR2-32), **Structured 2** (RR2-55, RR2-56); the row total of 8 was coincidentally correct |
+| Abandonment theme | MSL 1 (total 4) | **MSL 0**; corrected total **3** |
+| Paywall scope | "7 paywall complaints across 5 apps" | **7 observations across 4 apps** (ClassCue, My Study Life, Structured, Forest). The 7/69 count is correct |
+| Sample denominator | n=69 | **69 sampled / 68 coded** (RR2-39 is explicitly not coded) |
+| AI inference (§5.7) | "users react to gating of import, not to AI itself" | Restated: **no explicit AI mention appears in this sample** (a convenience sample in which only 2–3 apps market AI). This is an observation about the sample, not evidence about user attitudes to AI |
+
+Downstream consumers: `phase2-synthesis.md` §2.7 was corrected to match. Per AUD2-09, Agent A's RE2-DR01–03 duplicate this file's RR2-01–03, so combined round-2 unique review observations are **99**, not 102.

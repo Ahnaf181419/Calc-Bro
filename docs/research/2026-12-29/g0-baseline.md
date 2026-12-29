@@ -19,7 +19,8 @@ Read-only verification of the v1 codebase on the planning branch (head 6eac49a, 
 - Result: **155 passed, 1 failed** (run completed in ~16s).
 - Failing test: `test/widget/full_flow_test.dart` — "Full flow: add semester then tap to navigate to detail" (test expectation at line 96). Exception appeared during navigation to semester detail.
 - Attribution unknown at this time: could be a real v1 regression, a Flutter 3.50.3 behavior change (same release train that deprecated material.dart), or test-environment timing. Not diagnosed further — diagnosing/fixing product code is outside the research phase. Recorded as an open G0 finding; any implementation phase must begin by reproducing it on a pinned toolchain.
-- All other suites green: 155 passing includes unit + widget tests across CGPA, exams, schedule, storage, campus planner (from exploratory branch? no — planning branch code equals main; those tests are main's).
+- All other suites green. Corrected after audit (AUD2-06): the 155 passing tests come from the actual `test/` inventory — unit tests (`cgpa_provider`, `cgpa_repository`, `exam_provider`, `exam_repository`, `grading_utils`), widget tests (`cgpa_card`, `course_tile`, `exam_card`, `exam_countdown`, `full_flow`, `semester_card`, `syllabus_topic_tile`, `widget_test`) and one integration test (`exam_flow`), plus a mock helper. **There are no schedule, storage or campus-planner test files in this branch's `test/` tree.**
+- **Raw output was not retained** in this file (only the summary counts and the failing test name); reproducing the counts requires re-running on the same toolchain. Any implementation-phase baseline must retain raw output or an exit-code/hash log.
 
 ## G0 gate impact
 - Previous gap "builds and tests not verified" is now partially closed with observed evidence: analyze and test DO run; test baseline is **not green** (1 failure), analyze is green of errors/warnings.
