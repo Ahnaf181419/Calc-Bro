@@ -46,3 +46,21 @@ Auditor: same independent session. Verdict: **usable as provisional desk evidenc
 | C-8 | Low | Stale "re-audit pending" wording in synthesis/STATUS; no inline pointer at direct-market RE2-D01 | G1 rows and synthesis updated; inline pointer added to the RE2-D01 row | Fixed |
 
 Unchanged: TF-52 (Apple/provider key docs) remains honestly UNVERIFIED; the visual Bangla content of the bus PDF and the image-only PDFs was not OCR-read.
+
+## Extension-artifacts audit (2026-12-29)
+
+Auditor: same independent session. Verdicts: all four artifacts **USABLE AFTER CORRECTIONS**; citation checks 17 reproduced / 9 partial / 1 not reproduced; 0 Critical, 0 High, 5 Medium, 4 Low (EXT-01…EXT-09). All dispositions below are lead-applied and recorded; no second re-audit round was run for these wording-level corrections (they are citation/status fixes, not evidence changes) — flagged as residual risk.
+
+| ID | Severity | Finding | Disposition | Status |
+|---|---|---|---|---|
+| EXT-01 | Medium | OD-07 called the drafted protocol "owner-approved" with 8–12 participants | Reworded: proposed-not-approved (D-008); participant target flagged for owner confirmation (6–10 vs 8–12 vs 6–8 usability), sources read in follow-up | Fixed |
+| EXT-02 | Medium | W1 had not read bangladesh-students.md / review-mining-r2.md / audit files | Lead follow-up pass executed: OD-04 gains the RR2-01/06/07 review evidence; OD-05 gains a checked-against note; OD-07 rewritten from the actual protocol texts | Fixed |
+| EXT-03 | Low | Quote attribution, "~3 months on the store", "collecting" vs "may collect", advocacy-heavy option-3 phrasing (OD-02/03/04) | All corrected to sourced/neutral wording | Fixed |
+| EXT-04 | Medium | ADR-005 option D stated "core scope is fully offline" as fact | Reworded to capability-documented / device-QA-untested per TF-46 | Fixed |
+| EXT-05 | Low | Citation precision in W4 (g0-preflight line numbers, START_HERE §N, TF-27/29 attribution, sqflite maturity, "highest-value surface") | All corrected: code-line attribution, unnumbered references replaced, TF citations restored, unsourced claims labelled analyst hypothesis/observation | Fixed |
+| EXT-06 | Medium | W2 A-7/§4.4 pre-empted pending OD-02/03/05 decisions | Rewritten as explicitly conditional on the owner decisions | Fixed |
+| EXT-07 | Low | W2 cited nonexistent phase2-synthesis §8/§6.4/§6.1/§6.3; page span 24–35 excluded CE's 23 | Citations repointed (student-validation-protocol.md; §6 items); span corrected to 23–35 with continuation-page note | Fixed |
+| EXT-08 | Medium | W3 §6/§10 stale "no brief exists"; task duplication vs W2 T4/T5; participant-count conflicts; mascot/bus task placement | §6/§10 rewritten with inline pointers; W2 T1–T5 named as governing task wording; 6–8 (usability) vs 6–10 (interview) vs 8–12 (draft) disambiguated with owner-sign-off flag; mascot moved to the G2 mascot track, bus stays interview-optional | Fixed |
+| EXT-09 | Low | Stale "awaits re-audit" wording in synthesis header and STATUS first-action | Both updated to reflect the completed audit chain | Fixed |
+
+Residual risk: these corrections were applied by the lead and not re-audited (wording-level fixes; the auditor's sample verified the underlying facts). G1 remains CONDITIONAL; no gate promoted.

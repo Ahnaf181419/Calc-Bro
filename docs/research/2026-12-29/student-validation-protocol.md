@@ -214,7 +214,7 @@ Pseudonym | task | date | tools/steps in order | time (s) | errors (count + type
 
 ## 6. Later prototype usability protocol (GATED — not runnable now)
 
-**Runs only after G2 produces prototype(s).** G2 is NOT STARTED (phase2-synthesis.md §5); no `docs/planning/G2_RESEARCH_BRIEF.md` exists as of 2026-12-29. When G2 creates that brief, this section must be reconciled with it — task scripts live there; this section binds measures and consent, referencing rather than duplicating.
+**Runs only after G2 produces prototype(s).** G2 is NOT STARTED (phase2-synthesis.md §5), but `docs/planning/G2_RESEARCH_BRIEF.md` now **exists** (see the reconciliation note at the end of this file). **Task-script wording is governed by the G2 brief's T1–T5**; this section binds measures, consent and participant policy, referencing rather than duplicating. Where earlier drafts of this section listed mascot-variant gates or bus tasks, those live elsewhere: mascot preference testing belongs to the G2 brief's separate mascot track (never inside usability task timing), and bus/transport remains an optional interview-guide topic. The 6–8 figure below is the **later-round usability** target; the interview+observation round target is 6–10 (§2.1), with the 8–12 draft discrepancy flagged for owner sign-off.
 
 Participants: 6–8 consenting adults per initial round (bangladesh-students.md usability section), recruited through the same owner-approved channels and consent process as §2–§3, with fresh consent per round (returning participants allowed but recorded).
 
@@ -336,7 +336,7 @@ Facilitation and tooling:
 - [ ] Anonymised recruitment log template ready (channel + referrer, no identifiers)
 
 Explicitly NOT runnable on day 1:
-- [ ] §6 prototype usability — blocked: G2 prototypes do not exist (G2 NOT STARTED, phase2-synthesis.md §5); no G2_RESEARCH_BRIEF.md exists as of 2026-12-29; reconcile §6 with it when it appears
+- [ ] §6 prototype usability — blocked: G2 prototypes do not exist (G2 NOT STARTED, phase2-synthesis.md §5); `G2_RESEARCH_BRIEF.md` exists — §6 is reconciled with its T1–T5 (see reconciliation note); usability rounds start only after G2 concepts and owner authorisation
 - [ ] §5 Task 3 — blocked until the synthetic document is built; §5 Task 2 samples — blocked until per-document consent wording is owner-approved
 
 Standing rules on every page of execution material: **zero participants exist until a consent record is signed; nothing is a result until an SV row exists with a signed consent behind it; no outreach without the owner's written authorisation.**
