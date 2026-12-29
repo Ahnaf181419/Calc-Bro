@@ -11,6 +11,7 @@ import 'package:calc_bro/presentation/widgets/study/study_card.dart';
 import 'package:calc_bro/presentation/widgets/dashboard/tasks_card.dart';
 import 'package:calc_bro/presentation/widgets/dashboard/flashcard_review_card.dart';
 import 'package:calc_bro/presentation/widgets/dashboard/schedule_card.dart';
+import 'package:calc_bro/presentation/widgets/dashboard/campus_plan_card.dart';
 import 'package:calc_bro/theme/app_theme.dart';
 import 'package:calc_bro/core/utils/grading_utils.dart';
 
@@ -55,6 +56,7 @@ class DashboardScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.only(bottom: 100),
               children: [
+                const CampusPlanCard(),
                 if (cgpaProvider.semesters.isNotEmpty) ...[
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
