@@ -40,3 +40,15 @@ This round can at most move G1 from CONDITIONAL to a higher desk-evidence confid
 
 ## Session continuation
 If this session ends before completion, the next lead should: check `git log studybro-v2-planning` and docs/planning/STATUS.md for the last verified checkpoint; verify which round-2 files exist under docs/research/2026-12-29/; re-read AUDIT_AND_ISSUES.md; finish any missing agent outputs or re-brief fresh agents for them; then run the independent audit, synthesis, ledger updates and commits. Do not re-run completed workstreams.
+
+## Extension (2026-12-29, owner-directed): prepare-everything swarm
+After the desk loop reached its ceiling, the owner directed the swarm to "complete all" remaining preparable work. Four additional workstreams, same rules (non-overlapping write paths, anti-fabrication, proposals only — no owner decisions taken):
+
+| Agent | Workstream | Output file |
+|---|---|---|
+| W1 | Owner decision package (10 consolidated decisions with evidence/options/unblocks) | docs/planning/OWNER_DECISION_PACKAGE.md |
+| W2 | G2 design research brief (3 IA directions + no-mascot control + synthetic corpus spec + task scripts) | docs/planning/G2_RESEARCH_BRIEF.md |
+| W3 | Student validation protocol (consent, recruitment, interview/usability/diary, ethics — zero recruitment now) | docs/research/2026-12-29/student-validation-protocol.md |
+| W4 | G3 ADR candidate research pack (10 candidate ADRs with options/evidence, no choices made) | docs/planning/G3_ADR_CANDIDATES.md |
+
+These artifacts are then independently audited (same auditor session), corrected, and committed. They prepare G2/G3/primary-validation to start the moment the owner authorises; they do not start them.
