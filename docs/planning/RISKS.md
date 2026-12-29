@@ -13,3 +13,7 @@ These are hypotheses or preliminary observations; score impact/likelihood after 
 | R-009 | No real student feedback | Recruit with consent or remain provisional; no fake validation | Open |
 | R-010 | Unsafe third-party skills/dependencies | Inspect, pin, license, scope, verify before executing | Open |
 | R-011 | Unapproved branch merge or issue duplication | Separate planning branch, gate and owner sign-off, dedupe GitHub backlog | Open |
+
+| R-012 | Contradictory AUST attendance, assessment and honor criteria | Verify current program/term and authority; no official eligibility/skip advice or default preset; see AUST cross-check | High/open |
+| R-013 | ClassCue and VarsityKotha overlap AUST scope; differentiation not demonstrated | Compare actual daily workflows, accuracy, privacy, accessibility, migration and user preference, not feature count | High/open |
+| R-014 | Unrepresentative review selection and incompatible growth sources | Dated comparable snapshots, region and package IDs, independent sampling, mark missing or excluded data | Open |
