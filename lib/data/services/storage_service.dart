@@ -12,6 +12,7 @@ import 'package:calc_bro/data/models/study_session.dart';
 import 'package:calc_bro/data/models/pomodoro_settings.dart';
 import 'package:calc_bro/data/models/task.dart';
 import 'package:calc_bro/data/models/schedule_entry.dart';
+import 'package:calc_bro/data/models/campus_plan_preferences.dart';
 
 // Persistence layer using SharedPreferences.
 // Each entity type is serialized to JSON and stored under its own key.
@@ -31,6 +32,7 @@ class StorageService {
   static const String flashcardDecksKey = 'studybro_flashcard_decks';
   static const String flashcardsKey = 'studybro_flashcards';
   static const String scheduleKey = 'studybro_schedule';
+  static const String campusPlanKey = 'studybro_campus_plan_preferences';
   static const String _schemaVersionKey = 'cgpa_tracker_schema_version';
 
   // Private aliases used internally.
@@ -414,6 +416,33 @@ class StorageService {
     }
   }
 
+  Future<CampusPlanPreferences> loadCampusPlanPreferences() async {
+    _ensureInitialized();
+    try {
+      final raw = _prefs!.getString(campusPlanKey);
+      if (raw == null) return const CampusPlanPreferences();
+      return CampusPlanPreferences.fromJson(
+        json.decode(raw) as Map<String, dynamic>,
+      );
+    } catch (e) {
+      debugPrint('StorageService: Failed to load campus plan preferences - $e');
+      return const CampusPlanPreferences();
+    }
+  }
+
+  Future<bool> saveCampusPlanPreferences(CampusPlanPreferences preferences) async {
+    _ensureInitialized();
+    try {
+      return await _prefs!.setString(
+        campusPlanKey,
+        json.encode(preferences.toJson()),
+      );
+    } catch (e) {
+      debugPrint('StorageService: Failed to save campus plan preferences - $e');
+      return false;
+    }
+  }
+
   // ┌─ Utilities ──────────────────────────────────────────
 
   // Removes all app data from SharedPreferences.
@@ -426,6 +455,7 @@ class StorageService {
     await _prefs!.remove(studySessionsKey);
     await _prefs!.remove(pomodoroSettingsKey);
     await _prefs!.remove(scheduleKey);
+    await _prefs!.remove(campusPlanKey);
     return true;
   }
 

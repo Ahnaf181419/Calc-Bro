@@ -1,4 +1,5 @@
 import 'package:calc_bro/data/models/schedule_entry.dart';
+import 'package:calc_bro/data/models/campus_plan_preferences.dart';
 import 'package:calc_bro/data/services/storage_service.dart';
 
 // Repository for the weekly class/lab/study schedule.
@@ -11,6 +12,12 @@ class ScheduleRepository {
       : _storageService = storageService;
 
   List<ScheduleEntry> get entries => List.unmodifiable(_entries);
+
+  Future<CampusPlanPreferences> loadCampusPlanPreferences() =>
+      _storageService.loadCampusPlanPreferences();
+
+  Future<bool> saveCampusPlanPreferences(CampusPlanPreferences preferences) =>
+      _storageService.saveCampusPlanPreferences(preferences);
 
   Future<void> loadData() async {
     _entries = await _storageService.loadScheduleEntries();

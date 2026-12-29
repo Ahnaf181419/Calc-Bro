@@ -1,11 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:calc_bro/data/models/schedule_entry.dart';
+import 'package:calc_bro/data/models/campus_plan_preferences.dart';
 import 'package:calc_bro/data/repositories/schedule_repository.dart';
 
 // ChangeNotifier provider for the weekly schedule.
 // Exposes today's entries, the next upcoming entry, and conflict checking.
 class ScheduleProvider extends ChangeNotifier {
   final ScheduleRepository _repository;
+
+  CampusPlanPreferences _campusPlanPreferences = const CampusPlanPreferences();
+  CampusPlanPreferences get campusPlanPreferences => _campusPlanPreferences;
 
   bool _isLoading = true;
   String? _error;
@@ -36,11 +40,23 @@ class ScheduleProvider extends ChangeNotifier {
 
     try {
       await _repository.loadData();
+      _campusPlanPreferences = await _repository.loadCampusPlanPreferences();
     } catch (e) {
       _error = 'Failed to load schedule data.';
     } finally {
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+  Future<bool> updateCampusPlanPreferences(CampusPlanPreferences preferences) async {
+    try {
+      if (!await _repository.saveCampusPlanPreferences(preferences)) return false;
+      _campusPlanPreferences = preferences;
+      notifyListeners();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
