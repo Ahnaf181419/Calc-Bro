@@ -93,9 +93,16 @@ void main() {
     await tester.pumpAndSettle();
 
     final semesterFinder = find.text('Sem 1');
-    expect(semesterFinder, findsOneWidget);
-    await tester.ensureVisible(semesterFinder);
+    // The Semesters section renders at the bottom of a lazily built
+    // ListView, and the CgpaCard appears only once a semester exists —
+    // so the card is not instantiated until we scroll it into view.
+    await tester.scrollUntilVisible(
+      semesterFinder,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
+    expect(semesterFinder, findsOneWidget);
     await tester.tap(semesterFinder, warnIfMissed: false);
     await tester.pumpAndSettle();
 

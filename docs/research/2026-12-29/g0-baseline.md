@@ -25,3 +25,9 @@ Read-only verification of the v1 codebase on the planning branch (head 6eac49a, 
 ## G0 gate impact
 - Previous gap "builds and tests not verified" is now partially closed with observed evidence: analyze and test DO run; test baseline is **not green** (1 failure), analyze is green of errors/warnings.
 - Still open: platform builds (apk/appbundle), real-device run, migration/fixture tests, UI walkthrough of the actual app, original design sketch, published-package/release records. No changes made to app source, dependencies or schema.
+
+## Update (2026-12-29): failing test fixed at owner direction
+
+The owner directed a fix (not exclusion) for the single failing test. Root cause (proven with a diagnostic run on a scratch copy, repo untouched): the app worked — provider, repository and storage all contained the new semester — but the "Semesters" section renders at the bottom of a lazily built `ListView`, and the `CgpaCard` appears only once a semester exists, pushing the `SemesterCard` below the viewport/cache extent so it was never instantiated. `find.text('Sem 1')` searches only built widgets → 0 found. The test asserted before scrolling; its later `ensureVisible` could not work on an unbuilt lazy child.
+
+Fix: `test/widget/full_flow_test.dart` now uses `tester.scrollUntilVisible(...)` before the assertion (comment records why). Observed result: `flutter test` → **156 pass / 0 fail** (was 155/1). App code, dependencies and schema unchanged; this is a test-only change made during PLANNING at the owner's explicit instruction, recorded here for the audit trail.
