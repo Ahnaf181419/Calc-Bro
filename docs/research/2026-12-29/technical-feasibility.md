@@ -167,3 +167,14 @@ Confidence scale: High = stated verbatim on the fetched official page; Medium = 
 - dontkillmyapp.com (community, non-official) only as a device-test planning input, clearly labeled non-official.
 
 — Research Agent F, 2026-12-29. Read-only; no repo files modified except this file.
+
+## Lead desk pass — outstanding official-doc gaps (2026-12-29, part of AUD2-10)
+
+| ID | Topic | Source (fetched 2026-12-29) | Finding | Status |
+|---|---|---|---|---|
+| TF-49 | Google Play app size limits | [Play Console Help — app size limits](https://support.google.com/googleplay/android-developer/answer/9859372) | Limits are based on **compressed download size**: base module **500 MB**, individual feature modules **500 MB**, individual asset packs **1.5 GB**, with a cumulative total for all modules (text truncated at extraction). Google recommends staying "well below" the limits. | Documented. Implication: bundling or delivering an on-device OCR model is not constrained by Play size limits; the real constraint is low-end-device storage/RAM, not the store ceiling. |
+| TF-50 | ML Kit data-processing terms | [ML Kit Terms of Service](https://developers.google.com/ml-kit/terms) (page states "Last updated 2025-05-14 UTC") | "ML Kit APIs run on-device… processing of the input data (e.g. images, video, text) **fully happens on-device, and ML Kit does not send that data and the resultant outputs to Google servers**." The same page notes the APIs "may contact Google servers from time to time" (extraction truncated at that clause) and prohibits reverse-engineering the models. | Documented. Confirms Agent F's on-device claim from the terms themselves; the periodic-contact clause should be read in full before any privacy disclosure is written. |
+| TF-51 | sqflite package status | [pub.dev/packages/sqflite](https://pub.dev/packages/sqflite) | Version **2.4.8** listed on pub.dev at retrieval. | Documented (version only; no maintenance judgement made). |
+| TF-52 | Apple local-notification scheduling / Critical Alerts; Gemini API-key restriction guidance | developer.apple.com documentation JSON endpoints (404 on both attempted slugs); [Gemini API keys page](https://ai.google.dev/gemini-api/docs/api-key) fetched but no key-restriction guidance located in the extracted text | **UNVERIFIED** — Apple's documentation requires a JS-capable fetch and the guessed JSON slugs 404'd; the Gemini page fetched but the restriction guidance was not found in extracted text. | Open. Needs a browser-capable fetch or a different canonical page (e.g. Google Cloud API-key restrictions) before any iOS alarm or BYOK key-hardening claim is written. |
+
+Audit status: lead-collected, not independently re-verified.
