@@ -49,3 +49,7 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 - Owner instruction "ALL APPROVED" recorded for the decision package: D-009…D-012 marked Owner approved; new decisions D-014 (student recruitment AUTHORIZED, superseding D-008; owner-side execution per protocol), D-015 (v1 Flutter foundation confirmed; material_ui cost to G3), D-016 (AUST written policy confirmation to be requested by owner), D-017 (3.50 relabel approved, queued for implementation).
 - OD-09 (pinned-SDK test reproduction) is moot: the failing test was fixed in a4bbee9 (suite 156/0). OD-10 artifacts remain pending from the owner.
 - **OD-05 (MVP direction A/B/C) cannot be "all approved" — mutually exclusive options; answer requested.** It is the last open decision gating G2. Gate impact: G1 still CONDITIONAL; no implementation started.
+
+## 2026-12-31 — MVP direction resolved; G2 launched
+- Owner delegated the OD-05 choice ("go with the best suitable for user option"); lead selected **Alternative B** on evidence (DECISIONS.md D-018): A's next-class core + text-PDF IUMS import (review-before-save, manual first-class), sharing as a staged pilot, OCR deferred, v1 modules behind progressive disclosure. Falsifiers preserved; final scope subject to the authorized validation study.
+- G2 entry criteria met; design exploration launched per G2_RESEARCH_BRIEF.md (three IA concept specs + mascot exploration with no-character control, docs/design/2026-12-31/). No design acceptance, no code, no gates promoted.

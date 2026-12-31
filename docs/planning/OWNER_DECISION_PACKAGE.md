@@ -30,7 +30,7 @@ A non-answer leaves the item in its current state (listed per block under "not d
 
 ## Approval record (2026-12-31)
 
-Owner instruction: **"ALL APPROVED."** Recorded as follows: OD-01…OD-04 **approved** (policies locked — see DECISIONS.md D-009…D-012); OD-06 **approved** (AUST confirmation request authorized; owner sends it); OD-07 **approved** (recruitment AUTHORIZED — D-014; owner-side execution per student-validation-protocol.md day-1 checklist); OD-08 **approved** (v1 foundation confirmed — D-015); OD-09 **moot** (the failing test was fixed in a4bbee9; suite 156/0); OD-10 acknowledged (artifacts still to be supplied by the owner). **OD-05 (MVP direction) is not answerable by "all approved" — A/B/C are mutually exclusive; the owner's single choice is requested and is the last open decision gating G2.**
+Owner instruction: **"ALL APPROVED."** Recorded as follows: OD-01…OD-04 **approved** (policies locked — see DECISIONS.md D-009…D-012); OD-06 **approved** (AUST confirmation request authorized; owner sends it); OD-07 **approved** (recruitment AUTHORIZED — D-014; owner-side execution per student-validation-protocol.md day-1 checklist); OD-08 **approved** (v1 foundation confirmed — D-015); OD-09 **moot** (the failing test was fixed in a4bbee9; suite 156/0); OD-10 acknowledged (artifacts still to be supplied by the owner). **OD-05 (MVP direction): RESOLVED 2026-12-31 — owner delegated the choice ("go with the best suitable for user option"); Alternative B selected on evidence (DECISIONS.md D-018). All ten decisions are now answered; G2 entry criteria are met.**
 
 ## OD-01 — AUST attendance preset (maps to proposed D-009)
 
