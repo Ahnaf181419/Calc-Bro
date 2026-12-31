@@ -1,10 +1,10 @@
 # StudyBro 2.0 planning status
-Updated 2026-12-29 (session 2, end of round 2). **PLANNING / DRAFT. G0 baseline measured; G1 desk round 2 RESEARCH COMPLETE, INDEPENDENTLY AUDITED (10 findings, corrections applied) and ACCEPTED BY RE-AUDIT — but G1 remains CONDITIONAL (zero student participants, no hands-on validation, no human reviewer). No gates passed. No product architecture/design finalized. No issue creation approved until final gate.**
+Updated 2026-12-31. **PLANNING / DRAFT. G0 baseline measured (suite green 156/0 after owner-directed test fix); G1 desk round 2 complete, audited and corrected — G1 remains CONDITIONAL (zero student participants, no hands-on validation, no human reviewer). Owner approved the decision package on 2026-12-31 (D-009…D-012, D-014…D-017): recruitment AUTHORIZED, v1 foundation confirmed, policies locked. OD-05 (MVP direction A/B/C) answer pending — the one decision that gates G2. No product implementation started; issue creation still gated on the approved plan.**
 
 ## Owner-confirmed constraints
 - Free app, daily usefulness, student trust, ease and calmness; growth first.
 - Android-first, iOS compatibility planned.
-- AUST students initially, then Bangladeshi universities and global expansion; owner requested desk research now, no recruitment currently.
+- AUST students initially, then Bangladeshi universities and global expansion; desk research completed. Recruitment AUTHORIZED 2026-12-31 (D-014) — execution is owner-side outreach per student-validation-protocol.md; zero participants until run.
 - Local extraction as far as feasible; no paid backend initially; optional user-provided API key.
 - Plan and research first, swarm/audit until excellent acceptance then owner sign-off and issue creation.
  
@@ -22,6 +22,7 @@ Updated 2026-12-29 (session 2, end of round 2). **PLANNING / DRAFT. G0 baseline 
 The prior draft PR #1 (studybro-v2) contains exploratory campus planner code and tests, not an approved implementation baseline. Main remains unchanged. Inspect and evaluate, do not merge automatically. v1 APP_GUIDE recovered and committed to planning branch (6eac49a); original image sketch still missing from repo — owner may supply. Round-2 research artifacts land under docs/research/2026-12-29/ (suffix -r2 / phase2 names); audits under docs/audits/G1/2026-12-29/. Findings live under docs/research and audits under docs/audits; planning files link evidence.
 
 ## Immediate next work
-**Re-audits complete** (round-2 audit, diff-scoped re-audit, lead-evidence audit, extension-artifacts audit — all corrections applied). Next: the four extension artifacts (owner decision package, G2 research brief, student validation protocol, G3 ADR candidates) are audited and corrected — see the resolution ledger. Remaining desk queue: Apple/provider doc routes (blocked), Notice site (down), owner-supplied redacted samples, pinned-SDK test reproduction (needs owner OK). The session is otherwise at its desk ceiling: **owner decisions (OWNER_DECISION_PACKAGE.md OD-01…OD-10) and primary student validation are what unblock further progress.**
-Open HIGH items: AUST attendance/assessment policy conflict (needs Controller/Registrar or Academic Council records); Bangla OCR capability gap; zero student validation (owner-declined recruitment). Owner decisions listed in phase2-synthesis.md §6.
-Environment notes: websearch unavailable this session (HTTP 402; webfetch works); subagent usage limits can kill an agent mid-run — brief auditors to write incrementally; `minimax/MiniMax-M4-Highspeed` is rejected by the runtime (use `minimax/DeepSeek-Flash`). No app source change, PR/issue creation or design acceptance.
+1. **OD-05 answer (owner):** choose MVP direction A / B / C — the single remaining gate for G2. Everything else in the decision package is approved and recorded (D-009…D-012, D-014…D-017; OD-09 is moot — the failing test was fixed in a4bbee9).
+2. **Owner-side execution unlocked by the approvals:** run the student-validation day-1 checklist (channels, consent, Bangla translation — see student-validation-protocol.md §10); send the AUST policy confirmation request (D-016); supply redacted AUST routine/exam samples and the original sketch (OD-10) when available.
+3. **Lead-side after OD-05:** launch G2 from G2_RESEARCH_BRIEF.md (entry criteria otherwise met), continue G3 ADR decisions from G3_ADR_CANDIDATES.md, and record validation results as SV-## evidence as they arrive.
+G1 stays CONDITIONAL until primary validation runs and is audited. No code, dependency, PR, issue or main changes beyond owner-directed items.

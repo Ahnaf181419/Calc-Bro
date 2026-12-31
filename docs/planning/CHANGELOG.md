@@ -44,3 +44,8 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 ## 2026-12-29 — session 2: owner-directed test fix (test code only)
 - Fixed the one failing baseline test (`full_flow_test.dart` "add semester then tap to navigate to detail"): it asserted `find.text('Sem 1')` before scrolling, but the Semesters section renders at the bottom of a lazily built ListView and only becomes instantiated once scrolled into view (the app worked; the test was stale). Replaced the early assert with `scrollUntilVisible`.
 - Observed: full suite now 156 pass / 0 fail. No app source, dependency or schema changes; G0 baseline record and STATUS updated accordingly. No gates promoted.
+
+## 2026-12-31 — owner approves the decision package
+- Owner instruction "ALL APPROVED" recorded for the decision package: D-009…D-012 marked Owner approved; new decisions D-014 (student recruitment AUTHORIZED, superseding D-008; owner-side execution per protocol), D-015 (v1 Flutter foundation confirmed; material_ui cost to G3), D-016 (AUST written policy confirmation to be requested by owner), D-017 (3.50 relabel approved, queued for implementation).
+- OD-09 (pinned-SDK test reproduction) is moot: the failing test was fixed in a4bbee9 (suite 156/0). OD-10 artifacts remain pending from the owner.
+- **OD-05 (MVP direction A/B/C) cannot be "all approved" — mutually exclusive options; answer requested.** It is the last open decision gating G2. Gate impact: G1 still CONDITIONAL; no implementation started.
