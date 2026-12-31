@@ -53,3 +53,9 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 ## 2026-12-31 — MVP direction resolved; G2 launched
 - Owner delegated the OD-05 choice ("go with the best suitable for user option"); lead selected **Alternative B** on evidence (DECISIONS.md D-018): A's next-class core + text-PDF IUMS import (review-before-save, manual first-class), sharing as a staged pilot, OCR deferred, v1 modules behind progressive disclosure. Falsifiers preserved; final scope subject to the authorized validation study.
 - G2 entry criteria met; design exploration launched per G2_RESEARCH_BRIEF.md (three IA concept specs + mascot exploration with no-character control, docs/design/2026-12-31/). No design acceptance, no code, no gates promoted.
+
+## 2027-01-01 — G2 design exploration delivered, audited and corrected
+- Four artifacts committed (ce58dc9): three IA concept specifications (D1 next-event home, D2 timeline spine, D3 context-first companion) plus mascot exploration with the mandatory no-character control — all within locked D-009…D-018.
+- Independent audit ([g2-concepts-audit.md](../audits/G2/2027-01-01/g2-concepts-audit.md)): all four USABLE AFTER CORRECTIONS; 9 findings (0 Critical / 0 High / 2 Medium / 7 Low); all corrected and recorded in the resolution ledger.
+- Lead consolidation written: [g2-synthesis.md](../design/2026-12-31/g2-synthesis.md) — the three bets, the shared locked core, five divergences to test (stale-document policy, manual term validity, where the day lives, tasks on the daily surface, context assumptions), the matched-fidelity T1–T5 plan, and mascot kill criteria.
+- Gate impact: G2 IN PROGRESS (concepts specified; acceptance still requires the authorized student study D-014 and owner sign-off). No design accepted, no code, no issues, no gates promoted.

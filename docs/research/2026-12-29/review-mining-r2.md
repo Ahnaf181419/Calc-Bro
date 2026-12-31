@@ -250,3 +250,5 @@ The independent audit (docs/audits/G1/2026-12-29/g1-round2-audit.md) recounted t
 | AI inference (§5.7) | "users react to gating of import, not to AI itself" | Restated: **no explicit AI mention appears in this sample** (a convenience sample in which only 2–3 apps market AI). This is an observation about the sample, not evidence about user attitudes to AI |
 
 Downstream consumers: `phase2-synthesis.md` §2.7 was corrected to match. Per AUD2-09, Agent A's RE2-DR01–03 duplicate this file's RR2-01–03, so combined round-2 unique review observations are **99**, not 102.
+
+**Erratum 2027-01-01 (G2A-03):** §5.3 cites "ClassCue and MSL users *ask* for backup/sync (RR2-02/32)". RR2-32 is a MyStudyLife widget/single-day-cancellation request, not a portability request; only RR2-02 asks for backup/sync (with RR2-06 as the data-loss anecdote). Original text retained above for history.

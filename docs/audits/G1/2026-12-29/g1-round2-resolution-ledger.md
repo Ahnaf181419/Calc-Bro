@@ -64,3 +64,21 @@ Auditor: same independent session. Verdicts: all four artifacts **USABLE AFTER C
 | EXT-09 | Low | Stale "awaits re-audit" wording in synthesis header and STATUS first-action | Both updated to reflect the completed audit chain | Fixed |
 
 Residual risk: these corrections were applied by the lead and not re-audited (wording-level fixes; the auditor's sample verified the underlying facts). G1 remains CONDITIONAL; no gate promoted.
+
+## G2 concepts audit (2027-01-01)
+
+Auditor: same independent session. Verdicts: all four artifacts **USABLE AFTER CORRECTIONS** as provisional concept specifications (not design acceptance). 9 findings: 0 Critical / 0 High / 2 Medium / 7 Low (G2A-01…G2A-09). Citation checks: 22 sampled — 16 reproduced / 2 partial / 4 not reproduced. All corrections applied by the lead; not re-audited (wording/citation precision only, underlying facts verified by the auditor's sample) — residual risk recorded.
+
+| ID | Severity | Finding | Disposition | Status |
+|---|---|---|---|---|
+| G2A-01 | Medium | All three concepts attributed a "six-state model incl. Late" to D-018/D-009, which do not enumerate states; OP-03 has five; "Late" is a concept proposal | Reworded in D1/D2/D3: D-018 locks "state model with self-entered target"; six states (incl. Late) marked concept-proposed, pending validation | Fixed |
+| G2A-02 | Medium | D3 and DECISIONS D-018 cited RR2-12 (a VarsityKotha generic positive review) for the manual-entry switching barrier | Corrected to AR-03/RR-12 in D3 and D-018 (decision substance unchanged) | Fixed |
+| G2A-03 | Low | RR2-32 inherited as a portability request (it is widget/single-day-cancellation) | Corrected in D2; dated erratum appended to review-mining-r2.md §8 | Fixed |
+| G2A-04 | Low | "TF-12 §12.3" (OpenAI terms) where technical-feasibility §12 item 3 was meant | Corrected in D2 and D3 | Fixed |
+| G2A-05 | Low | RR2-07 called ClassCue's "advertised premium" — it is an undated review anecdote | Reworded to review-anecdote precision | Fixed |
+| G2A-06 | Low | Stale-document override diverges across concepts (D1 blocks / D2 marker / D3 acknowledged choice) and was unlabelled | Labelled as design hypotheses in D2/D3; divergence recorded in the G2 synthesis comparison matrix | Fixed |
+| G2A-07 | Low | D3's manual path saved a class without term-validity handling | Term-validity handling added (user-declared term or explicit "no term set"), covering E10/T4/T5 | Fixed |
+| G2A-08 | Low | Mascot: Habitica "XP/death" vs the cited AM-05 row (XP/negative points); AR-01 inference unlabelled; trademark screening gap | Reworded to evidence-backed mechanics; AR-01 labelled as inference; deferral risk stated (nothing externally exposed yet; screening must precede first exposure) | Fixed |
+| G2A-09 | Low | "one page per section" stated exactly despite continuation pages; sample qualifier missing on attendance praise | Corrected to "section-keyed pages (a section may span continuation pages)"; sample qualifier added | Fixed |
+
+Gate impact: none — G2 remains open pending the authorized study (D-014) and owner sign-off; no design accepted, no code, no issues.
