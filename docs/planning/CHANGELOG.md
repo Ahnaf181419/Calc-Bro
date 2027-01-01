@@ -80,3 +80,9 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 - Verified the two English-side questions the reviewer raised: the English says "can be struck out" and "written up", so those were Bangla drift — **no English change needed**.
 - Gap status unchanged: AI review does not satisfy the independent fluent human Bangla reader requirement; corrections are themselves unreviewed; §10 checkbox stays unticked. No participant, no outreach.
 
+## 2027-01-01 — Scanned-exam fixtures built; Task 3 can now probe OCR value
+- Added `docs/research/corpus/make_synthetic_exam_scan.py` (Pillow + numpy): renders an exam-routine table as a degraded scan (skew, sensor noise, uneven brightness, blur) and emits two variants — `exam-scan-noisy-textlayer.pdf` (models AU2-25: scanner text layer exists, date digits unreliable) and `exam-scan-image-only.pdf` (models AU2-22 / fixture E7: 0 extractable characters). Verified: 1 page A4 each, render correctly, noisy layer extracts with corrupted dates, image-only yields no text.
+- Caught and fixed a rule violation during the build: the first draft used the real room number from AU2-16; it is now synthetic (`X-501`).
+- Limits recorded: the OCR corruption is hand-authored (fixed confusion map, seeded), not sampled from real scans, so parser accuracy against it measures invented noise; 5 of 7 date rows corrupt and 2 clean, which is the real hazard. Photos, screenshots and Bangla notices remain out of scope (A-7); edge fixtures E1–E12 remain unbuilt.
+- Protocol §5 Task 3 and §10 updated. No participant, no outreach, no gate change.
+

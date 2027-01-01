@@ -208,7 +208,7 @@ Record: the system it lives in (IUMS, Drive link, gallery, messaging group, noti
 
 Material: a study-made synthetic scanned-style routine/exam document, built in advance, with **no real names or PII**.
 
-> **Update 2027-01-01 (lead):** the baseline routine fixture now exists — generator and provenance at [../corpus/README.md](../corpus/README.md). It has a **clean text layer**, so it measures grid comprehension only; the noisy scanned-exam variant that would actually probe OCR value is still unbuilt (corpus README, "What is NOT built"). Do not read a Task 3 result as evidence about OCR.
+> **Update 2027-01-01 (lead):** both halves now exist — a clean-text routine grid and a scanned-style exam document with a hand-authored noisy OCR text layer, plus an image-only variant. Generators, provenance and limits at [../corpus/README.md](../corpus/README.md). Task 3 can now probe the OCR-value question, but the noise is **invented, not sampled from real scans**, so a result measures friction with a plausible scan, not with AUST's actual scanner output. Real-document validation stays open (OD-10).
 Instruction: "Find your section's room [or: exam seat] in this document, on your phone."
 Record: time; zoom/pinch behaviour; whether they invoke any OCR or translation app; errors; give-up. Purpose: measures whether OCR-grade import addresses a real friction (feeds OP-02's import half — desk status: import accuracy entirely untested).
 
@@ -328,7 +328,7 @@ Consent materials:
 Scripts and materials:
 - [ ] Interview guide (§4) printed; facilitator rehearsed in non-leading, last-occasion technique
 - [ ] Observation record form (§5) and stopwatch ready
-- [ ] Synthetic scanned-style document built for §5 Task 3 — no real names/PII. **Baseline routine built 2027-01-01** ([../corpus/README.md](../corpus/README.md), reproducible generator, text layer verified); the noisy scanned-exam variant remains unbuilt
+- [ ] Synthetic scanned-style document built for §5 Task 3 — no real names/PII. **Built 2027-01-01:** clean-text routine grid, scanned exam with noisy OCR text layer, and image-only variant ([../corpus/README.md](../corpus/README.md), reproducible generators, verified). Noise is hand-authored, not sampled from real scans
 - [ ] Capability cards prepared in randomised order (only if §4.I approved)
 - [ ] Diary card template prepared (only if §7 approved)
 

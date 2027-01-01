@@ -1,17 +1,28 @@
-# Synthetic routine corpus — baseline fixture
+# Synthetic schedule corpus — fixtures
 
-**Status: baseline document only.** Built 2027-01-01 for §5 Task 3 of [student-validation-protocol.md](../2026-12-29/student-validation-protocol.md) and for later import-review testing. Everything in it is invented: `CSX` course codes, `RM-`/`LAB-` rooms, greek-letter teacher names. No real AUST document was copied and no real person is named.
+**Status: baseline routine + scanned-exam fixtures.** Built 2027-01-01 for §5 Task 3 of [student-validation-protocol.md](../2026-12-29/student-validation-protocol.md) and for later import-review testing. Everything in them is invented: `CSX` course codes, `RM-`/`X-` rooms, greek-letter teachers. No real AUST document was copied and no real person is named.
 
 ## Generate and verify
 
 ```
-python3 docs/research/corpus/make_synthetic_routine.py out     # writes out/routine-synthetic-spring2026.pdf
-pdftotext -layout out/routine-synthetic-spring2026.pdf -       # text layer must extract
+python3 docs/research/corpus/make_synthetic_routine.py out      # routine grid (no deps)
+python3 docs/research/corpus/make_synthetic_exam_scan.py out    # scanned exam (needs Pillow + numpy)
+pdftotext -layout out/routine-synthetic-spring2026.pdf -        # text layer must extract
+pdftotext -layout out/exam-scan-noisy-textlayer.pdf -           # corrupted OCR text appears
+pdftotext out/exam-scan-image-only.pdf - | wc -c                # 1 = only a page-break byte, no text
 ```
 
-Generated PDFs are **not committed** (binary build products); the generator is the artifact. Verified 2027-01-01: 5 pages, Ghostscript renders every page, `pdftotext` extracts the full grid, 0 non-synthetic names.
+Generated PDFs are **not committed** (binary build products); the generators are the artifacts.
 
-## What it models
+Verified 2027-01-01:
+
+| Fixture | Result |
+|---|---|
+| `routine-synthetic-spring2026.pdf` | 5 pages, Ghostscript renders all, full grid extracts, 0 non-synthetic names |
+| `exam-scan-noisy-textlayer.pdf` | 1 page A4, renders as a plausible scan, text layer extracts with corrupted date digits |
+| `exam-scan-image-only.pdf` | 1 page A4, **0 extractable characters** (`pdftotext` yields only a page-break byte) |
+
+## Routine fixture — what it models
 
 Format follows the verified IUMS publication shape (AU2-13, AU2-24, AU2-27–29) per [G2_RESEARCH_BRIEF.md](../../planning/G2_RESEARCH_BRIEF.md) §5:
 
@@ -24,10 +35,18 @@ Day patterns required by the spec, all present: empty day (FRI/SAT), full day (S
 
 Note: `CSX 2101` appearing in two adjacent slots on Section B TUE is deliberate lab-style repetition, not a data error.
 
+## Scanned-exam fixtures — what they model
+
+Real AUST exam routines are per-program scanned PDFs with a fixed room+time header and a Date / Day / Course No / Course Name table (AU2-16), revised by fresh notices (AU2-17). The scanner-produced ones have a text layer, but date digits are the unreliable field (AU2-25). Some published PDFs are image-only with nothing extractable (AU2-22).
+
+- **`exam-scan-noisy-textlayer.pdf`** — page image (skew, sensor noise, uneven brightness, soft blur) plus an invisible OCR text layer. Models AU2-25. The corruption is **hand-authored** — a fixed digit/letter confusion map (`0→O`, `1→l`, `5→S`, `8→B`, `6→G`, `2→Z`, dropped spaces) at a seeded rate — **not sampled from real scans**. The real noise distribution is unknown, so any parser accuracy measured against this fixture is measured against invented noise. 5 of 7 date rows come out corrupted and 2 extract cleanly, which is the actual hazard: a parser cannot tell which is which.
+- **`exam-scan-image-only.pdf`** — the same image with no text layer. Models AU2-22 / brief fixture E7.
+
+Room `X-501`, codes and course names are synthetic; the 3-hour slot and the table shape are the modelled format properties.
+
 ## What is NOT built
 
-- **Edge fixtures E1–E12** (overlaps, one-day cancellation, exam week, stale/wrong-department/wrong-typed/absent sources, closures, term boundary, mid-semester start, mixed-script). They are needed when G2 prototypes and import-review tests exist; building them now would be untested speculation.
-- The two single-section extracts (1st-year sparse, 3rd-year crowded) — the baseline document already exercises section selection.
-- **A noisy scanned-style document.** This fixture has a clean text layer, which matches the verified property of the CSE/EEE/CE routine publications. The documents that actually carry scanner noise are the exam notices, and those are the ones that would test whether OCR-grade import addresses real friction — the stated purpose of §5 Task 3. Until that fixture exists, Task 3 measures **grid comprehension, not OCR value**. Do not read a Task 3 result as evidence about OCR.
-- Photos, screenshots and Bangla notices — out of scope of the brief (A-7).
-- Real-document validation: the owner has not yet supplied redacted samples (OD-10). When they arrive, re-validate these fixtures against them and record drift.
+- **Edge fixtures E1–E12** (overlaps, one-day cancellation, exam-week supersession, stale/wrong-department/wrong-typed/absent sources, closures, term boundary, mid-semester start, mixed-script). Needed when G2 prototypes and import-review tests exist; building them now would be untested speculation.
+- The two single-section routine extracts (1st-year sparse, 3rd-year crowded) — the baseline document already exercises section selection.
+- **Photos, screenshots and Bangla notices** — out of scope of the brief (A-7). Nothing here tests them, and no fixture should be read as evidence about them.
+- Real-document validation: the owner has not yet supplied redacted samples (OD-10). When they arrive, re-validate these fixtures against them and record drift — including whether the hand-authored noise resembles real scanner noise at all.
