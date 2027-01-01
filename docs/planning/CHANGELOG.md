@@ -74,3 +74,9 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 - Recorded a correction to the G3 pack's evidence base: the `full_flow_test` failure it treats as an open precondition (ADR-009) and as a verification objection (ADR-010) was fixed in `a4bbee9`; suite is 156 pass / 0 fail.
 - G3 remains NOT STARTED. No ADR approved, no dependency, no migration, no spike authorised, no issue created.
 
+## 2027-01-01 — Bangla consent draft corrected after independent AI fidelity review
+- Independent AI review of `consent-bangla-draft.md` against the English §3.1–3.2: no sentence missing, **19 defects** (meaning shifts, additions, unnatural phrasing). Most serious: "AUST does not see this study" had been narrowed to "does not see its results", and three word choices (`স্বেচ্ছাসেবী`, `পরিচালক`, the narrowing) drifted toward an institutional/official tone.
+- All 19 corrected in the draft, with a corrections table and an expanded reviewer checklist (institutional-tone drift, term choices, digit convention with the deliberate Latin `P01` exception, fillable placeholders, one open question on how "initialled" should read in Bangla).
+- Verified the two English-side questions the reviewer raised: the English says "can be struck out" and "written up", so those were Bangla drift — **no English change needed**.
+- Gap status unchanged: AI review does not satisfy the independent fluent human Bangla reader requirement; corrections are themselves unreviewed; §10 checkbox stays unticked. No participant, no outreach.
+

@@ -85,7 +85,7 @@ Channel and referrer are recorded per participant in the anonymised recruitment 
 
 ## 3. Consent materials (draft text — English)
 
-> **Update 2027-01-01 (lead):** a machine-drafted Bangla translation of §3.1–3.2 now exists at [consent-bangla-draft.md](consent-bangla-draft.md) with a reviewer checklist. It is **unreviewed**, so the requirement below is unchanged and the §10 checkbox stays unticked.
+> **Update 2027-01-01 (lead):** a machine-drafted Bangla translation of §3.1–3.2 now exists at [consent-bangla-draft.md](consent-bangla-draft.md) with a reviewer checklist. An independent **AI** fidelity review then found 19 defects — including a narrowing of "AUST does not see this study" to "does not see its results" — and all were corrected the same day. **Both passes are AI:** the corrections are themselves unreviewed, the requirement below is unchanged, and the §10 checkbox stays unticked.
 >
 > **Bangla version: REQUIRED, DOES NOT EXIST YET.** A Bangla translation of §3.1–3.2 must be prepared and reviewed by an independent fluent Bangla reader before any session is offered in Bangla. Until it exists, a session may run with the English form plus a Bangla-fluent facilitator who explains it orally — that fallback is weaker than written consent in the participant's stronger language and must be noted per session. Bangla notices and mixed-language documents are documented realities at Bangladeshi universities (BD-18, BD-A05), so consent must be available in the participant's chosen language, not assumed English. GAP tracked in §10.
 
