@@ -59,3 +59,7 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 - Independent audit ([g2-concepts-audit.md](../audits/G2/2027-01-01/g2-concepts-audit.md)): all four USABLE AFTER CORRECTIONS; 9 findings (0 Critical / 0 High / 2 Medium / 7 Low); all corrected and recorded in the resolution ledger.
 - Lead consolidation written: [g2-synthesis.md](../design/2026-12-31/g2-synthesis.md) — the three bets, the shared locked core, five divergences to test (stale-document policy, manual term validity, where the day lives, tasks on the daily surface, context assumptions), the matched-fidelity T1–T5 plan, and mascot kill criteria.
 - Gate impact: G2 IN PROGRESS (concepts specified; acceptance still requires the authorized student study D-014 and owner sign-off). No design accepted, no code, no issues, no gates promoted.
+
+## 2027-01-01 — Bangla consent draft prepared (day-1 gap, half closed)
+- Added [consent-bangla-draft.md](../research/2026-12-29/consent-bangla-draft.md): machine-drafted Bangla translation of the §3.1 information sheet and §3.2 consent record, with a five-point reviewer checklist (meaning of the four load-bearing commitments, term choices, digit convention, placeholders, register).
+- Protocol §3 and §10 updated to point at the draft while keeping the gap open: the translation is **unreviewed**, the §10 checkbox stays unticked, and the reviewer must not be the session facilitator. No outreach, no participant, no gate change.

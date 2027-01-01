@@ -85,6 +85,8 @@ Channel and referrer are recorded per participant in the anonymised recruitment 
 
 ## 3. Consent materials (draft text — English)
 
+> **Update 2027-01-01 (lead):** a machine-drafted Bangla translation of §3.1–3.2 now exists at [consent-bangla-draft.md](consent-bangla-draft.md) with a reviewer checklist. It is **unreviewed**, so the requirement below is unchanged and the §10 checkbox stays unticked.
+>
 > **Bangla version: REQUIRED, DOES NOT EXIST YET.** A Bangla translation of §3.1–3.2 must be prepared and reviewed by an independent fluent Bangla reader before any session is offered in Bangla. Until it exists, a session may run with the English form plus a Bangla-fluent facilitator who explains it orally — that fallback is weaker than written consent in the participant's stronger language and must be noted per session. Bangla notices and mixed-language documents are documented realities at Bangladeshi universities (BD-18, BD-A05), so consent must be available in the participant's chosen language, not assumed English. GAP tracked in §10.
 
 ### 3.1 Information sheet (draft text, read to/with the participant)
@@ -319,7 +321,7 @@ Owner and authorisation:
 
 Consent materials:
 - [ ] English information sheet + consent record final-reviewed by someone other than the author (AGENTS.md reviewer rule)
-- [ ] **Bangla consent translation prepared AND reviewed by an independent Bangla reader — currently a GAP; does not exist** (§3)
+- [ ] **Bangla consent translation prepared AND reviewed by an independent Bangla reader — still a GAP** (§3). Draft prepared 2027-01-01 at [consent-bangla-draft.md](consent-bangla-draft.md); the independent-reader review half is outstanding, and the reviewer must not be the session facilitator
 
 Scripts and materials:
 - [ ] Interview guide (§4) printed; facilitator rehearsed in non-leading, last-occasion technique
