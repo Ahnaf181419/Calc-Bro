@@ -13,8 +13,8 @@ Updated 2026-12-31. **PLANNING / DRAFT. G0 baseline measured (suite green 156/0 
 |---|---|---|
 | G0 baseline | PARTIAL (now measured) | [Repo preflight](../research/2026-12-29/g0-preflight.md); [baseline run](../research/2026-12-29/g0-baseline.md): Flutter 3.50.3, analyze 72 info/0 errors, tests **156 pass / 0 fail** after the owner-directed test fix (stale full_flow test asserted before scrolling to the lazily built semester card; app code unchanged — see baseline addendum); platform builds and device runs still not performed |
 | G1 discovery | CONDITIONAL — audited, corrected, re-audited; lead-collected evidence audited and corrected | Round 1 + [round 2 synthesis](../research/2026-12-29/phase2-synthesis.md); six round-2 artifacts; [independent audit](../audits/G1/2026-12-29/g1-round2-audit.md) (10 findings, no fabrication); [re-audit](../audits/G1/2026-12-29/g1-round2-reaudit.md) (corrections accepted); [lead-evidence audit](../audits/G1/2026-12-29/g1-round2-lead-evidence-audit.md) (23 checks, 16 reproduced / 7 partial / 0 failed; 8 corrections applied); [lead spot-check](../audits/G1/2026-12-29/g1-round2-lead-spotcheck.md) is NOT audit evidence; auditor is a separate AI context, not a human reviewer; zero student participants |
-| G2 design | NOT STARTED | DESIGN protocol only, no finalized visuals or mascot |
-| G3 architecture | NOT STARTED | ARCHITECTURE protocol only, no ADR approved |
+| G2 design | IN PROGRESS — concepts specified, audited and corrected; acceptance pending validation | Three IA concept specs + mascot exploration with no-character control under docs/design/2026-12-31/ ([G2 synthesis](../design/2026-12-31/g2-synthesis.md)); [G2 audit](../audits/G2/2027-01-01/g2-concepts-audit.md) — 9 findings, all corrected; no design accepted; zero participants |
+| G3 architecture | NOT STARTED — candidate pack prepared | [G3_ADR_CANDIDATES.md](G3_ADR_CANDIDATES.md) — 10 candidate ADRs with options and TF/AU2 evidence, nothing decided; no ADR approved |
 | G4 integrated plan | NOT STARTED | AUDIT_AND_ISSUES rubric proposal, not an audit result |
 | G5 sign-off | BLOCKED | Research, independent audit, owner acceptance needed |
  
