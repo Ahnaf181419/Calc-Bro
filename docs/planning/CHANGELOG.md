@@ -68,3 +68,9 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 - Added `docs/research/corpus/make_synthetic_routine.py` + [README.md](../research/corpus/README.md): a dependency-free generator producing a 5-page synthetic IUMS-style routine (stamp as data, section pages + one continuation page, 12 × 50-min slots, SUN-first, all five required day patterns). Verified: Ghostscript renders all pages, `pdftotext` extracts the full grid, no non-synthetic names. Generated PDFs are gitignored; the generator is the committed artifact.
 - Protocol §5 Task 3 and §10 updated. Scope limit recorded: this fixture has a clean text layer, so Task 3 measures grid comprehension, **not** OCR value — the noisy scanned-exam variant is still unbuilt, as are edge fixtures E1–E12 and the single-section extracts.
 - No participant, no outreach, no gate change.
+
+## 2027-01-01 — G3 lead recommendation input prepared (no decisions)
+- Added [G3_LEAD_RECOMMENDATIONS.md](G3_LEAD_RECOMMENDATIONS.md): per-ADR lead recommendation with accepted tradeoff and flip conditions, a decidable-now vs blocked table, a suggested decision order, and an explicit statement that nothing is decided.
+- Recorded a correction to the G3 pack's evidence base: the `full_flow_test` failure it treats as an open precondition (ADR-009) and as a verification objection (ADR-010) was fixed in `a4bbee9`; suite is 156 pass / 0 fail.
+- G3 remains NOT STARTED. No ADR approved, no dependency, no migration, no spike authorised, no issue created.
+
