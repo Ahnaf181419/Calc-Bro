@@ -63,3 +63,8 @@ Append-only. Separate from product release changelog in docs/CHANGELOG.md. Recor
 ## 2027-01-01 — Bangla consent draft prepared (day-1 gap, half closed)
 - Added [consent-bangla-draft.md](../research/2026-12-29/consent-bangla-draft.md): machine-drafted Bangla translation of the §3.1 information sheet and §3.2 consent record, with a five-point reviewer checklist (meaning of the four load-bearing commitments, term choices, digit convention, placeholders, register).
 - Protocol §3 and §10 updated to point at the draft while keeping the gap open: the translation is **unreviewed**, the §10 checkbox stays unticked, and the reviewer must not be the session facilitator. No outreach, no participant, no gate change.
+
+## 2027-01-01 — Baseline synthetic routine fixture built (§5 Task 3 unblocked)
+- Added `docs/research/corpus/make_synthetic_routine.py` + [README.md](../research/corpus/README.md): a dependency-free generator producing a 5-page synthetic IUMS-style routine (stamp as data, section pages + one continuation page, 12 × 50-min slots, SUN-first, all five required day patterns). Verified: Ghostscript renders all pages, `pdftotext` extracts the full grid, no non-synthetic names. Generated PDFs are gitignored; the generator is the committed artifact.
+- Protocol §5 Task 3 and §10 updated. Scope limit recorded: this fixture has a clean text layer, so Task 3 measures grid comprehension, **not** OCR value — the noisy scanned-exam variant is still unbuilt, as are edge fixtures E1–E12 and the single-section extracts.
+- No participant, no outreach, no gate change.

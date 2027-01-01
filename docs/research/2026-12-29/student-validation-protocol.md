@@ -206,7 +206,9 @@ Record: the system it lives in (IUMS, Drive link, gallery, messaging group, noti
 
 ### Task 3 — Scanned-document comprehension (aust-context-r2.md addition 2)
 
-Material: a study-made synthetic scanned-style routine/exam document, built in advance, with **no real names or PII** (it does not exist yet — §10).
+Material: a study-made synthetic scanned-style routine/exam document, built in advance, with **no real names or PII**.
+
+> **Update 2027-01-01 (lead):** the baseline routine fixture now exists — generator and provenance at [../corpus/README.md](../corpus/README.md). It has a **clean text layer**, so it measures grid comprehension only; the noisy scanned-exam variant that would actually probe OCR value is still unbuilt (corpus README, "What is NOT built"). Do not read a Task 3 result as evidence about OCR.
 Instruction: "Find your section's room [or: exam seat] in this document, on your phone."
 Record: time; zoom/pinch behaviour; whether they invoke any OCR or translation app; errors; give-up. Purpose: measures whether OCR-grade import addresses a real friction (feeds OP-02's import half — desk status: import accuracy entirely untested).
 
@@ -326,7 +328,7 @@ Consent materials:
 Scripts and materials:
 - [ ] Interview guide (§4) printed; facilitator rehearsed in non-leading, last-occasion technique
 - [ ] Observation record form (§5) and stopwatch ready
-- [ ] Synthetic scanned-style document built for §5 Task 3 — no real names/PII — **does not exist yet**
+- [ ] Synthetic scanned-style document built for §5 Task 3 — no real names/PII. **Baseline routine built 2027-01-01** ([../corpus/README.md](../corpus/README.md), reproducible generator, text layer verified); the noisy scanned-exam variant remains unbuilt
 - [ ] Capability cards prepared in randomised order (only if §4.I approved)
 - [ ] Diary card template prepared (only if §7 approved)
 

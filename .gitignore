@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Generated synthetic corpus PDFs (reproducible via docs/research/corpus/make_synthetic_routine.py)
+docs/research/corpus/out/
